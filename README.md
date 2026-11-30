@@ -1,0 +1,65 @@
+# XiaoBai · 公子小哥
+
+Gowild G02（公子小白）智能机器人上自建的一套**离线优先**语音系统装机包。
+
+设备：Gowild G02 / Android 4.4.2（API 19, armeabi-v7a）/ 单核 / 无 Google 服务。
+目标形态：**完全免手动的物理语音交互** —— 喊名字唤醒、说完 9 秒内可直接接下一句、
+放歌时说话只压低歌曲（duck）不打断、高频问题（时间/天气/电量/儿歌/转头）全部本地 0 延迟响应。
+
+> 仓库里放的是**当前正在设备上运行的五个 APK**（从设备 `/data/app/` 直接拉取，附 sha256），
+> 不是源码快照。源码与构建脚本在开发机上，按需再整理。
+
+## 当前装机矩阵
+
+| 组件 | 包名 | 版本 | versionCode | 大小 | 职责 |
+|---|---|---|---|---|---|
+| core | `com.xiaobai.core` | `1.04-volmotion` | 94 | 41.5 MiB | 路由、会话状态、duck、云端对话、离线 TTS |
+| player | `com.xiaobai.player` | `6.17-duck` | 27 | 52 KiB | 本地音频、流媒体、说话叠加 |
+| hardware | `com.xiaobai.hardware` | `0.18-stream-sync` | 23 | 52 KiB | 音量/ALSA、表情、头部串口 |
+| input | `com.xiaobai.input` | `0.1-local-input` | 1 | 28 KiB | 头部按键事件 |
+| voice | `com.xiaobai.voice` | `1.3-stream-reclaim` | 4 | 84 KiB | VAD、KWS、ASR 音频流回收 |
+
+装机时间：2026-11-30。sha256 见 [`packages/SHA256SUMS`](packages/SHA256SUMS)，
+结构化清单见 [`packages/manifest.json`](packages/manifest.json)。
+
+## 目录结构
+
+```
+packages/            五个已装机 APK + manifest.json + SHA256SUMS
+docs/install.md      装机步骤与常见失败
+docs/verify.md       功能验收矩阵（真实实测结果）
+docs/architecture.md 组件职责、数据流、IPC 契约
+PLAN.md              已完成 / 下一步 / 未验证项
+```
+
+## 快速装机
+
+```bash
+adb connect 192.168.124.47:5555
+adb push packages/core/com.xiaobai.core-1.04-volmotion.apk /data/local/tmp/core.apk
+adb shell 'pm install -r /data/local/tmp/core.apk'
+adb shell am force-stop com.xiaobai.core   # 必须：否则旧 dex 继续跑
+adb shell 'su 0 busybox rm -f /data/local/tmp/core.apk'   # 必须：/data 只有 ~300MB
+```
+
+其余四个包同理，顺序 `input → voice → hardware → player → core`，完整命令见 `docs/install.md`。
+
+## 关键约束（踩过的坑）
+
+- **v1 签名**才能装（Android 4.4 不认 v2/v3）。
+- 装完必须 `am force-stop`，系统会由看门狗拉起，但旧进程不主动退。
+- `/data/local/tmp` 每留一个 core 包就是 41MB，装第三次就会 `INSTALL_FAILED_INSUFFICIENT_STORAGE`。
+- 设备 shell 缺 `sha256sum/head/tail/wc/unzip/timeout`，一律走 `/system/xbin/busybox`。
+- 音量下限 3/15（lineout 6），每次改音量都要显式解除静音。
+
+## 状态
+
+- 已交付：唤醒→对话、duck、9 秒 follow-up 窗口、静音/取消静音、转头本地化、离线儿歌、天气、故事、睡眠定时、8080 面板、看门狗。
+- 未完成与未验证项：见 [`PLAN.md`](PLAN.md)。
+
+## 来源与许可
+
+五个包是在 Gowild 原厂固件基础上改造的产物，其中 `com.xiaobai.core` 内含
+iFlytek（讯飞）离线合成库与音色资源，`com.xiaobai.voice` 基于原厂采集/唤醒组件。
+**这些第三方组件版权归各自权利人**，本仓库只作为个人设备维护记录，不构成再分发授权。
+其余自研部分可视为 MIT。
