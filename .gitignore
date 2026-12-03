@@ -43,3 +43,4 @@ local_phrases.json
 
 # —— 密钥目录 ——
 secrets/
+!packages/**
