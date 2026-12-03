@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小白 AI 机器人控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🤖</span>
+    <div>
+      <h1>公子小白 AI 机器人</h1>
+      <p id="deviceLine" class="sub">正在检测机器人连接…</p>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="btnPause" class="icon" title="暂停/继续">⏯</button>
+    <button id="btnStop" class="icon" title="停止">⏹</button>
+    <span class="vol">
+      <button id="btnVolDown" class="icon" title="音量减">🔉</button>
+      <button id="btnVolUp" class="icon" title="音量加">🔊</button>
+    </span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="chat">💬 聊天</button>
+  <button class="tab" data-tab="music">🎵 音乐</button>
+  <button class="tab" data-tab="story">📻 故事</button>
+  <button class="tab" data-tab="action">🎮 肢体</button>
+  <button class="tab" data-tab="setup">⚙️ 设置</button>
+</nav>
+
+<main>
+  <section id="tab-chat" class="panel active">
+    <div id="messages" class="messages">
+      <div class="msg bot">主人你好！我是公子小白。我已经通过 WiFi 连上你啦，输入任何问题我都会用声音回答你哦！</div>
+    </div>
+    <form id="chatForm" class="composer">
+      <input id="chatInput" type="text" maxlength="500" placeholder="和小白说点什么，比如：讲个笑话吧…" autocomplete="off">
+      <button type="submit" id="chatSend">发送</button>
+    </form>
+    <p class="hint">回答通过大模型生成并转为晓晓语音实时播报。</p>
+  </section>
+
+  <section id="tab-music" class="panel">
+    <form class="searchbar" data-kind="music">
+      <input type="text" placeholder="搜索歌曲，例如：小星星、孤勇者、周杰伦" maxlength="60">
+      <button type="submit">搜索</button>
+    </form>
+    <ul class="results" id="musicResults"></ul>
+  </section>
+
+  <section id="tab-story" class="panel">
+    <form class="searchbar" data-kind="story">
+      <input type="text" placeholder="搜索儿童故事，例如：睡前故事、三国演义、童话" maxlength="60">
+      <button type="submit">搜索</button>
+    </form>
+    <ul class="results" id="storyResults"></ul>
+  </section>
+
+  <section id="tab-action" class="panel">
+    <div class="card">
+      <h2>头部转向控制</h2>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="btnTurnLeft" class="btn btn-gr" style="flex:1;padding:12px">↺ 左转</button>
+        <button id="btnTurnCenter" class="btn btn-gr" style="flex:1;padding:12px">⊙ 回正</button>
+        <button id="btnTurnRight" class="btn btn-gr" style="flex:1;padding:12px">↻ 右转</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-setup" class="panel">
+    <div class="card">
+      <h2>机器人状态</h2>
+      <p id="setupDevice">-</p>
+      <h2>当前音量</h2>
+      <p id="setupVolume">-</p>
+      <h2>大模型配置</h2>
+      <form id="llmForm" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <label style="font-size:12px;color:var(--muted)">Base URL (支持 DeepSeek / OpenAI / 通义千问)</label>
+        <input id="llmBaseUrl" class="composer input" style="width:100%" placeholder="https://api.deepseek.com/v1">
+        <label style="font-size:12px;color:var(--muted)">API Key</label>
+        <input id="llmApiKey" type="password" class="composer input" style="width:100%" placeholder="sk-...">
+        <label style="font-size:12px;color:var(--muted)">Model Name</label>
+        <input id="llmModel" class="composer input" style="width:100%" placeholder="deepseek-chat">
+        <button type="submit" class="composer button" style="padding:10px;margin-top:6px">保存配置</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

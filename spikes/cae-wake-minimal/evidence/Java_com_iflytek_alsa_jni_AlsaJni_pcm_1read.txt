@@ -1,0 +1,73 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001dfc <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read>:
+    1dfc:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+    1e00:	4606      	mov	r6, r0
+    1e02:	4d1d      	ldr	r5, [pc, #116]	@ (1e78 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x7c>)
+    1e04:	4617      	mov	r7, r2
+    1e06:	4c1d      	ldr	r4, [pc, #116]	@ (1e7c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x80>)
+    1e08:	4699      	mov	r9, r3
+    1e0a:	447d      	add	r5, pc
+    1e0c:	682d      	ldr	r5, [r5, #0]
+    1e0e:	447c      	add	r4, pc
+    1e10:	6824      	ldr	r4, [r4, #0]
+    1e12:	f8d5 8000 	ldr.w	r8, [r5]
+    1e16:	f1b8 0f00 	cmp.w	r8, #0
+    1e1a:	d10b      	bne.n	1e34 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x38>
+    1e1c:	7820      	ldrb	r0, [r4, #0]
+    1e1e:	b348      	cbz	r0, 1e74 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x78>
+    1e20:	4917      	ldr	r1, [pc, #92]	@ (1e80 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x84>)
+    1e22:	2006      	movs	r0, #6
+    1e24:	4a17      	ldr	r2, [pc, #92]	@ (1e84 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x88>)
+    1e26:	4479      	add	r1, pc
+    1e28:	447a      	add	r2, pc
+    1e2a:	f7ff ed6e 	blx	1908 <__android_log_print@plt>
+    1e2e:	4640      	mov	r0, r8
+    1e30:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    1e34:	6801      	ldr	r1, [r0, #0]
+    1e36:	f8d1 32e0 	ldr.w	r3, [r1, #736]	@ 0x2e0
+    1e3a:	4611      	mov	r1, r2
+    1e3c:	2200      	movs	r2, #0
+    1e3e:	4798      	blx	r3
+    1e40:	464a      	mov	r2, r9
+    1e42:	4680      	mov	r8, r0
+    1e44:	6828      	ldr	r0, [r5, #0]
+    1e46:	4641      	mov	r1, r8
+    1e48:	f000 f97f 	bl	214a <queue_read>
+    1e4c:	6833      	ldr	r3, [r6, #0]
+    1e4e:	4639      	mov	r1, r7
+    1e50:	4642      	mov	r2, r8
+    1e52:	f8d3 c300 	ldr.w	ip, [r3, #768]	@ 0x300
+    1e56:	2300      	movs	r3, #0
+    1e58:	4605      	mov	r5, r0
+    1e5a:	4630      	mov	r0, r6
+    1e5c:	47e0      	blx	ip
+    1e5e:	7823      	ldrb	r3, [r4, #0]
+    1e60:	b13b      	cbz	r3, 1e72 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x76>
+    1e62:	4909      	ldr	r1, [pc, #36]	@ (1e88 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x8c>)
+    1e64:	2003      	movs	r0, #3
+    1e66:	4a09      	ldr	r2, [pc, #36]	@ (1e8c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1read+0x90>)
+    1e68:	462b      	mov	r3, r5
+    1e6a:	4479      	add	r1, pc
+    1e6c:	447a      	add	r2, pc
+    1e6e:	f7ff ed4c 	blx	1908 <__android_log_print@plt>
+    1e72:	4628      	mov	r0, r5
+    1e74:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    1e78:	310e      	adds	r1, #14
+    1e7a:	0000      	movs	r0, r0
+    1e7c:	310e      	adds	r1, #14
+    1e7e:	0000      	movs	r0, r0
+    1e80:	150a      	asrs	r2, r1, #20
+    1e82:	0000      	movs	r0, r0
+    1e84:	161d      	asrs	r5, r3, #24
+    1e86:	0000      	movs	r0, r0
+    1e88:	14c6      	asrs	r6, r0, #19
+    1e8a:	0000      	movs	r0, r0
+    1e8c:	15f8      	asrs	r0, r7, #23
+	...

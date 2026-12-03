@@ -57,6 +57,18 @@
       "sha256": "3ee825384a18e4d64a77644e83bc545eaf6b8cd0cd0fd71bec642705d7734b20",
       "role": "语音采集：VAD、KWS、ASR 流管理",
       "device_path": "/data/app/com.xiaobai.voice-2.apk"
+    },
+    {
+      "component": "core",
+      "package": "com.xiaobai.core",
+      "versionName": "1.05-stewardguard",
+      "versionCode": 95,
+      "file": "core/com.xiaobai.core-1.05-stewardguard.apk",
+      "bytes": 43536092,
+      "sha256": "4373f69e600f10eda3da32084b6672c796b8193a3160ed975ee5a321bf8051a1",
+      "role": "语音核心：路由、会话、duck、云端对话；本版新增管家复合句拒识（COMPOUND 守卫）",
+      "device_path": "/data/app/com.xiaobai.core-1.apk",
+      "status": "built-not-installed（待现场验收）"
     }
   ]
 }

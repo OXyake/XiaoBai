@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import sys,subprocess,platform; print(sys.version); print(platform.platform()); subprocess.run([\"java\",\"-version\"]); subprocess.run([\"javac\",\"-version\"])"
+  ],
+  "cwd": "/root/work/xiaobai-ai",
+  "began": "2026-11-09T13:52:09.355015+00:00",
+  "ended": "2026-11-09T13:52:09.667535+00:00",
+  "elapsed_seconds": 0.313,
+  "returncode": 0,
+  "stdout": "javac 21.0.13\n3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]\nLinux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41\n",
+  "stderr": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n"
+}

@@ -1,0 +1,24 @@
+Origin: parent local read-only test invocation
+Scope: existing production Java with explicit local fixtures; no ADB, external API, physical audio, screen, camera or motor operation. All generated files stay in scratch. TLS tests use loopback negative controls and real JDK TLS, not the robot.
+Command: PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python -m unittest discover -s tests -p 'test_companion_boundaries.py' -v
+Exit code: 0
+Recorded at: 2026-11-09T04:13:51.986321+00:00
+
+--- Exact returned tool output ---
+test_alarm_tomorrow_uses_command_clock_across_midnight (test_companion_boundaries.CompanionBoundaryRegression.test_alarm_tomorrow_uses_command_clock_across_midnight) ... ok
+test_cold_night_recovers_even_if_first_tick_crosses_day (test_companion_boundaries.CompanionBoundaryRegression.test_cold_night_recovers_even_if_first_tick_crosses_day) ... ok
+test_double_touch_retains_easter_egg_prompt (test_companion_boundaries.CompanionBoundaryRegression.test_double_touch_retains_easter_egg_prompt) ... ok
+test_incidental_listen_in_unknown_question_never_starts_music (test_companion_boundaries.CompanionBoundaryRegression.test_incidental_listen_in_unknown_question_never_starts_music) ... ok
+test_legacy_envelope_cannot_bypass_face_whitelist (test_companion_boundaries.CompanionBoundaryRegression.test_legacy_envelope_cannot_bypass_face_whitelist) ... ok
+test_named_story_outranks_generic_listen (test_companion_boundaries.CompanionBoundaryRegression.test_named_story_outranks_generic_listen) ... ok
+test_netease_song_url_is_music_not_tts (test_companion_boundaries.CompanionBoundaryRegression.test_netease_song_url_is_music_not_tts) ... ok
+test_new_story_supersedes_old_inflight_llm (test_companion_boundaries.CompanionBoundaryRegression.test_new_story_supersedes_old_inflight_llm) ... ok
+test_night_policy_cancels_late_daytime_volume (test_companion_boundaries.CompanionBoundaryRegression.test_night_policy_cancels_late_daytime_volume) ... ok
+test_resume_keeps_and_resumes_existing_player (test_companion_boundaries.CompanionBoundaryRegression.test_resume_keeps_and_resumes_existing_player) ... ok
+test_unrelated_media_completion_never_marks_hourly_success (test_companion_boundaries.CompanionBoundaryRegression.test_unrelated_media_completion_never_marks_hourly_success) ... ok
+test_voice_conversation_blocks_hourly_reminder (test_companion_boundaries.CompanionBoundaryRegression.test_voice_conversation_blocks_hourly_reminder) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 9.989s
+
+OK

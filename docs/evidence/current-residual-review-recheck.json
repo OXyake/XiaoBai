@@ -1,0 +1,271 @@
+{
+  "recorded_at": "2026-11-09T04:32:49.991366+00:00",
+  "scope": "Existing reviewer scenarios replayed on current documentation snapshot; no production edits, ADB, external API, native or physical audio/display/mixer/motor action.",
+  "command": "PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python /root/.hermes/cache/scratch/xiaobai-plan-reconcile/recheck-reviewed-residuals.py",
+  "fixture_sources": {
+    "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/current_boundary_audit.py": "1b74ab399c6c276dbcf27ff9cddaff83d67ac7e9ee54a7adc0b5443437dc339b",
+    "/root/.hermes/cache/scratch/xiaobai-independent-probes-current.py": "f011760889a2e2de10ab15e1046053d328fe92437112e95ed4eb93d919b97b83"
+  },
+  "generated_copy_substitutions": [
+    "wall clock",
+    "redacted config path",
+    "QA resource path",
+    "absent PMU path"
+  ],
+  "explicit_doubles": [
+    "Android",
+    "EarManager",
+    "MediaPlayer",
+    "JNI/TTS",
+    "mixer I/O",
+    "URL",
+    "WebSocket",
+    "motor broadcasts"
+  ],
+  "source_snapshot_sha256": {
+    "brain.py": "6c48302d46d646d6521fe063ad400f6b581b68aba801056f77315457677e697f",
+    "device/data/xiaobai-qa.json": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+    "device/install-recovery.sh": "a97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d",
+    "local_phrases.json": "3f6c9c00edca8a31ee312ce79aa4e263e6cf8a83402ca54046dea8a3e9265411",
+    "player/AndroidManifest.xml": "24f7de204fed8aeedde1badeaf847dfe8d0d715784d724fc8e012a9f8d9c6dcf",
+    "player/build.sh": "82a29ed43088212b3c711666e4a1ce3b48cb47bb27abda1ec7e7a2ba1d8b14f1",
+    "player/src/com/xiaobai/player/AudioProfile.java": "6a26bcddf1a162ed34cdb5adc8a63a70137b4be1342313088949ac97eaf4ed61",
+    "player/src/com/xiaobai/player/BootReceiver.java": "a77d26bb5a10176f99d4a149a421d30143089c094aefc239ec50ed634497802a",
+    "player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+    "player/src/com/xiaobai/player/EarManager.java": "7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189",
+    "player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+    "player/src/com/xiaobai/player/EmotionReplies.java": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+    "player/src/com/xiaobai/player/FactoryMoodIcon.java": "c9aab6f6734ce9321b2737c88d92cd502a1c31b874996da1c614a6339bd4bcd9",
+    "player/src/com/xiaobai/player/HardwareMixer.java": "9b7cf0e5cd55540368144b91a4510ec5e5167744f227dca61082cfd2260db3ba",
+    "player/src/com/xiaobai/player/MusicActivity.java": "5b858b9e3af0c9cc3ffb266c431b2dc9bb177e4a97ead2732a3d9df77d61a597",
+    "player/src/com/xiaobai/player/OfflineTts.java": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+    "player/src/com/xiaobai/player/PlayerService.java": "07a6e7226e708ce317228334d187128b6a6ba7325270221669ce19b8f9488ca9",
+    "player/src/com/xiaobai/player/StandaloneBrain.java": "752ab04d1f9f124d974a312251a788388f79c08c7631131fb1b0492907cae225",
+    "player/src/com/xiaobai/player/TouchReceiver.java": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+    "player/src/com/xiaobai/player/VerifiedTls.java": "0e397dc1a23cfdeaec63bf6f94cd4597575b5eac2f0c2fc7e55f8dd69d1ab171",
+    "player/src/com/xiaobai/player/VisualizerView.java": "33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954",
+    "tests/test_audio_profile.py": "632e8322af59585b170d63714b966691a47ea270073e4cb47d2232feea91a6e8",
+    "tests/test_brain_regressions.py": "d0212c59b9aa873560f4d3acad16ce4bcc3d854c4c96135ab9f844a4b47ab145",
+    "tests/test_capture_regression.py": "0893fd5af18d64cb868c0cafba7eeef4f4c554ff2c19e1d48615a630e4882725",
+    "tests/test_companion_boundaries.py": "1208545a089a8ef9b195ed7849494dfb11bc22207489cd191841c418f0fee998",
+    "tests/test_companion_priority.py": "9fde8bf505fc131a37929576841b723b997a40a5337e9e8cde2316d6f45b8a90",
+    "tests/test_device_boot.py": "3fc4048110e984157ac9fccefa78ea62cb17af5df92ea78df563e3f17d3d413e",
+    "tests/test_ear_boundaries.py": "f381b9bd113bd2118523028344cfe36f85ff831da9e7d7216a2846630fc7de91",
+    "tests/test_edge_handoff.py": "c423adc1f2d942f7bd4333dfccd40d77f5249c4812cb80b07413d30b142f6025",
+    "tests/test_edge_http.py": "3f35291f7cf975911403007a30387787478f69d99ae4a96d8cda3667771458f9",
+    "tests/test_edge_upload.py": "7b83146fb05661e823a80b5f4886fb79dcf2a2fc7d2e14afa6fd242ed1279d64",
+    "tests/test_emotion_policy.py": "a237b919c97d14bdcf58a94de7dd40a3b934290e3f1674ba722f8f23306ef6ad",
+    "tests/test_emotion_routing.py": "c259d2894789001fb7f8f7c1a42cd1e8275a6975e48f804e2aa0524e72f7ca3a",
+    "tests/test_factory_mood_icon.py": "b3739a104fcea291cbd6f6a4a8408d22cf3b3d6722865d0685d01359fb277de4",
+    "tests/test_manual_head_boundary.py": "2bfb88c4d868767ce64585e3ec977ac51cdbbd796789095dc30993abd6fdc48f",
+    "tests/test_mixer_client.py": "f0925f95df93b5e5e2518e9f740801961b3e0a49df30c218a7a4d11e3f528a81",
+    "tests/test_music_emotion_ui.py": "dee457ea8380fe6c64c6df55cc82d3c9c53b7569f383d6905eeabf2af45d3baa",
+    "tests/test_offline_tts_regressions.py": "338c2d4678586fe18afbfa531b4fb23ff50938ba02ae3bcdad5479605cf3de3e",
+    "tests/test_player_companion.py": "d7bdd85fc967da82788d64aa99e3059675b056e7004648d47fdd2b2a1b0ee716",
+    "tests/test_player_lifecycle.py": "1fa7a88210338233dd1ae9934a7df3d9bfd4addc802cc4cb4912a3f984083dc0",
+    "tests/test_player_regressions.py": "eebfeee7ac6e396bcdefbdc7bcf26f32e97c83e6a9da4db046accccfcbc5b76f",
+    "tests/test_qa_corpus.py": "b8bb8ea457b978a751a4a420b5a7f38dc8975c3be55598be880df993f6446d4b",
+    "tests/test_qa_routing.py": "71958e923c34ff1ade79474939f1a39488ce2840a4d5c7cb9b250c369c5ea9a0",
+    "tests/test_standalone_regressions.py": "b4a20376879ba10af1b7473d068468b7412af147deb35a334e2bfe812325bb63",
+    "tests/test_steward_regressions.py": "7b6f3fe9a4789c3d8bf1c33ecee3d3da7ff9c16825b045ecbd59dbe6b02e78de",
+    "tests/test_touch_regressions.py": "9703e0086e014b2c534b9af4ef5d986497cfec6ed110e685b76ee0ea181fd8c9",
+    "tests/test_verified_tls.py": "d84c8942e70708754cb990e8ddb9267b8dcc46d7188284ff2b57663151a5f926",
+    "tests/test_weather_regressions.py": "a91d5ee53d27f677773bc6f8e80f8d0c3357e74926cb51dceb26559faa2119e0",
+    "weather.py": "469aa63666b0570d32a38b9bf509b63fa2d8b09df98573769b2f6811950998e5",
+    "web/app.js": "f144a39414720db1f85ceb3046b3a065c89fd839f29a723ff3d08f8b4cbece0c",
+    "web/index.html": "0c4035c563ed3e0684cd64e5b765e7f3d03babaa7f54fe46f5aec2a446b15843",
+    "web/style.css": "387788f9ec98254104130690490992b9bfcd72bff6d5fc46345963fc68919086"
+  },
+  "source_scope_files_checked": 52,
+  "source_scope_changed": [],
+  "scenario_count": 9,
+  "scenario_pass_count": 3,
+  "scenario_fail_count": 6,
+  "failed_behavior_contracts": [
+    "tts-completion-error",
+    "tts-timeout",
+    "unknown-qa-expression",
+    "legacy-head-bypass",
+    "legacy-emotion-completion",
+    "hourly-volume-overlap"
+  ],
+  "infrastructure_errors": [],
+  "results": [
+    {
+      "family": "intent",
+      "case": "explicit-music-over-mood",
+      "returncode": 0,
+      "behavior_passed": true,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "explicit-music-over-mood",
+          "passed": true,
+          "input": "公子小哥，我很难过，放首悲伤的歌",
+          "media_played": true,
+          "visible_activity_face": 121,
+          "request_count": 1,
+          "actual_source": "http://music.163.com/song/media/outer/url?id=11.mp3",
+          "motor_count": 0
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiOfflineTts: Local TTS accepted chars=7 token=1\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: STATE=loading source=network isTTS=false\nXiaobaiPlayer: STATE=playing source=network duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nBOUNDARY_RESULT|{\"case\":\"explicit-music-over-mood\",\"passed\":true,\"input\":\"公子小哥，我很难过，放首悲伤的歌\",\"media_played\":true,\"visible_activity_face\":121,\"request_count\":1,\"actual_source\":\"http://music.163.com/song/media/outer/url?id=11.mp3\",\"motor_count\":0}\nXiaobaiPlayer: STATE=destroyed\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-explicit-music-over-mood.log"
+    },
+    {
+      "family": "intent",
+      "case": "tts-start-error",
+      "returncode": 0,
+      "behavior_passed": true,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "tts-start-error",
+          "passed": true,
+          "injected_error": 24006,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": true,
+          "actual_media_source": "file:///data/local/tmp/prompts/voice_unavailable.mp3",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiOfflineTts: Local TTS finished success=false error_code=24006\nXiaobaiPlayer: STATE=error reason=local-tts-start\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: STATE=completed source=local\nBOUNDARY_RESULT|{\"case\":\"tts-start-error\",\"passed\":true,\"injected_error\":24006,\"state_released\":true,\"is_tts\":false,\"ear_playing\":false,\"native_token\":0,\"failure_notice_dispatched\":true,\"actual_media_source\":\"file:///data/local/tmp/prompts/voice_unavailable.mp3\",\"restored_face\":136,\"native_text\":\"阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。\",\"echo_cooldown\":true}\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-tts-start-error.log"
+    },
+    {
+      "family": "intent",
+      "case": "tts-completion-error",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "tts-completion-error",
+          "passed": false,
+          "injected_error": 24006,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": false,
+          "actual_media_source": "",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiOfflineTts: Local TTS accepted chars=42 token=1\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiOfflineTts: Local TTS finished success=false error_code=24006\nBOUNDARY_RESULT|{\"case\":\"tts-completion-error\",\"passed\":false,\"injected_error\":24006,\"state_released\":true,\"is_tts\":false,\"ear_playing\":false,\"native_token\":0,\"failure_notice_dispatched\":false,\"actual_media_source\":\"\",\"restored_face\":136,\"native_text\":\"阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。\",\"echo_cooldown\":true}\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-tts-completion-error.log"
+    },
+    {
+      "family": "intent",
+      "case": "tts-timeout",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "tts-timeout",
+          "passed": false,
+          "injected_error": -2,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": false,
+          "actual_media_source": "",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiOfflineTts: Local TTS accepted chars=42 token=1\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiOfflineTts: Local TTS finished success=false error_code=-2\nBOUNDARY_RESULT|{\"case\":\"tts-timeout\",\"passed\":false,\"injected_error\":-2,\"state_released\":true,\"is_tts\":false,\"ear_playing\":false,\"native_token\":0,\"failure_notice_dispatched\":false,\"actual_media_source\":\"\",\"restored_face\":136,\"native_text\":\"阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。\",\"echo_cooldown\":true}\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-tts-timeout.log"
+    },
+    {
+      "family": "intent",
+      "case": "unknown-qa-expression",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "unknown-qa-expression",
+          "passed": false,
+          "input": "公子小哥，为什么测试夹具甲乙丙不存在",
+          "policy_face": 136,
+          "restored_face": 104,
+          "request_count": 1
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiStandaloneBrain: LLM Reply: 夹具：未知百科后备结果\nXiaobaiOfflineTts: Local TTS accepted chars=11 token=1\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiOfflineTts: Local TTS finished success=true error_code=0\nBOUNDARY_RESULT|{\"case\":\"unknown-qa-expression\",\"passed\":false,\"input\":\"公子小哥，为什么测试夹具甲乙丙不存在\",\"policy_face\":136,\"restored_face\":104,\"request_count\":1}\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-unknown-qa-expression.log"
+    },
+    {
+      "family": "intent",
+      "case": "doubletouch",
+      "returncode": 0,
+      "behavior_passed": true,
+      "infrastructure_ok": true,
+      "observations": [
+        {
+          "case": "doubletouch",
+          "passed": true,
+          "actual_source": "file:///data/local/tmp/prompts/touch_double.mp3",
+          "expected_source": "file:///data/local/tmp/prompts/touch_double.mp3",
+          "touch_poster_fixture_requests": 2,
+          "motor_count": 0
+        }
+      ],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiStandaloneBrain: Standalone config loaded. Model: antigravity/gemini-2.5-flash-lite BaseUrl: https://ai.newbee.bond/v1\nXiaobaiStandaloneBrain: Loaded 320 offline QA entries successfully!\nXiaobaiPlayer: Robot head touched! count=1 action=com.gowild.action.clickUp_action\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: Robot head touched! count=2 action=com.gowild.action.clickUp_action\nXiaobaiPlayer: STATE=touch_stop\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nBOUNDARY_RESULT|{\"case\":\"doubletouch\",\"passed\":true,\"actual_source\":\"file:///data/local/tmp/prompts/touch_double.mp3\",\"expected_source\":\"file:///data/local/tmp/prompts/touch_double.mp3\",\"touch_poster_fixture_requests\":2,\"motor_count\":0}\nXiaobaiPlayer: STATE=destroyed\n",
+      "stderr": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/intent-doubletouch.log"
+    },
+    {
+      "family": "owner",
+      "case": "legacy-head-bypass",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacyUnrequestedTurns=[com.gowild.action.turn_center|-1, com.gowild.action.turn|90, com.gowild.action.turn|270]\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: legacy response can recenter or turn the manually positioned head without a verified explicit head intent\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:83)\n",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/owner-legacy-head-bypass.log"
+    },
+    {
+      "family": "owner",
+      "case": "legacy-emotion-completion",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacySelectedDuringAudio=104|faces=[135]\nXiaobaiPlayer: STATE=completed source=local\nOBSERVED|legacyCompletedFaces=[135, 104]\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: legacy allowed selected face135 must survive audio completion instead of resetting to smile104\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:71)\n",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/owner-legacy-emotion-completion.log"
+    },
+    {
+      "family": "owner",
+      "case": "hourly-volume-overlap",
+      "returncode": 1,
+      "behavior_passed": false,
+      "infrastructure_ok": true,
+      "observations": [],
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|pendingVolume=true|parentReportsBusy=false\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nOBSERVED|mediaStartedWhileVolumePending=file:///data/local/tmp/prompts/hourly_9.mp3\nXiaobaiPlayer: STATE=destroyed\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: real parent's missing volumePending busy gate lets the hourly chime race a volume confirmation\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:80)\n",
+      "log": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/review-residual-recheck/owner-hourly-volume-overlap.log"
+    }
+  ],
+  "is_product_acceptance": false,
+  "deployment_clearance": false,
+  "replay_completed": true
+}

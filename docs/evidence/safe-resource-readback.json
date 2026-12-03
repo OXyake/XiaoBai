@@ -1,0 +1,367 @@
+{
+  "scope": "read-only public QA/static prompts/stories; no install, playback, motor, remount or credential reads",
+  "serial": "192.168.124.47:5555",
+  "host_returncode": 0,
+  "remote_rc_marker": "__READONLY_RESOURCE_RC_0",
+  "qa_rows": 320,
+  "qa_aliases": 679,
+  "prompt_count": 21,
+  "story_count": 5,
+  "file_count": 27,
+  "hash_mismatches": [],
+  "metadata_missing": [],
+  "entries": [
+    {
+      "local": "/root/work/xiaobai-ai/device/data/xiaobai-qa.json",
+      "remote": "/data/local/tmp/xiaobai-qa.json",
+      "local_sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+      "remote_sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 104359
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/ability_1.mp3",
+      "remote": "/data/local/tmp/prompts/ability_1.mp3",
+      "local_sha256": "300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae",
+      "remote_sha256": "300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 60336
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_1.mp3",
+      "remote": "/data/local/tmp/prompts/greet_1.mp3",
+      "local_sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600",
+      "remote_sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 32544
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_2.mp3",
+      "remote": "/data/local/tmp/prompts/greet_2.mp3",
+      "local_sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba",
+      "remote_sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 30528
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_3.mp3",
+      "remote": "/data/local/tmp/prompts/greet_3.mp3",
+      "local_sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5",
+      "remote_sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 31968
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/identity_1.mp3",
+      "remote": "/data/local/tmp/prompts/identity_1.mp3",
+      "local_sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562",
+      "remote_sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 34416
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/identity_2.mp3",
+      "remote": "/data/local/tmp/prompts/identity_2.mp3",
+      "local_sha256": "8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616",
+      "remote_sha256": "8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 44784
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_1.mp3",
+      "remote": "/data/local/tmp/prompts/joke_1.mp3",
+      "local_sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6",
+      "remote_sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 61056
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_2.mp3",
+      "remote": "/data/local/tmp/prompts/joke_2.mp3",
+      "local_sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c",
+      "remote_sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 55728
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_3.mp3",
+      "remote": "/data/local/tmp/prompts/joke_3.mp3",
+      "local_sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6",
+      "remote_sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 42336
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/next_song.mp3",
+      "remote": "/data/local/tmp/prompts/next_song.mp3",
+      "local_sha256": "d220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c",
+      "remote_sha256": "d220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 19584
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/praise_1.mp3",
+      "remote": "/data/local/tmp/prompts/praise_1.mp3",
+      "local_sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce",
+      "remote_sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 42336
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/praise_2.mp3",
+      "remote": "/data/local/tmp/prompts/praise_2.mp3",
+      "local_sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f",
+      "remote_sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 35856
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/sleep.mp3",
+      "remote": "/data/local/tmp/prompts/sleep.mp3",
+      "local_sha256": "467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708",
+      "remote_sha256": "467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 27792
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/sleep_1.mp3",
+      "remote": "/data/local/tmp/prompts/sleep_1.mp3",
+      "local_sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be",
+      "remote_sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 37152
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/stop.mp3",
+      "remote": "/data/local/tmp/prompts/stop.mp3",
+      "local_sha256": "730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8",
+      "remote_sha256": "730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 17136
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/stop_1.mp3",
+      "remote": "/data/local/tmp/prompts/stop_1.mp3",
+      "local_sha256": "1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56",
+      "remote_sha256": "1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 29808
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/touch_double.mp3",
+      "remote": "/data/local/tmp/prompts/touch_double.mp3",
+      "local_sha256": "8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0",
+      "remote_sha256": "8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 22608
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/voice_unavailable.mp3",
+      "remote": "/data/local/tmp/prompts/voice_unavailable.mp3",
+      "local_sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded",
+      "remote_sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 31148
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/vol_down.mp3",
+      "remote": "/data/local/tmp/prompts/vol_down.mp3",
+      "local_sha256": "c48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6",
+      "remote_sha256": "c48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 12816
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/vol_up.mp3",
+      "remote": "/data/local/tmp/prompts/vol_up.mp3",
+      "local_sha256": "0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36",
+      "remote_sha256": "0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 12960
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/prompts/zaine.mp3",
+      "remote": "/data/local/tmp/prompts/zaine.mp3",
+      "local_sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275",
+      "remote_sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 9072
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/stories/story_guitusaipao.mp3",
+      "remote": "/data/local/tmp/stories/story_guitusaipao.mp3",
+      "local_sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b",
+      "remote_sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 307872
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/stories/story_sanzhixiaozhu.mp3",
+      "remote": "/data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+      "local_sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de",
+      "remote_sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 319248
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/stories/story_wuyasheshui.mp3",
+      "remote": "/data/local/tmp/stories/story_wuyasheshui.mp3",
+      "local_sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4",
+      "remote_sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 292176
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/stories/story_xiaohongmao.mp3",
+      "remote": "/data/local/tmp/stories/story_xiaohongmao.mp3",
+      "local_sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8",
+      "remote_sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 351792
+      }
+    },
+    {
+      "local": "/root/work/xiaobai-ai/data/stories/story_xiaomaguoghe.mp3",
+      "remote": "/data/local/tmp/stories/story_xiaomaguoghe.mp3",
+      "local_sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9",
+      "remote_sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9",
+      "hash_match": true,
+      "remote_metadata": {
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 326448
+      }
+    }
+  ],
+  "raw_remote_stderr": ""
+}

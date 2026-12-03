@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "weather-module/build.py",
+    "--output",
+    "/root/work/xiaobai-ai/releases/weather-20261109-recheck-candidate-3"
+  ],
+  "cwd": "/root/work/xiaobai-ai",
+  "began": "2026-11-09T13:48:50.820960+00:00",
+  "ended": "2026-11-09T13:49:00.514961+00:00",
+  "elapsed_seconds": 9.694,
+  "returncode": 0,
+  "stdout": "{\n  \"apk\": \"/root/work/xiaobai-ai/releases/weather-20261109-recheck-candidate-3/xiaobai-weather.apk\",\n  \"package\": \"com.xiaobai.weather\",\n  \"version_code\": 1,\n  \"bytes\": 33109,\n  \"sha256\": \"58ec9700b7027e90fc4f4c8acad4434299eb0af203e2f956b51cd7ad45157061\",\n  \"signer_sha256\": \"3c187cc8da61c1f93022864b83bb4bd42f9d4cd57ae1d18b72290cd88c48b539\",\n  \"min_api\": 19,\n  \"dex\": \"035\",\n  \"v1_signature_verified\": true,\n  \"network_permission\": true,\n  \"installed\": false,\n  \"source_snapshot_verified\": true,\n  \"source_sha256\": {\n    \"module-api/aidl/com/xiaobai/module/IWeatherEvents.aidl\": \"f6f866f5ad2bbd5b6be3925fd61fe05273b137eb134e962262550a5a86bbef6b\",\n    \"module-api/aidl/com/xiaobai/module/IWeatherModule.aidl\": \"8b83e8b7eff123b6a0f699f6e3f945d49fcc2b54063118a02fbfabe201077587\",\n    \"module-api/build_snapshot.py\": \"0b12af38df3f8d467cd3bc62a7e425aa83b5984968124eb3c65293284363aeb5\",\n    \"module-api/src/com/xiaobai/module/WeatherContract.java\": \"6492c459f2a92202a1cceef499b7129423c9d3384db086877682da3f28f095fa\",\n    \"module-api/src/com/xiaobai/module/WeatherDates.java\": \"8437647a7ed5c251663bb8411617ce654857a745dcf1e08ffd7b6c98a4c527ad\",\n    \"weather-module/AndroidManifest.xml\": \"0bbd92dab7ecd1efebe91644aa0cd6ab45548af2ba516a8f1d8400d7a94d3f66\",\n    \"weather-module/build.py\": \"a6af39982ed0f81ac2f39506e5f290947b07ef127ffbf33c90ebd8cb81565fb8\",\n    \"weather-module/src/com/xiaobai/weather/WeatherCache.java\": \"42fee7fee024a9baf0ef1ecb23b6899dfedb47ad5f2baf204592c77e82054800\",\n    \"weather-module/src/com/xiaobai/weather/WeatherEngine.java\": \"6017c74430062640c4b3c2637b59b91b5920d611ebe635abc3a29e058337dba5\",\n    \"weather-module/src/com/xiaobai/weather/WeatherHttp.java\": \"836a4ab3b6f068d05a7ba08ffdc0660f034cc47c3854f16ebbce9f797a236abe\",\n    \"weather-module/src/com/xiaobai/weather/WeatherService.java\": \"012d0718c0c3a454344c0690fc6a771bafd1592f83e97e333d922416b3afef8d\",\n    \"weather-module/src/com/xiaobai/weather/WeatherTls.java\": \"22ec6275138a05c1927bdf8ccadc358484dcbfe7108f15c3d07cff61db091c03\"\n  }\n}\n",
+  "stderr": ""
+}

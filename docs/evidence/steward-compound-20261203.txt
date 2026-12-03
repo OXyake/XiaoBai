@@ -1,0 +1,29 @@
+# steward 复合句：修前 / 修后（产品真实类，2026-12-03）
+
+## 修前 StewardProbe（out.txt）
+javac rc 0
+java rc 0
+PARSE kind=create label=[然后删除所有闹钟] at=11-11 07:00
+REPLY 已保存1号闹钟，然后删除所有闹钟，11月11日7点0分。
+ALARMS 1
+  alarm id=1 at=11-11 07:00 label=[然后删除所有闹钟]
+SPLIT1 已保存1号闹钟，11月11日7点0分。
+SPLIT2 已删除所有闹钟。
+SPLIT alarms=0
+
+
+
+## 修后 StewardListProbe（list4.txt）
+java rc 0
+null  <- 不要设置明天七点闹钟
+null  <- 他说明天七点闹钟
+null  <- 播放明天七点闹钟
+null  <- 设置明天七点闹钟然后删除所有闹钟
+null  <- 取消七点的闹钟
+create label=[吃药] err=[]  <- 明天七点提醒我吃药
+null  <- 设置明天七点闹钟，然后帮我把所有闹钟删了
+null  <- 明天七点提醒我带伞然后关闭整点报时
+null  <- 十分钟后提醒我喝水然后删除所有闹钟
+create label=[提醒我吃药] err=[]  <- 设置明天七点闹钟然后提醒我吃药
+
+

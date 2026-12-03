@@ -1,0 +1,32 @@
+{
+  "info": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+      "id": 15664,
+      "uid": 123456,
+      "uname": "UP主小明",
+      "author": "周杰伦",
+      "title": "稻香",
+      "cover": "https://i0.hdslb.com/bfs/music/cover15664.jpg",
+      "duration": 223,
+      "aid": 0,
+      "bvid": "",
+      "cid": 0
+    }
+  },
+  "url": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+      "sid": 15664,
+      "type": 1,
+      "timeout": 10800,
+      "size": 4853263,
+      "cdns": [
+        "https://upos-sz-mirrorkodo.bilivideo.com/ugaxcode/7bf6a3a3e94421ccc653f005457b1e8c-192k.m4a?deadline=1700000000",
+        "https://upos-sz-mirrorks3.bilivideo.com/ugaxcode/7bf6a3a3e94421ccc653f005457b1e8c-192k.m4a?deadline=1700000000"
+      ]
+    }
+  }
+}

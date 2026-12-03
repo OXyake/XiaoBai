@@ -1,0 +1,108 @@
+--- a/offline-core/src/com/xiaobai/core/LocalRouter.java
++++ b/offline-core/src/com/xiaobai/core/LocalRouter.java
+@@ -47,10 +47,14 @@
+     private static final String WEATHER_RANGE = "(?:(?:未来|最近|接下来|今后)(?:[0-9]{1,3}|[一二两三四五六七八九十百]{1,4})天|(?:未来)?一周)";
+     private static final String WEATHER_WHEN = "(?:" + WEATHER_DAY + "(?:到|至)" + WEATHER_DAY
+             + "|" + WEATHER_DAY + "(?:起)?(?:" + WEATHER_RANGE + ")?|" + WEATHER_RANGE + ")";
++    private static final String WEATHER_SUBJECT = "(?:天气(?:预报)?(?:怎么样|怎样|如何|好不好|多少度)?"
++            + "|(?:气温|温度)(?:(?:是|有)?多少(?:度)?|几度|怎么样|如何)?|多少度|几度|冷不冷|热不热"
++            + "|(?:会不会|会|要|有|有没有)?(?:下雨|下雪)|有雨|有雪|有没有雨|有没有雪"
++            + "|(?:要不要|需不需要|需要|要|用不用|用)?带(?:雨)?伞)";
+     private static final Pattern WEATHER_QUERY = Pattern.compile(
+-            "^(?:请你|请|麻烦你)?(?:(?:帮我|给我)?(?:查一下|查查|查询|查|播报一下|播报|报一下|看看))?"
+-            + "(" + WEATHER_WHEN + ")?([一-鿿]{2,20}?)?(" + WEATHER_WHEN + ")?(?:的)?"
+-            + "(?:天气(?:预报)?(?:怎么样|如何|多少度)?|气温(?:多少度)?|冷不冷|热不热|会下雨吗|下雨吗)[呀啊吧啦哦呢吗了]*$");
++            "^(?:请你|请|麻烦你|麻烦)?(?:(?:帮我|给我)?(?:查一下|查查|查询|查|播报一下|播报|报一下|看看|看一下)|告诉我)?"
++            + "(" + WEATHER_WHEN + ")?([一-鿿]{2,20}?)??(" + WEATHER_WHEN + ")?(?:的)?"
++            + WEATHER_SUBJECT + "[呀啊吧啦哦呢吗了嘛]*$");
+     private boolean weatherModuleEnabled;
+ 
+     /** Explicit opt-in keeps standalone cached-data consumers compatible. */
+@@ -58,14 +62,17 @@
+ 
+     /** Bounded grammar; weather keywords inside songs, quotes or negation are not commands. */
+     public static String[] weatherIntent(String text) {
++        if (text == null || text.length() > 256) return null;
++        text = clean(text).replaceAll("[ \\t\\u3000]+", "");
+         // One observed ASR duplication, only next to a bounded date + weather noun.
+         text = text.replaceAll("((?:今天|明天|后天|大后天|(?:未来|最近|接下来|今后)(?:[0-9]{1,2}|[一二两三四五六七八九十])天))天天气", "$1天气");
+         Matcher m = WEATHER_QUERY.matcher(text);
+         if (!m.matches() || (m.group(1) != null && m.group(3) != null)) return null;
+         String city = m.group(2) == null ? "" : m.group(2);
+         if (city.endsWith("的")) city = city.substring(0, city.length() - 1);
++        if (city.matches("本地|当地|这里|这儿")) city = "";
+         if (city.matches("天+")) return null;
+-        if (city.matches(".*(?:不|别|没|天气|今天|明天|后天|昨天|前天|周|星期|未来|最近|接下来|今后|现在|起|月|年|故事|播放|歌曲|查|播报|看看|说|听|想|提到|叫|问).*")) return null;
++        if (city.matches(".*(?:不|别|没|天气|温度|气温|今天|今日|明天|后天|昨天|前天|周|星期|未来|最近|接下来|今后|现在|小时|分钟|起|月|年|故事|播放|歌曲|音乐|唱|查|播报|看看|告诉|说|听|想|提到|叫|问|觉得|希望|如果|因为|出门|之后|以前|正在|空调|水温|体温|烤箱|冰箱|提醒|记得|我|你|他|她|放|一首|一曲).*")) return null;
+         String when = m.group(1) != null ? m.group(1) : m.group(3) != null ? m.group(3) : "今天";
+         return new String[]{city, when};
+     }
+--- /dev/null
++++ b/offline-core/tests/test_weather_daily_expansion.py
+@@ -0,0 +1,66 @@
++"""Compile and execute the production router; one unittest per utterance."""
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++POSITIVE = [
++    ('上海明天会不会下雨', '上海', '明天'), ('明天上海要不要带伞', '上海', '明天'),
++    ('北京后天气温多少', '北京', '后天'), ('今天温度几度', '', '今天'),
++    ('温度是多少度', '', '今天'), ('气温有多少度', '', '今天'),
++    ('今天有没有雨', '', '今天'), ('下雪吗', '', '今天'),
++    ('会不会下雪', '', '今天'), ('需要带伞吗', '', '今天'),
++    ('需不需要带雨伞', '', '今天'), ('用不用带伞', '', '今天'),
++    ('未来七天天气好不好', '', '未来七天'), ('告诉我上海明天气温', '上海', '明天'),
++    ('麻烦帮我看一下北京明天天气怎样', '北京', '明天'),
++    ('本地天气如何', '', '今天'), ('这里明天热不热', '', '明天'),
++    ('今日上海天气怎么样', '上海', '今日'), ('现在冷不冷', '', '现在'),
++    ('未来七天天天气怎么样', '', '未来七天'),
++]
++NEGATIVE = [
++    '不要查询上海天气', '别查未来两小时天气', '我不想知道明天会不会下雨',
++    '故事里说上海会下雨', '播放未来两小时天气', '放一首下雨', '唱今天会下雨',
++    '天气这首歌', '我觉得今天冷不冷', '他说上海下雨', '如果明天下雨',
++    '明天上海后天下雨', '上海昨天明天下雨', '未来三小时天气', '未来12小时天气',
++    '未来二十二小时天气', '明天两小时天气', '两小时后下雨', '过去两小时天气',
++    '未来两小时之后天气', '未来七天天天天气', '空调温度多少度', '水温多少度',
++    '提醒我带伞', '记得带伞', '我会带伞', '我要带伞', '外面正在下雨',
++    '故事主角叫天气', '公子小哥在故事里问未来两小时天气',
++]
++HARNESS = '''import com.xiaobai.core.*;
++public final class WeatherSpokenProbe {
++ public static void main(String[] a) {
++  String[] intent=LocalRouter.weatherIntent(a[0]);
++  LocalRouter router=new LocalRouter();router.setWeatherModuleEnabled(true);
++  Decision d=router.route(a[0],false,false,0,50);
++  if(a.length==1){if(intent!=null||d.kind.equals("weather_query"))throw new AssertionError(a[0]+" -> "+java.util.Arrays.toString(intent));}
++  else {
++   if(intent==null||!a[1].equals(intent[0])||!a[2].equals(intent[1])||!d.kind.equals("weather_query"))throw new AssertionError(a[0]+" -> "+java.util.Arrays.toString(intent)+" / "+d.kind);
++   Decision wake=router.route("公子小哥呀，"+a[0],false,false,0,50);
++   if(!wake.wake||!wake.kind.equals("weather_query"))throw new AssertionError("wake path");
++  }
++ }
++}'''
++
++class WeatherDailyExpansionTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.temp = tempfile.TemporaryDirectory(prefix='weather-spoken-')
++        cls.addClassCleanup(cls.temp.cleanup)
++        cls.folder = Path(cls.temp.name)
++        h = cls.folder / 'WeatherSpokenProbe.java'
++        h.write_text(HARNESS)
++        sources = [ROOT / 'offline-core/src/com/xiaobai/core' / name for name in ('LocalRouter.java', 'Decision.java')]
++        p = subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(cls.folder), *map(str, sources), str(h)], capture_output=True, text=True, timeout=30)
++        if p.returncode:
++            raise AssertionError(p.stdout + p.stderr)
++
++    def utterance(self, row):
++        p = subprocess.run(['java', '-ea', '-cp', str(self.folder), 'WeatherSpokenProbe', *row], capture_output=True, text=True, timeout=10)
++        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
++
++for index, row in enumerate(POSITIVE):
++    setattr(WeatherDailyExpansionTests, f'test_positive_{index:02d}', lambda self, row=row: self.utterance(row))
++for index, text in enumerate(NEGATIVE):
++    setattr(WeatherDailyExpansionTests, f'test_negative_{index:02d}', lambda self, text=text: self.utterance((text,)))

@@ -1,0 +1,4 @@
+__CONFIG_MODE_RC_0
+640 0 10053 /data/local/tmp/xiaobai-config.json
+771 2000 2000 /data/local/tmp
+533f684890ab875392e146c2f0b818c7f4e7f89afd862fd8d914d2acb75e9dc2  /data/local/tmp/xiaobai-config.json

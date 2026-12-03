@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.player" android:versionCode="7" android:versionName="6.0-single-aidl-stream">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <permission android:name="com.xiaobai.permission.LOCAL_MODULE" android:protectionLevel="signature" />
+    <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="小哥 · 播放器" android:allowBackup="false">
+        <!-- Local audio, TTS and streams share one signed AIDL owner. -->
+        <service android:name=".LocalAudioService" android:exported="true"
+            android:permission="com.xiaobai.permission.LOCAL_MODULE">
+            <meta-data android:name="com.xiaobai.module.protocol" android:value="1" />
+            <intent-filter><action android:name="com.xiaobai.module.AUDIO_V1" /></intent-filter>
+        </service>
+    </application>
+</manifest>

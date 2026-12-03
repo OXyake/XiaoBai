@@ -1,0 +1,43 @@
+bfa7ace1b4ee69444b06a0561beb0afd48f92792e9911cf035159af6a1454b0e  /system/etc/install-recovery.sh
+aa7c52fa9dee1c1b1e685bb91043d40428af6ec891d007dd1fca5623e37e1177  /data/local/xiaobai-hardware/cgi-bin/mixer
+32e3901ee848cdeb156bdb9a6badd00e83c9eff70bd617efc8ffe79d5268e107  /data/local/xiaobai-hardware/cgi-bin/audio_profile
+19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872  /data/local/tmp/xiaobai-qa.json
+c1ab4f7c95d3db43e1e704bcdb1475c300451ae7ca117d6669b08cdc6d2c92ab  /data/local/tmp/prompts/hourly_10.mp3
+7e423fc5993a40bb5845184492c63b404c03dbf5d3b7755222a732231f4591a4  /data/local/tmp/prompts/hourly_11.mp3
+14bf927ba1627669ba8bcfcfbfa3c563672627a2c233c922950b33b594d0c18b  /data/local/tmp/prompts/hourly_12.mp3
+8fbd41a8354517d14b49e4146917203d4de489a0e2ca57e7d552e1debac0e073  /data/local/tmp/prompts/hourly_13.mp3
+8634e32787732d61842b67ef8afdd6ef527ad3a2956b82271e61c0594f104ad4  /data/local/tmp/prompts/hourly_14.mp3
+b170ca13e8ba22f25fa855a5e01e00db8e01d292fc295ca4c5a47b5975fa31fd  /data/local/tmp/prompts/hourly_15.mp3
+b3f02e721368a6a54c86b7907a93446c45fbce99c1430f3e638f3fcaf410e374  /data/local/tmp/prompts/hourly_16.mp3
+ad4f7b57de23c99332da0aa37c867063d7f8c42a959e5448b1d5dbaf35babcfa  /data/local/tmp/prompts/hourly_17.mp3
+004400c7f354fd811007bded3031abdcedfc867bc97eaa81dfae01a5c49bbfad  /data/local/tmp/prompts/hourly_18.mp3
+aeab8a6c2ea0b562f2d1adb925ab3a04289801337a5514da9c29df84a99277c2  /data/local/tmp/prompts/hourly_19.mp3
+b1c4575aa3500a564e868eb53da3d9295254768d38feb6d6c40abaca0e2940a4  /data/local/tmp/prompts/hourly_20.mp3
+de7931d45145bb5072e2acc0bbfd78a28b3dd6f69d65c3b3da1187ab14d2cf13  /data/local/tmp/prompts/hourly_21.mp3
+01c355ddcb5f325c3f28976ab976cae2adcffea64a37c39b8357ff6386400e5b  /data/local/tmp/prompts/hourly_9.mp3
+efb541f8063e9b0e69186b7ce22b23da6e13f27e611f586f3e8d32257d5c9827  /data/local/tmp/prompts/alarm_ring.mp3
+905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded  /data/local/tmp/prompts/voice_unavailable.mp3
+37de8651ece2954f662faa651631641430778632fa59d8d99a8ee20b1e402d0d  /system/app/GowildGif.apk
+755 0 0 /system/etc/install-recovery.sh
+755 0 0 /data/local/xiaobai-hardware
+755 0 0 /data/local/xiaobai-hardware/cgi-bin
+755 0 0 /data/local/xiaobai-hardware/cgi-bin/audio_profile
+755 0 0 /data/local/xiaobai-hardware/cgi-bin/mixer
+644 0 0 /data/local/tmp/xiaobai-qa.json
+rootfs / rootfs ro,seclabel,relatime 0 0
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,mode=755 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,mode=600 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,relatime 0 0
+none /sys/fs/cgroup tmpfs rw,seclabel,relatime,mode=750,gid=1000 0 0
+tmpfs /mnt/secure tmpfs rw,seclabel,relatime,mode=700 0 0
+tmpfs /mnt/asec tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+tmpfs /mnt/obb tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+none /dev/cpuctl cgroup rw,relatime,cpu 0 0
+debugfs /sys/kernel/debug debugfs rw,relatime 0 0
+/dev/block/by-name/system /system ext4 ro,seclabel,relatime,user_xattr,barrier=1,data=ordered 0 0
+/dev/block/by-name/cache /cache ext4 rw,seclabel,nosuid,nodev,noatime,user_xattr,barrier=1,nomblk_io_submit,data=ordered 0 0
+/dev/block/by-name/data /data ext4 rw,seclabel,nosuid,nodev,noatime,user_xattr,barrier=1,nomblk_io_submit,data=ordered,noauto_da_alloc 0 0
+/dev/block/vold/93:72 /mnt/sdcard vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1000,gid=1015,fmask=0002,dmask=0002,allow_utime=0020,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=continue 0 0
+/dev/block/vold/93:72 /mnt/secure/asec vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1000,gid=1015,fmask=0002,dmask=0002,allow_utime=0020,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=continue 0 0

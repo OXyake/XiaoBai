@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "file:///root/work/xiaobai-ai/docs/reference/local-first-original-plan.md",
+      "title": "用户提供的本地优先开发计划（原文）",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "│\n       本地唤醒 + 有限指令识别\n                 │\n      ┌──────────┴───────────┐\n      │ 固定指令命中           │ 其他语音\n      ▼                        ▼",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "固定模板和工具定义在请求中保持稳定，变化的用户输入、城市、时间和历史放在后面。OpenAI 的提示词缓存复用的是云端已处理的输入前缀，不是本体的答案库，也不会让断网设备生成 GPT 回复；是否命中和收费规则由实际提供者决定。[3]\n\n不为了缓存门槛故意把提示词填长；实际效果通过请求用量字段和延迟测量判断。\n\n### 3.2 固定回复与固定语音",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/device-profile-readonly.txt",
+      "title": "机器人只读系统与存储盘点",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "G02\n4.4.2\n19\narmeabi-v7a\narmeabi\n/system/bin/sh: /system/bin/uname: not found\nProcessor\t: ARMv7 Processor rev 3 (v7l)\nprocessor\t: 0\nBogoMIPS\t: 19.42\n\nprocessor\t: 2\nBogoMIPS\t: 19.42\n\nFeatures\t: swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpv4 idiva idivt \nCPU implementer\t: 0x41\nCPU architecture: 7\nCPU variant\t: 0x0\nCPU part\t: 0xc07\nCPU revision\t: 3\n\nHardware\t: sun6i\nRevision\t: 000d\nSerial: [device identifier omitted]\nMemTotal:         725648 kB",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "Filesystem           1K-blocks      Used Available Use% Mounted on\n/dev/block/by-name/data\n                       1033512    293528    739984  28% /data\n/dev/block/by-name/system\n                        774944    604756    170188  78% /system\n/dev/block/vold/93:72\n                       4357780    106400   4251380   2% /mnt/sdcard",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "package:/data/app/com.xiaobai.player-2.apk\ndb36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2  /data/app/com.xiaobai.player-2.apk\na97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d  /system/etc/install-recovery.sh\n37de8651ece2954f662faa651631641430778632fa59d8d99a8ee20b1e402d0d  /system/app/GowildGif.apk\n19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872  /data/local/tmp/xiaobai-qa.json\n640 0 10053 /data/local/tmp/xiaobai-config.json",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/storage-and-kernel-readonly.txt",
+      "title": "机器人内核、挂载及本地音频资源",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Linux localhost 3.3.0 #933 SMP PREEMPT Thu Dec 1 14:20:04 CST 2016 armv7l GNU/Linux\n0-3\n0,3",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "/dev/block/by-name/system /system ext4 ro,seclabel,relatime,user_xattr,barrier=1,data=ordered 0 0\n/dev/block/by-name/cache /cache ext4 rw,seclabel,nosuid,nodev,noatime,user_xattr,barrier=1,nomblk_io_submit,data=ordered 0 0\n/dev/block/by-name/data /data ext4 rw,seclabel,nosuid,nodev,noatime,user_xattr,barrier=1,nomblk_io_submit,data=ordered,noauto_da_alloc 0 0\n/dev/block/vold/93:72 /mnt/sdcard vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1000,gid=1015,fmask=0002,dmask=0002,allow_utime=0020,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=continue 0 0\n/dev/block/vold/93:72 /mnt/secure/asec vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1000,gid=1015,fmask=0002,dmask=0002,allow_utime=0020,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=continue 0 0\n1384\t/data/local/tmp/prompts\n1572\t/data/local/tmp/stories\n\u001b[0;0mstory_guitusaipao.mp3\u001b[m    \u001b[0;0mstory_wuyasheshui.mp3\u001b[m    \u001b[0;0mstory_xiaomaguoghe.mp3\u001b[m\n\u001b[0;0mstory_sanzhixiaozhu.mp3\u001b[m  \u001b[0;0mstory_xiaohongmao.mp3\u001b[m",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/reconciliation-calculations.json",
+      "title": "容量与QA计数的程序化计算",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"units\": \"MiB=1024KiB; GiB=1024MiB\",\n  \"mem_total_mib\": 708.640625,\n  \"data_total_mib\": 1009.2890625,\n  \"data_free_mib\": 722.640625,\n  \"sdcard_total_gib\": 4.155902862548828,\n  \"sdcard_free_gib\": 4.054431915283203,\n  \"sdcard_40pct_free_gib\": 1.6217727661132812,\n  \"policy\": {\n    \"proposed_clearable_max_gib\": 2,\n    \"proposed_free_fraction\": 0.4,\n    \"proposed_min_free_gib\": 1,\n    \"data_policy_feasible\": false,\n    \"sdcard_upper_bound_gib\": 1.6217727661132812\n  },\n  \"qa_rows\": 320,\n  \"qa_aliases\": 0,\n  \"qa_keyword_phrases\": 679,",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/host-regression-240.txt",
+      "title": "240项主机回归真实进程输出",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "QA_ROWS=320 QA_ALIASES=679 FAILURES=0 REQUESTS=0\n\n----------------------------------------------------------------------\nRan 240 tests in 139.885s\n\nOK",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/artifact-readonly-verification.json",
+      "title": "当前主机APK与签名只读核验",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "{\n  \"recorded_at\": \"2026-11-09T11:49:03.516738+08:00\",\n  \"scope\": \"host-side read-only artifact verification, no build/install/device action\",\n  \"artifacts\": [\n    {\n      \"path\": \"player/build/xiaobai-player.apk\",\n      \"bytes\": 119125,\n      \"sha256\": \"c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2\"\n    },\n    {\n      \"path\": \"apk/xiaobai-player.apk\",\n      \"bytes\": 12629,\n      \"sha256\": \"91f32cae4127a758af58415ddcde52342325b7d601a31d5571f74e0cbc415b69\"\n    },\n    {\n      \"path\": \"device/install-recovery.sh\",\n      \"bytes\": 6631,\n      \"sha256\": \"a97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d\"\n    },\n    {\n      \"path\": \"device/data/xiaobai-qa.json\",\n      \"bytes\": 104359,\n      \"sha256\": \"19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872\"\n    }",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "\"verify\",\n        \"--verbose\",\n        \"--min-sdk-version\",\n        \"19\",\n        \"/root/work/xiaobai-ai/player/build/xiaobai-player.apk\"\n      ],\n      \"exit_code\": 0,\n      \"stdout\": \"Verifies\\nVerified using v1 scheme (JAR signing): true\\nVerified using v2 scheme (APK Signature Scheme v2): true\\nVerified using v3 scheme (APK Signature Scheme v3): true\\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\\nVerified using v4 scheme (APK Signature Scheme v4): false\\nVerified for SourceStamp: false\\nNumber of signers: 1\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"command\": [\n        \"/opt/android-sdk/build-tools/34.0.0/apksigner\",\n        \"verify\",\n        \"--verbose\",\n        \"--min-sdk-version\",\n        \"19\",\n        \"/root/work/xiaobai-ai/apk/xiaobai-player.apk\"\n      ],\n      \"exit_code\": 0,\n      \"stdout\": \"Verifies\\nVerified using v1 scheme (JAR signing): true\\nVerified using v2 scheme (APK Signature Scheme v2): true\\nVerified using v3 scheme (APK Signature Scheme v3): true\\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\\nVerified using v4 scheme (APK Signature Scheme v4): false\\nVerified for SourceStamp: false\\nNumber of signers: 1\\n\",\n      \"stderr\": \"\"\n    }\n  ]\n}",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/deployed-resources-readback.txt",
+      "title": "历史资源部署hash及权限读回",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "bfa7ace1b4ee69444b06a0561beb0afd48f92792e9911cf035159af6a1454b0e  /system/etc/install-recovery.sh\naa7c52fa9dee1c1b1e685bb91043d40428af6ec891d007dd1fca5623e37e1177  /data/local/xiaobai-hardware/cgi-bin/mixer\n32e3901ee848cdeb156bdb9a6badd00e83c9eff70bd617efc8ffe79d5268e107  /data/local/xiaobai-hardware/cgi-bin/audio_profile\n19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872  /data/local/tmp/xiaobai-qa.json\nc1ab4f7c95d3db43e1e704bcdb1475c300451ae7ca117d6669b08cdc6d2c92ab  /data/local/tmp/prompts/hourly_10.mp3\n7e423fc5993a40bb5845184492c63b404c03dbf5d3b7755222a732231f4591a4  /data/local/tmp/prompts/hourly_11.mp3\n14bf927ba1627669ba8bcfcfbfa3c563672627a2c233c922950b33b594d0c18b  /data/local/tmp/prompts/hourly_12.mp3\n8fbd41a8354517d14b49e4146917203d4de489a0e2ca57e7d552e1debac0e073  /data/local/tmp/prompts/hourly_13.mp3\n8634e32787732d61842b67ef8afdd6ef527ad3a2956b82271e61c0594f104ad4  /data/local/tmp/prompts/hourly_14.mp3\nb170ca13e8ba22f25fa855a5e01e00db8e01d292fc295ca4c5a47b5975fa31fd  /data/local/tmp/prompts/hourly_15.mp3\nb3f02e721368a6a54c86b7907a93446c45fbce99c1430f3e638f3fcaf410e374  /data/local/tmp/prompts/hourly_16.mp3\nad4f7b57de23c99332da0aa37c867063d7f8c42a959e5448b1d5dbaf35babcfa  /data/local/tmp/prompts/hourly_17.mp3\n004400c7f354fd811007bded3031abdcedfc867bc97eaa81dfae01a5c49bbfad  /data/local/tmp/prompts/hourly_18.mp3\naeab8a6c2ea0b562f2d1adb925ab3a04289801337a5514da9c29df84a99277c2  /data/local/tmp/prompts/hourly_19.mp3\nb1c4575aa3500a564e868eb53da3d9295254768d38feb6d6c40abaca0e2940a4  /data/local/tmp/prompts/hourly_20.mp3\nde7931d45145bb5072e2acc0bbfd78a28b3dd6f69d65c3b3da1187ab14d2cf13  /data/local/tmp/prompts/hourly_21.mp3\n01c355ddcb5f325c3f28976ab976cae2adcffea64a37c39b8357ff6386400e5b  /data/local/tmp/prompts/hourly_9.mp3\nefb541f8063e9b0e69186b7ce22b23da6e13f27e611f586f3e8d32257d5c9827  /data/local/tmp/prompts/alarm_ring.mp3\n905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded  /data/local/tmp/prompts/voice_unavailable.mp3\n37de8651ece2954f662faa651631641430778632fa59d8d99a8ee20b1e402d0d  /system/app/GowildGif.apk\n755 0 0 /system/etc/install-recovery.sh\n755 0 0 /data/local/xiaobai-hardware\n755 0 0 /data/local/xiaobai-hardware/cgi-bin\n755 0 0 /data/local/xiaobai-hardware/cgi-bin/audio_profile\n755 0 0 /data/local/xiaobai-hardware/cgi-bin/mixer\n644 0 0 /data/local/tmp/xiaobai-qa.json",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/boot-final-write-readback.txt",
+      "title": "最终启动脚本历史读回",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "__BOOT_FINAL_RC_0\na97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d  /system/etc/install-recovery.sh\n37de8651ece2954f662faa651631641430778632fa59d8d99a8ee20b1e402d0d  /system/app/GowildGif.apk\n755 0 0 /system/etc/install-recovery.sh",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/native-tts-verified.json",
+      "title": "历史原厂本地TTS WAV检查",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "{\n  \"channels\": 1,\n  \"sample_width\": 2,\n  \"sample_rate\": 16000,\n  \"frames\": 54970,\n  \"duration_s\": 3.435625,\n  \"peak\": 28800,\n  \"rms\": 3874.837638099173,\n  \"sha256\": \"a775b6e8ddd238cbd3235c57dba04c63b3cc0989ac73ed2f3ce730260802e78d\"\n}",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/tts-no-inet-player-context.json",
+      "title": "历史应用UID无网络组TTS对照",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "[\n  {\n    \"voice\": \"xiaocaoNeutral\",\n    \"stdout\": \"TTS_PROBE_STARTED voice=xiaocaoNeutral uid=10053 network_group=absent start_code=0 output=/data/data/com.xiaobai.player/files/tts-probe-xiaocaoNeutral.wav\\n本地引擎错误.(错误码:24006)\\n\\tat com.iflytek.cloud.a.h.i.a(Unknown Source)\\n\\tat com.iflytek.cloud.a.h.a.f(Unknown Source)\\n\\tat com.iflytek.cloud.a.h.a.a(Unknown Source)\\n\\tat com.iflytek.cloud.a.f.a.handleMessage(Unknown Source)\\n\\tat android.os.Handler.dispatchMessage(Handler.java:102)\\n\\tat android.os.Looper.loop(Looper.java:137)\\n\\tat android.os.HandlerThread.run(HandlerThread.java:61)\\nTTS_PROBE_COMPLETED voice=xiaocaoNeutral error_code=24006 wav_exists=false wav_bytes=0 elapsed_ms=100\\n\\n__TTS_RC_4\\n\",\n    \"host_exit\": 0\n  },\n  {\n    \"voice\": \"xiaocao\",\n    \"stdout\": \"TTS_PROBE_STARTED voice=xiaocao uid=10053 network_group=absent start_code=0 output=/data/data/com.xiaobai.player/files/tts-probe-xiaocao.wav\\nTTS_PROBE_COMPLETED voice=xiaocao error_code=0 wav_exists=true wav_bytes=109984 elapsed_ms=375\\n\\n__TTS_RC_0\\n\",\n    \"host_exit\": 0\n  }\n]",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/StandaloneBrain.java",
+      "title": "端侧路由、ASR、天气、媒体与LLM源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "private static class WeatherTask implements Runnable {\n        private final StandaloneBrain brain;\n        private final long generation;\n        public WeatherTask(StandaloneBrain brain, long generation) { this.brain = brain; this.generation = generation; }\n        @Override\n        public void run() {\n            try {\n                if (!brain.accepts(generation)) return;\n                URL url = new URL(\"http://wttr.in/?format=\" + URLEncoder.encode(\"%C+%t+%w\", \"UTF-8\"));\n                HttpURLConnection conn = (HttpURLConnection) url.openConnection();\n                conn.setConnectTimeout(3000);\n                conn.setReadTimeout(3000);\n                if (conn.getResponseCode() != 200) {\n                    conn.disconnect();\n                    throw new java.io.IOException(\"Weather HTTP failure\");\n                }\n                BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream(), \"UTF-8\"));\n                String line;\n                try { line = r.readLine(); } finally { r.close(); conn.disconnect(); }\n                if (line != null && !line.trim().isEmpty() && line.length() <= 240 &&\n                        line.indexOf('<') < 0 && line.indexOf('>') < 0 &&\n                        line.indexOf(\"°\") >= 0 && line.indexOf(\"Unknown location\") < 0) {\n                    brain.speakText(\"当前网络天气预报：\" + line.trim(), generation);\n                    return;\n                }\n            } catch (Exception e) {\n                Log.e(TAG, \"Weather error: \" + e.getMessage());\n            }\n            brain.speakText(\"暂时无法查询天气，请稍后再试。\", generation);\n        }",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "JSONArray messages = new JSONArray();\n                JSONObject sys = new JSONObject();\n                sys.put(\"role\", \"system\");\n                sys.put(\"content\", brain.llmSystem);\n                messages.put(sys);\n\n                JSONObject usr = new JSONObject();\n                usr.put(\"role\", \"user\");\n                usr.put(\"content\", userText);\n                messages.put(usr);\n\n                body.put(\"messages\", messages);",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "speakText(batStr, generation);\n            return;\n        }\n\n        // A known science question must win over incidental mood words.\n        String qaText = normalizeQa(text);\n        for (QaEntry qa : qaList) {\n            for (String kw : qa.keywords) {\n                String normalizedKeyword = normalizeQa(kw);\n                if (text.contains(kw) || (normalizedKeyword.length() >= 2 && qaText.contains(normalizedKeyword))) {\n                    turnInteractive(generation);\n                    sendFace(136, generation);\n                    speakText(qa.answer, generation);\n                    return;\n                }\n            }",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "private void turnInteractive(final long generation) {\n        if (!accepts(generation)) return;\n        // No automatic motor command until user-center and protection are\n        // physically calibrated. Explicit directional requests stay separate.\n        sendFace(104, generation);\n    }\n\n    private void speakText(String text, long generation) {\n        if (accepts(generation)) service.speakForGeneration(text, generation);\n    }\n\n    private void sendFace(int status, long generation) {\n        if (!accepts(generation)) return;\n        service.emitForGeneration(new Intent(\"com.gowild.action.face_gif\").putExtra(\"status\", status), generation);\n    }\n\n    private void turnHead(int angle, long generation) {\n        if (!accepts(generation)) return;\n        if (angle == 0) {\n            service.emitForGeneration(new Intent(\"com.gowild.action.turn_center\"), generation);\n        } else {\n            service.emitForGeneration(new Intent(\"com.gowild.action.turn\").putExtra(\"count\", angle).putExtra(\"source\", \"mobile\"), generation);\n        }",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/EarManager.java",
+      "title": "端侧采集与host优先/公网ASR兜底源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "private static final int SAMPLE_RATE = 16000;\n    private static final String SERVER_URL = \"http://192.168.124.200:8765/api/voice_in\";",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "@Override\n        public void run() {\n            HttpURLConnection conn = null;\n            InputStream in = null;\n            boolean handledByServer = false;\n            try {\n                Log.i(TAG, \"Uploading \" + pcmData.length + \" bytes (\" + (pcmData.length / 32000.0) + \"s) to \" + SERVER_URL);\n                URL url = new URL(SERVER_URL);\n                conn = (HttpURLConnection) url.openConnection();\n                conn.setRequestMethod(\"POST\");\n                conn.setDoOutput(true);\n                conn.setConnectTimeout(800);\n                conn.setReadTimeout(10000);\n                conn.setRequestProperty(\"Content-Type\", \"application/octet-stream\");\n                conn.setRequestProperty(\"X-Sample-Rate\", String.valueOf(SAMPLE_RATE));\n                conn.setRequestProperty(\"X-Edge-Routing\", \"1\");\n\n                DataOutputStream out = new DataOutputStream(conn.getOutputStream());\n                out.write(pcmData);\n                out.flush();\n                out.close();\n\n                int code = conn.getResponseCode();\n                Log.i(TAG, \"Upload response code: \" + code);\n                if (code == 200 && service != null) {\n                    in = conn.getInputStream();\n                    ByteArrayOutputStream respBuf = new ByteArrayOutputStream();\n                    byte[] tmp = new byte[1024];\n                    int r;\n                    while ((r = in.read(tmp)) > 0) {\n                        respBuf.write(tmp, 0, r);\n                        if (respBuf.size() > 65536) throw new java.io.IOException(\"Brain response too large\");\n                    }\n                    String respStr = respBuf.toString(\"UTF-8\");\n                    JSONObject response = validBrainEnvelope(respStr);\n                    Log.i(TAG, \"Valid brain response bytes=\" + respBuf.size());\n                    if (owner.running && service.acceptsInteraction(generation)) {\n                        if (response.has(\"recognized_text\")) {\n                            StandaloneBrain.getInstance(service).handleText(response.optString(\"recognized_text\", \"\"), generation);\n                        } else {\n                            service.applyBrainResponse(respStr, generation);\n                        }\n                    }\n                    handledByServer = true;\n                }\n            } catch (Exception e) {\n                Log.w(TAG, \"Host request unavailable: \" + e.getClass().getSimpleName());\n            } finally {\n                if (in != null) {\n                    try { in.close(); } catch (Exception ignored) {}\n                }\n                if (conn != null) conn.disconnect();\n                // Includes ignored/noise responses, non-200 and timeouts.\n                PlayerService.duckVolume(false);\n            }\n\n            try {\n                if (!handledByServer && service != null && owner.running && service.acceptsInteraction(generation)) {\n                    try {\n                        StandaloneBrain.getInstance(service).processAudio(pcmData, generation);\n                    } catch (Exception ex) {\n                        Log.e(TAG, \"StandaloneBrain process failed: \" + ex.getClass().getSimpleName());\n                    }\n                }\n            } finally {\n                owner.uploadPending.set(false);\n                PlayerService.duckVolume(false);",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/PlayerService.java",
+      "title": "播放、代际取消、音量和状态源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "public boolean acceptsInteraction(long generation) {\n        return !destroyed && instance == this && generation == interactionVersion.get();\n    }\n\n    public boolean isMediaBusy() {\n        return preparing || paused || player != null || nativeSpeechToken != 0 || isTTS;\n    }\n\n    public boolean isConversationActive() {\n        return SystemClock.elapsedRealtime() < conversationUntil;\n    }\n\n    public long beginVoiceInteraction() {\n        stopPlayback(\"new_voice_command\");\n        markConversationActive();\n        return interactionVersion.get();\n    }\n\n    public void markConversationActive() {\n        conversationUntil = SystemClock.elapsedRealtime() + 20000L;\n    }\n\n    private static class LocalCommand implements Runnable {\n        private final java.lang.ref.WeakReference<PlayerService> owner;\n        private final long generation;\n        private final int kind;\n        private final String text;\n        private final String title;\n        private final Intent intent;\n        LocalCommand(PlayerService service, long generation, int kind, String text, String title, Intent intent) {\n            owner = new java.lang.ref.WeakReference<PlayerService>(service);\n            this.generation = generation; this.kind = kind; this.text = text; this.title = title; this.intent = intent;\n        }\n        @Override public void run() {\n            PlayerService service = owner.get();\n            if (service == null || !service.acceptsInteraction(generation)) return;\n            if (kind == 0) service.playUrl(text, title);\n            else if (kind == 1) service.speakOnMain(text);\n            else if (kind == 2) service.applyLocalActionOnMain(text);\n            else if (kind == 3) service.emitOnMain(intent);\n        }\n    }\n\n    private void dispatch(LocalCommand command) {\n        if (Looper.myLooper() == Looper.getMainLooper()) command.run();\n        else animHandler.post(command);\n    }\n\n    public void playForGeneration(String url, String title, long generation) {\n        dispatch(new LocalCommand(this, generation, 0, url, title, null));\n    }\n\n    public void speakForGeneration(String text, long generation) {\n        dispatch(new LocalCommand(this, generation, 1, text, null, null));\n    }\n\n    public void applyLocalAction(String action, long generation) {\n        dispatch(new LocalCommand(this, generation, 2, action, null, null));\n    }\n\n    public void emitForGeneration(Intent intent, long generation) {\n        dispatch(new LocalCommand(this, generation, 3, null, null, intent));",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "private void speakOnMain(String text) {\n        if (text == null || text.trim().length() == 0) return;\n        stopPlayback(null);\n        OfflineTts.init(this);\n        if (!OfflineTts.speak(text)) {\n            Log.e(TAG, \"STATE=error reason=local-tts-start\");\n            playUrl(\"file:///data/local/tmp/prompts/voice_unavailable.mp3\", \"本地语音暂时不可用\");\n        }\n    }\n\n    public void nativeSpeechStarted(long token, long generation) {\n        nativeSpeechToken = token;\n        isTTS = true;\n        EarManager.setPlaying(true);\n        if (acceptsInteraction(generation)) sendBroadcast(new Intent(\"com.gowild.action.face_gif\").putExtra(\"status\", 1003));\n        scheduleAudioProfile();\n    }\n\n    public void nativeSpeechFinished(long token, long generation, boolean success) {\n        if (token != nativeSpeechToken) return;\n        nativeSpeechToken = 0;\n        finishSpeech();\n        EarManager.setPlaying(player != null && !paused && !preparing);\n        if (acceptsInteraction(generation)) {\n            sendBroadcast(new Intent(\"com.gowild.action.face_gif\").putExtra(\"status\", nightMode ? 102 : completionFace));\n            if (deviceSteward != null) deviceSteward.onSpeechCompleted(success, System.currentTimeMillis());\n        }\n    }\n\n    public static long interactionGeneration() {\n        return interactionVersion.get();\n    }\n\n    public static void invalidateVoiceReplies() {\n        interactionVersion.incrementAndGet();\n    }\n\n    public static boolean shouldSuppressMic() {\n        return isTTS || SystemClock.elapsedRealtime() < suppressMicUntil;\n    }\n\n    public static void finishSpeech() {\n        if (isTTS) suppressMicUntil = SystemClock.elapsedRealtime() + 350;\n        isTTS = false;\n    }",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "int turn = json.optInt(\"turn\", -1);\n            if (turn == 0) {\n                sendBroadcast(new Intent(\"com.gowild.action.turn_center\"));\n            } else if (turn == 90 || turn == 270) {\n                sendBroadcast(new Intent(\"com.gowild.action.turn\").putExtra(\"count\", turn).putExtra(\"source\", \"mobile\"));\n            }\n            if (audio.length() > 0) {\n                playUrl(audio, json.optString(\"title\", json.optString(\"reply\", \"音频\")));\n                completionFace = face == 102 ? 102 : 104;",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "file:///root/work/xiaobai-ai/brain.py",
+      "title": "电脑辅助路径、TTS缓存及HTTP控制台源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "def synthesize(self, text):\n        cfg = self.config.get('tts', {})\n        engine = cfg.get('engine', 'edge')\n        if engine == 'offline':\n            return 'tts://' + text\n        if engine not in ('edge', 'xfyun'):\n            raise RuntimeError('不支持的语音合成引擎')\n        text = text[:600]\n        voice = cfg.get('voice') or ('xiaocao' if engine == 'xfyun' else 'zh-CN-XiaoxiaoNeural')\n        params = {'engine': engine, 'voice': voice, 'text': text,\n                  **{k: cfg.get(k, default) for k, default in\n                     [('rate', '+0%'), ('pitch', '+0Hz' if engine == 'edge' else 50),\n                      ('volume', '+0%' if engine == 'edge' else 50), ('speed', 50)]}}\n        name = hashlib.sha256(json.dumps(params, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + '.mp3'\n        target = TTS_DIR / name\n        if target.is_file() and target.stat().st_size:\n            return name\n        temp = TTS_DIR / (name + '.' + uuid.uuid4().hex + '.part')\n        try:\n            if engine == 'xfyun':\n                if not getattr(self, 'xfyun_tts', None):\n                    raise RuntimeError('讯飞语音合成未配置')\n                ok = self.xfyun_tts.synthesize(text, str(temp), voice=voice,\n                    speed=cfg.get('speed', 50), pitch=cfg.get('pitch', 50), volume=cfg.get('volume', 50))\n            else:\n                binary = self.tts_bin()\n                if not binary:\n                    raise RuntimeError('未找到语音合成工具')\n                args = [binary, '--voice', voice, '--text', text,\n                        '--rate=' + str(params['rate']), '--pitch=' + str(params['pitch']),\n                        '--volume=' + str(params['volume']), '--write-media', str(temp)]\n                ok = subprocess.run(args, capture_output=True, timeout=12).returncode == 0\n            if not ok or not temp.is_file() or not temp.stat().st_size:\n                raise RuntimeError('语音合成失败')\n            temp.chmod(0o600)\n            temp.replace(target)\n            return name\n        except Exception:\n            raise RuntimeError('语音合成失败，请稍后再试') from None\n        finally:\n            temp.unlink(missing_ok=True)",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "def chat(self, text):\n        llm = self.config['llm']\n        if llm.get('mock'):\n            return '（演示模式）我听到你说：' + text[:30] + '。在网页设置中填入 API Key 即可畅享完整智能对话！'\n        if not llm.get('api_key'):\n            raise RuntimeError('请先在设置中填入大模型 API Key（支持 DeepSeek / OpenAI 等）')\n        base = llm['base_url'].rstrip('/')\n        url = base + '/chat/completions'\n        payload = {\n            'model': llm['model'],\n            'messages': [{'role': 'system', 'content': llm['system']},\n                         {'role': 'user', 'content': text}],\n            'temperature': 0.7,\n            'max_tokens': 100,\n        }\n        status, raw = Http.post_json(url, payload,\n                                     {'Authorization': 'Bearer ' + llm['api_key']}, timeout=30)\n        data = json.loads(raw)\n        reply = data['choices'][0]['message']['content'].strip()",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "def authorized(self, robot=False):\n        if robot:\n            peer = self.client_address[0]\n            try:\n                if ipaddress.ip_address(peer).is_loopback:\n                    return True\n            except ValueError:\n                pass\n            if peer == self.server.config.get('device', {}).get('wifi_ip'):\n                return True\n            self.fail('Forbidden', 403)\n            return False\n        expected = self.server.config.get('server', {}).get('token', '')\n        supplied = self.headers.get('X-Token', '')\n        if expected and hmac.compare_digest(str(expected).encode(), supplied.encode()):\n            return True\n        self.fail('Unauthorized', 401)\n        return False\n\n    def read_body(self, maximum=65536):\n        if self.headers.get('Transfer-Encoding'):\n            raise ValueError('unsupported transfer encoding')\n        length = int(self.headers.get('Content-Length', '0'))\n        if length < 0:\n            raise ValueError('invalid length')\n        if length > maximum:\n            raise OverflowError('request too large')\n        body = self.rfile.read(length)\n        if len(body) != length:\n            raise ValueError('incomplete body')",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "file:///root/work/xiaobai-ai/weather.py",
+      "title": "电脑辅助天气定位和按日缓存源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "def query(self, cmd_text=\"\", force_refresh=False):\n        \"\"\"综合查询天气并生成亲切、贴心的语音文案与表情状态，支持本地每日缓存\"\"\"\n        # 1. 检查是否指明了特定城市\n        target_city = None\n        for c in MAJOR_CITIES:\n            if c in cmd_text:\n                target_city = c\n                break\n\n        if target_city:\n            lat, lon, city_name = self.geocode(target_city)\n            is_auto = False\n        else:\n            loc = self.get_location()\n            if not loc:\n                return '暂时无法定位机器人所在城市，请告诉我具体城市再查天气。', 101\n            lat, lon, city_name = loc.get('lat'), loc.get('lon'), loc.get('city')\n            is_auto = True\n\n        if not city_name:\n            return '暂时无法获取天气信息。', 101\n\n        # 检查本地每日天气缓存\n        today = time.strftime('%Y-%m-%d', time.localtime())\n        cache = self._load_weather_cache()\n        cached = cache.get(city_name)\n        if not force_refresh and cached and cached.get('date') == today and cached.get('speech'):\n            speech = cached['speech']\n            if is_auto and not speech.startswith('报告主人，已为你自动定位到'):\n                speech = f\"报告主人，已为你自动定位到{city_name}。据本地今日天气数据，\" + speech[len(city_name):].lstrip('，,')\n            elif not is_auto and speech.startswith('报告主人，已为你自动定位到'):\n                prefix_len = len(f\"报告主人，已为你自动定位到{city_name}。\")\n                speech = f\"{city_name}今天\" + speech[prefix_len:].lstrip('今天')\n            return speech, cached.get('face', 104)\n\n        def _use_stale_or_fail(fallback_speech, fallback_face):\n            if '无法查询' not in fallback_speech and '无法' not in fallback_speech:\n                cache[city_name] = {\n                    'date': today,\n                    'updated_at': int(time.time()),\n                    'is_auto': is_auto,\n                    'speech': fallback_speech,\n                    'face': fallback_face\n                }\n                self._save_weather_cache(cache)\n                return fallback_speech, fallback_face\n            if cached and cached.get('speech'):\n                return f\"当前网络较弱，据本地{cached.get('date', '今日')}缓存：{cached['speech']}\", cached.get('face', 104)\n            return fallback_speech, fallback_face",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "prefix = f\"报告主人，已为你自动定位到{city_name}。据本地今日气象数据，\" if is_auto else f\"据本地今日气象数据，{city_name}\"\n        speech = f\"{prefix}今天{w_desc}，当前气温{temp}度，体感{feel}度，今天最高{max_t}度，最低{min_t}度，相对湿度百分之{humidity}。{tip_str}\"\n\n        # 存入本地每日天气缓存\n        cache[city_name] = {\n            'date': today,\n            'updated_at': int(time.time()),\n            'is_auto': is_auto,\n            'speech': speech,\n            'face': face\n        }\n        self._save_weather_cache(cache)",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "file:///root/work/xiaobai-ai/player/AndroidManifest.xml",
+      "title": "Android API19组件和权限声明",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    package=\"com.xiaobai.player\"\n    android:versionCode=\"3\"\n    android:versionName=\"3.0\">\n\n    <uses-sdk android:minSdkVersion=\"19\" android:targetSdkVersion=\"19\" />\n\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />\n    <uses-permission android:name=\"android.permission.WAKE_LOCK\" />\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n    <uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />\n    <uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\" />\n    <uses-permission android:name=\"android.permission.SYSTEM_ALERT_WINDOW\" />\n\n    <application\n        android:label=\"Xiaobai Player\"\n        android:allowBackup=\"false\">\n\n        <activity\n            android:name=\".MusicActivity\"\n            android:theme=\"@android:style/Theme.Black.NoTitleBar.Fullscreen\"\n            android:screenOrientation=\"landscape\"\n            android:launchMode=\"singleTop\"\n            android:exported=\"true\" />\n\n        <service\n            android:name=\".PlayerService\"\n            android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"com.xiaobai.player.PLAY\" />\n                <action android:name=\"com.xiaobai.player.STOP\" />\n                <action android:name=\"com.xiaobai.player.PAUSE\" />\n            </intent-filter>\n        </service>\n\n        <receiver\n            android:name=\".BootReceiver\"\n            android:enabled=\"true\"\n            android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.BOOT_COMPLETED\" />\n                <action android:name=\"android.intent.action.QUICKBOOT_POWERON\" />\n                <action android:name=\"com.gowild.system_complete\" />\n            </intent-filter>\n        </receiver>\n    </application>\n</manifest>",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "file:///root/work/xiaobai-ai/device/DEPLOYMENT.md",
+      "title": "既有启动/硬件服务部署说明",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "## 启动行为\n\n前台仅设置 TCP ADB 5555、stop/start adbd，然后通过 BusyBox setsid + timeout 120 分离有限后台任务并 exit 0。不在 init 前台调用 pm/am。\n\n后台尽早修复 gifSP.xml 的两项 true→false；保持其他 XML 和文件归属。最多等待 sys.boot_completed，整体硬上限 120 秒，每个 Binder/硬件调用单独 timeout 2 秒。完成后禁用五个包和两个精确接收器，启动现有 8080 网页服务以及只绑定 127.0.0.1:8766 的硬件服务；检查 `/proc/*/cmdline` 避免重复启动相同命令的 httpd。启动 PlayerService，再发 -1→144→102，4 秒后有限重试一次。**不发 turn_center 或任何自动电机动作**，保留用户手动朝向；没有电机校准、EEPROM 保存或测试 JNI。\n\n这个 BSP 的标准 volume_music 键不可靠，优先读取应用私有 `player_settings.xml` 的 `volume_step`；合法 3..15，0..2 映射为3；私有值缺失/异常才读系统键，再回退10/15。北京时间22:00–07:59启动硬件先限制为3，08:00恢复由端侧服务管理。开关13→19严格先于Lineout和Master，随后逐项读回。MIC1 amp=4/7、ADC=5、MIC1_G stage=5为暂定防削波配置，不保证远场效果；音频HAL路由可覆盖增益，应用在启动/开播时通过受限`audio_profile`接口再应用并验证。\n\n日志 `/data/local/tmp/xiaobai-boot.log` 每次启动覆盖，任务有限，无凭据。无线 root ADB 5555 是用户明确要求的维护口，应仅在可信隔离 LAN 使用。\n\n## 接口\n\n根进程命令：`/system/xbin/busybox httpd -p 127.0.0.1:8766 -h /data/local/xiaobai-hardware`。\n\n- 仅 GET，REMOTE_ADDR 必须严格等于 127.0.0.1。\n- `/cgi-bin/mixer?step=N`，原样十进制 N=3..15，拒绝重复/额外参数、URL 编码、前导零、注入串。\n- Lineout=floor(N*31/15)，Master=floor(N*63/15)，开关13和19开启；逐项检查退出码，并验证最终读回。\n- 成功 `{\"ok\":true,\"step\":8,\"lineout\":16,\"master\":33}`；无 query 只读返回 `{\"ok\":true,\"lineout\":...,\"master\":...}`。\n- 非法400、远程403、方法405、硬件/锁异常503；仅固定 JSON 错误，不回显参数、shell、路径。\n- 每个 tinymix 有1秒硬上限；原子目录锁拒绝并发而不等待。普通退出/TERM清锁；冷启动检测硬件httpd尚未运行时会用rmdir清理空残留锁，再启动监听。运行中的CGI被SIGKILL可能残留锁，主代理需确认没有正在处理的CGI再清理，避免误删活锁。\n- 支持 `Master Playback Volume: 49` 等精确名称数字输出；13/19 按 `Audio Spk Switch: On` / `Audio speaker out: On` 验证。未知格式故障关闭。\n\nroot 服务不会区分不同本地应用；权限只限这个固定音量范围，不是认证通用 root。不要通过8080或远程后端代理该端口。",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "file:///root/work/xiaobai-ai/device/data/qa-corpus-sources.md",
+      "title": "320条儿童QA语料来源与边界",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "## 用途与兼容边界\n\n- 交付对象：`xiaobai-qa.json`，UTF-8、无 BOM、顶层 JSON 数组；每条只含 `question`、`keywords`、`answer`、`face`。\n- 原审计副本 `device-qa.json` 的顶层也是数组，含 `keywords` 数组、字符串 `answer` 和整数 `face`。读取了脱敏 QA 与 `StandaloneBrain.loadQaDb` 的相关代码片段，没有修改 Java、配置、用户记忆或其他数据。\n- `question` 是供维护者检索的标准问法，并原样包含在 `keywords` 中。旧加载器读取 `keywords` / `answer` / `face`，忽略额外的 `question` 即可；没有用 `aliases` 替代 `keywords`。\n- 编写了 320 个不同的问题，分为宇宙、光声力、自然环境、植物生态、动物、人体、日常材料、科技安全八组，每组 40 条；分组只用于编写与校对，不增加部署字段。\n- 已保留旧 20 个主题并重新校对答案。原 48 个别名中保留 47 个；仅移除容易误把普通天气描述命中科普的 `打雷下雨`，以 `为什么会打雷` 等明确问句替代。\n- 当前有 679 个不重复的关键词说法，每条至少两个自然问法。检查会忽略空白、标点和全角半角差异，再验证一个别名只属于一个问题；这不声称已经证明所有模糊语义匹配都无冲突。\n- 语料查询可做到 **0 次网络查询**，不需要在线大模型生成答案。这**不是 0ms** 的端到端响应承诺：语音识别、实际匹配、语音合成与播放仍需要时间。本次没有测试声学识别延迟、APK 或硬件。",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "- 旧语料中的打哈欠“缺氧”解释改为“不一定是缺氧”，并保留机制仍在研究；做梦的具体作用也写明“还在研究”，不把梦说成预言。\n- 鱼的眼睑表述改成“多数鱼”，不把少数例外写没；恐龙区分非鸟类恐龙与仍存活的鸟类后代，去掉未核对的旧灭绝年数。\n- 飞机升力同时涉及空气运动、压力分布和向下推空气；没有采用空气必须在机翼后缘同时到达的错误解释。\n- 叶绿素的颜色说明同时考虑反射和透过；海水盐分不只归因于蒸发，海水蓝色不只归因于倒映天空。\n- 蚂蚁的搬运能力只解释相对体重和身体尺度，不编造统一的几十倍、上百倍。\n- 疫苗、抗生素、触电、野蘑菇、激光、电池鼓包等条目采用谨慎表述，强调大人或医生处理，不含用药剂量、危险实验步骤或保证安全的绝对措辞。\n- 答案要求 20–80 个 Unicode 字符，同时至少 20 个汉字；标点和阿拉伯数字计入字符数。实测答案为 35–48 字符，最短含 32 个汉字。自然口语，不添加来源编号到会被朗读的答案中。\n- 无“本地”“零延迟”等宣传，无机器人控制口令；科学问题里的机器、电路与传感器解释不等于设备指令。",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "file:///root/work/xiaobai-ai/device/data/emotion-map.md",
+      "title": "原厂表情枚举与15码白名单静态依据",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "## 用户编号纠错（必须保留）\n\n| 用户列法 | 真实 installed exact name | 实际用途 | 本 policy 的安全替代 |\n|---|---|---|---|\n| 107 害羞/羞涩 | `CRY_END = 107 (0x6b)` | 哭动画结束阶段；`mAnimationState=2`，播放哭资源后安排回眨眼 | `POOR=140` 仅作羞涩/不好意思的拟态代理；**无已证实 SHY 枚举** |\n| 109 惊讶 | `CLOCK_END = 109 (0x6d)` | 清理时钟并延迟进入 `SLEEP_START=102` | `AMAZED=119` |\n| 110 困惑 | `APPLIANCES_START = 110 (0x6e)` | 建立 `Appliances` 专用视图，随后延迟进入睡眠；不是困惑 | `PUZZLED=120` |\n| 103 调皮 | `SLEEP_END = 103 (0x67)` | 原厂唤醒/睡眠结束路径；可能停止相机预览，不是调皮 | `SQUINT=137` 为斜眼/轻蔑资源的玩笑代理 |\n\n`knownFace(103/107/109/110)` 全部返回 `false`；不要把这些错误编号原样发出去。103/105/107 是真实但本模块故意排除的生命周期/结束码，不等于“未知枚举”。\n\n## 本模块允许的显示选择：15 个码\n\n“允许”表示本次静态审查的表情/显示选择，不是 MCU/实机安全认证。`knownFace(int)` 是严格白名单，**不是整个 Animation 枚举的 membership**。\n\n| ID | 原厂 exact name | 实际资源/视图 | 含义与使用边界 |\n|---|---|---|---|\n| 101 | `BLINK` | `MyText.start()` / `startBlink()` | 眨眼/常态眼睛 |\n| 102 | `SLEEP_START` | `animation_sleep_start` | 闭眼待机；原厂还安排亮度变暗，仅明确休息状态使用 |\n| 104 | `SMILE_START` | `animation_smile` | 笑脸；happy/soothe 的显示代理，不作所有回答结束的强制默认 |\n| 106 | `CRY_START` | `animation_cry_start` | 哭泣/委屈 |\n| 118 | `ANGER` | `animation_anger_start` | 生气 |\n| 119 | `AMAZED` | `animation_amazed_start` | 惊讶/吃惊 |\n| 120 | `PUZZLED` | `animation_puzzle_start` | 困惑/好奇；**这里只是画面，不发送物理歪头** |\n| 121 | `SAD` | `animation_sad_start` | 伤心/低落 |\n| 135 | `HEARTBEAT` | `HeartBeatView` | 心跳爱心；praise/flirt |\n| 136 | `EARNEAST` | `animtion_renzhen_start` | 认真专注；保留原厂拼写错误，离线/云端 QA 都选此码 |\n| 137 | `SQUINT` | `animation_contempt` | 斜眼/轻蔑资源；作为 joke/调皮的拟态代理 |\n| 139 | `SPEECHLESS` | `animation_speechless` | 无语 |\n| 140 | `POOR` | `animation_poor` | 可怜/委屈；作为 shame/羞涩代理，非真正 SHY |\n| 141 | `CONSIDER` | `animation_consider` | 思考；原厂 `mCurrStatus=11` 的状态门可能阻挡讲话动画 |\n| 1003 | `SPEAK_START` | `SpeakingView.start()` / `disposeSpeekStart()` | 讲话显示；由 owner 决定是否覆盖选定情绪，原厂有当前状态门控 |",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "## 最小接口、优先级与整合约定\n\n新增 `com.xiaobai.player.EmotionPolicy` 为 final 纯 JVM 类，仅依赖 `java.util.Locale` / `java.util.regex.Pattern`；无 Android、Handler、Thread、广播、I/O、舵机或时间状态。\n\n```java\npublic static boolean knownFace(int face);\npublic static int faceFor(String text);\npublic static int preferredMusicFace(String title);\n```\n\n- `faceFor` 未匹配、null、空串返回 `NO_FACE=0`；owner 保留当前选择，不能把 0 发给原厂。短语规则不是整套响应字典的粗 `contains` 抢路由。\n- 媒体/对话 stop、pause、cancel 和明确否定动作先返回 0，**不执行停止**，把处理权保留给 parent 的实际意图层。\n- QA 优先于情绪词：`我很好奇，为什么天是蓝的` 仍为 `EARNEAST=136`。不负责回答 QA，也不区分离线/云端。\n- 情绪表：praise/flirt→135；shame→140（代理）；cry→106；sad→121；joke→137（代理）；angry→118；curious→120；think→141；soothe/happy→104（代理）；surprise→119；speechless→139；明确 sleep→102；显式 talk/speak 显示标签→1003。\n- 音乐已选定后按 title 保守选脸：悲伤/离别→121；爱情/甜蜜→135；舞曲/摇滚/搞怪→137；舒缓/纯音乐/摇篮曲→136；未匹配→104。悲伤优先于爱情。**仅标题启发式，不声称分析音频情绪**；音乐方法不选 102、不识别语音意图。\n- parent 的所有发出、临时讲话表情、播放完成恢复、延迟回调都经 `emitForGeneration` 等已有 generation 边界；需要 `knownFace` 二次白名单检查。已过期 generation 不得恢复旧脸。\n- parent 保存当次 `selectedFace`，结束回答恢复它（QA 136、爱心 135 等），不要一律恢复 104。本模块没有自行调用 Handler 或 emit；本次未改 `PlayerService` / `StandaloneBrain`。\n- 原厂 `disposeReceiver` 在 wifi、当前状态、相机/时钟/充电/新闻模式下可能忽略请求；“code 存在”不代表任意状态都能显示。此静态核对未验证设备实际画面，也未改原厂状态门控。\n- 细微摆头、用户头部角度保持、固件保护与硬件验收由 parent 单独处理，本 policy 没有任何头部动作，也不声称 DOA。",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/source-apk-consistency.json",
+      "title": "15个Java源文件与历史编译产物一致性",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "[\n  {\n    \"java\": \"AudioProfile.java\",\n    \"source_sha256\": \"6a26bcddf1a162ed34cdb5adc8a63a70137b4be1342313088949ac97eaf4ed61\",\n    \"compiled_equal\": true\n  },\n  {\n    \"java\": \"BootReceiver.java\",\n    \"source_sha256\": \"a77d26bb5a10176f99d4a149a421d30143089c094aefc239ec50ed634497802a\",\n    \"compiled_equal\": true\n  },\n  {\n    \"java\": \"DeviceSteward.java\",\n    \"source_sha256\": \"51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee\",\n    \"compiled_equal\": true\n  },\n  {\n    \"java\": \"EarManager.java\",\n    \"source_sha256\": \"7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189\",\n    \"compiled_equal\": true\n  },",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "{\n    \"java\": \"VerifiedTls.java\",\n    \"source_sha256\": \"0e397dc1a23cfdeaec63bf6f94cd4597575b5eac2f0c2fc7e55f8dd69d1ab171\",\n    \"compiled_equal\": true\n  },\n  {\n    \"java\": \"VisualizerView.java\",\n    \"source_sha256\": \"33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954\",\n    \"compiled_equal\": true\n  }\n]",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/VisualizerView.java",
+      "title": "黑胶与合成音浪绘制源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "// 1. 旋转黑胶唱片 (中心在 400, 200)\n        float cx = w * 0.5f;\n        float cy = h * 0.45f;\n        float diskRadius = Math.min(w, h) * 0.32f;\n\n        diskAngle = (diskAngle + dt * 45.0f) % 360.0f; // 约 30 RPM 匀速旋转",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "double timeSec = now / 1000.0;\n\n        for (int i = 0; i < numBars; i++) {\n            // 用谐波混合生成类似真实音乐的动感起伏\n            double wave = Math.abs(Math.sin(timeSec * 3.5 + i * 0.6) * Math.cos(timeSec * 2.1 + i * 0.3));\n            float targetH = (float) (20.0 + wave * (maxBarH - 20.0));",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/MusicActivity.java",
+      "title": "媒体屏显窗口与停止入口源码",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "@Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        instance = this;\n\n        // 全屏沉浸式无标题 + 系统顶级悬浮窗口（确保盖过底层的 GifActivity 眼睛）\n        requestWindowFeature(Window.FEATURE_NO_TITLE);\n        getWindow().setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT);\n        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,\n                WindowManager.LayoutParams.FLAG_FULLSCREEN);\n        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n\n        visualizerView = new VisualizerView(this);\n        String title = getIntent().getStringExtra(\"title\");\n        if (title != null) {\n            visualizerView.setTitle(title);\n        }\n        visualizerView.setEmotion(getIntent().getIntExtra(\"emotion\", 104));\n\n        // 点击屏幕任意位置即可掐断播放并退出\n        visualizerView.setOnClickListener(this);\n        setContentView(visualizerView);\n\n        closeReceiver = new CloseReceiver(this);\n        registerReceiver(closeReceiver, new IntentFilter(ACTION_CLOSE_UI));\n    }\n\n    @Override\n    public void onClick(View v) {\n        Intent stopIntent = new Intent(this, PlayerService.class);\n        stopIntent.setAction(PlayerService.ACTION_STOP);\n        startService(stopIntent);\n        finish();",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/offline-asr-feasibility.md",
+      "title": "历史API19离线ASR可行性审查（不是设备验收）",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "## 结论：PARTIAL；没有已验证可在这台机器人运行的通用离线 ASR\n\n- **发现了值得移植的小中文完整 ASR，而非只推荐重型 SenseVoice**：`sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01`，实际模型 + tokens **26,355,706 bytes / 25.135 MiB**。已使用既有 `/opt/xiaobai-venv` 的真实 sherpa-onnx 2.0.1 在 **x86_64 host 单线程**运行，三个公开真实录音均输出中文句子；峰值 RSS **124,432 KiB / 121.52 MiB**。这是 host 推理证据，**不是机器人端运行成功、实时性或儿童问答准确率证明**。\n- **直接使用公开 Android 预编译包不可行**：下载并用真实 GNU readelf 检查 ARMv7 `.so`，确认 ONNX Runtime 缺少 `DT_HASH`，而且带 API27 编译标记并导入 API23 才有的符号；JNI 的 API21 / Gradle minSdk21 不能替依赖保证兼容。Android GNU hash 支持实际从 API23 起，并非“Android5/API21 就一定支持”。[1][3][12] Bionic 标明被导入的 atfork / stdio 变量自 API23 提供。[21]\n- **当前短时阻塞是 API19 native toolchain / runtime backport，不是模型文件太大**。`/opt/android-ndk` 不存在，SDK 下无 NDK，PATH 无 C/C++ compiler / CMake / Ninja / qemu-arm。SDK 有 `platforms/android-19/android.jar`，只能证明 Java SDK 存在，不能编译 ASR ARM native runtime。未下载巨大的 NDK，未编译 ARM ASR，未尝试加载到设备。\n- **原厂是本地 CAE 唤醒 + 云端听写，未发现可复用的完整本地 ASR 声学资源**。`gongzi.jet` / `xiaobai.jet` 由 CAE 消费；`libmsc.so` 存在、Java 有 buildGrammar API，不等于本地 ASR 模型/许可证存在。\n- **仅 KWS 不满足“听懂数百儿童问题”**。固定主题词命中可做离线科普点播/引导问答；真正的百题口语问答仍需完整 ASR，或者明确收窄成经过测试的有限短语 grammar + 拒识。无网、无 LLM 的答案检索/TTS 可成立，但语音输入这一环尚未在设备验收。",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/review-reconciliation.json",
+      "title": "历史独立复核与当前源码快照对齐",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"handle\": \"deleg_18c5c6ee\",\n    \"result_file\": \"docs/evidence/historical-readonly-review.json\",\n    \"verdict\": \"failed_for_historical_snapshot\"",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "\"still_open_defect_count\": 5,\n  \"current_residual_pass_controls\": [",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/current-boundary-recheck.txt",
+      "title": "当前源码12项联合边界回归复验",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Ran 12 tests in 9.989s\n\nOK",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/current-tls-recheck.txt",
+      "title": "当前VerifiedTls六项主机TLS与SDK19复验",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Ran 6 tests in 7.061s\n\nOK",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/historical-readonly-review.json",
+      "title": "旧源码快照独立复核10场景原始结果",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"new_story_still_playing\": false,\n          \"actual_native_text\": \"过期的旧回答\",\n          \"expected\": \"后来的用户故事请求取消旧云端回答，不得迟到抢播\"",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "file:///root/work/xiaobai-ai/player/src/com/xiaobai/player/VerifiedTls.java",
+      "title": "当前实例级证书链与TLS协议验证实现",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "SSLContext context = SSLContext.getInstance(\"TLS\");\n            context.init(null, new TrustManager[]{new SystemThenAddedTrustManager(system, added)}, null);",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/current-residual-review-recheck.json",
+      "title": "当前源码九场景补充复验：三通过六失败",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"scenario_count\": 9,\n  \"scenario_pass_count\": 3,\n  \"scenario_fail_count\": 6",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/independent-document-review.json",
+      "title": "八份入口文档独立验收（非发布许可）",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"passed\": true,\n    \"issues\": [],\n    \"suggestions\": []",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/historical-independent-owner-probes.json",
+      "title": "第二批旧快照生活管家与兼容响应独立探针",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"probe\": \"legacy-head-bypass\",\n      \"returncode\": 1",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/historical-independent-intent-boundaries.json",
+      "title": "第二批旧快照文字路由与声画独立探针",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"case\": \"tts-completion-error\",\n      \"returncode\": 1",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/safe-resource-readback.json",
+      "title": "基础百科、21提示、5故事当前设备文件读回",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"qa_rows\": 320,\n  \"qa_aliases\": 679,\n  \"prompt_count\": 21,\n  \"story_count\": 5,\n  \"file_count\": 27",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/safe-staging-verification.json",
+      "title": "新版备选包和旧版备份本体私有目录读回（未安装）",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"resident_package_unchanged\": true,\n  \"candidate_installed\": false",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "file:///root/work/xiaobai-ai/docs/evidence/safe-import-final-readback.json",
+      "title": "安全导入最终只读读回：资源、备选包和未替换安装版本",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "\"counts\": {\n    \"qa_rows\": 320,\n    \"qa_aliases\": 679,\n    \"prompt_count\": 21,\n    \"story_count\": 5,\n    \"resource_file_count\": 27,\n    \"staged_file_count\": 3,\n    \"exact_file_targets_checked\": 31\n  },",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "\"installed_package_unchanged\": true,\n  \"candidate_installed\": false,",
+          "added": "2026-11-09"
+        }
+      ]
+    }
+  ]
+}

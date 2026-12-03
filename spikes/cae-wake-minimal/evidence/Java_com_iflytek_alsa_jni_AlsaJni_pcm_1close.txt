@@ -1,0 +1,53 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001f34 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close>:
+    1f34:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    1f38:	4615      	mov	r5, r2
+    1f3a:	4c14      	ldr	r4, [pc, #80]	@ (1f8c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x58>)
+    1f3c:	4b14      	ldr	r3, [pc, #80]	@ (1f90 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x5c>)
+    1f3e:	447c      	add	r4, pc
+    1f40:	58e6      	ldr	r6, [r4, r3]
+    1f42:	4630      	mov	r0, r6
+    1f44:	46b0      	mov	r8, r6
+    1f46:	f7ff ecce 	blx	18e4 <pthread_mutex_lock@plt>
+    1f4a:	4b12      	ldr	r3, [pc, #72]	@ (1f94 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x60>)
+    1f4c:	2201      	movs	r2, #1
+    1f4e:	58e3      	ldr	r3, [r4, r3]
+    1f50:	701a      	strb	r2, [r3, #0]
+    1f52:	b13d      	cbz	r5, 1f64 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x30>
+    1f54:	4628      	mov	r0, r5
+    1f56:	f7ff ed4a 	blx	19ec <pcm_close@plt>
+    1f5a:	4b0f      	ldr	r3, [pc, #60]	@ (1f98 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x64>)
+    1f5c:	2200      	movs	r2, #0
+    1f5e:	58e3      	ldr	r3, [r4, r3]
+    1f60:	601a      	str	r2, [r3, #0]
+    1f62:	4605      	mov	r5, r0
+    1f64:	4b0d      	ldr	r3, [pc, #52]	@ (1f9c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x68>)
+    1f66:	58e6      	ldr	r6, [r4, r3]
+    1f68:	6830      	ldr	r0, [r6, #0]
+    1f6a:	b148      	cbz	r0, 1f80 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x4c>
+    1f6c:	f000 f844 	bl	1ff8 <queue_destroy>
+    1f70:	4b0b      	ldr	r3, [pc, #44]	@ (1fa0 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1close+0x6c>)
+    1f72:	2700      	movs	r7, #0
+    1f74:	6037      	str	r7, [r6, #0]
+    1f76:	58e4      	ldr	r4, [r4, r3]
+    1f78:	6820      	ldr	r0, [r4, #0]
+    1f7a:	f7ff eccc 	blx	1914 <_ZdlPv@plt>
+    1f7e:	6027      	str	r7, [r4, #0]
+    1f80:	4640      	mov	r0, r8
+    1f82:	f7ff ecbc 	blx	18fc <pthread_mutex_unlock@plt>
+    1f86:	4628      	mov	r0, r5
+    1f88:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    1f8c:	300e      	adds	r0, #14
+    1f8e:	0000      	movs	r0, r0
+    1f90:	ffc8 ffff 			@ <UNDEFINED> instruction: 0xffc8ffff
+    1f94:	ffc4 ffff 			@ <UNDEFINED> instruction: 0xffc4ffff
+    1f98:	ffbc ffff 			@ <UNDEFINED> instruction: 0xffbcffff
+    1f9c:	ffcc ffff 			@ <UNDEFINED> instruction: 0xffccffff
+    1fa0:	ffdc ffff 			@ <UNDEFINED> instruction: 0xffdcffff

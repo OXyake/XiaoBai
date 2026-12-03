@@ -1,0 +1,41 @@
+{
+  "suites": [
+    {
+      "log": "weather-final.log",
+      "tests": 146,
+      "passed": 146,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "log": "core-weather-final.log",
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "log": "router-compat-final.log",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "unique_tests": 174,
+  "protected_changes": [
+    "module-api/src/com/xiaobai/module/WeatherDates.java",
+    "offline-core/src/com/xiaobai/core/LocalRouter.java"
+  ],
+  "sha256": {
+    "module-api/src/com/xiaobai/module/WeatherDates.java": "bfeacd5c20670896899543414ca1f8dda889fd2512b8cf7c62183ebc28204491",
+    "offline-core/src/com/xiaobai/core/LocalRouter.java": "d474be837d041dc5e4675816028d15283a108e23af4ee47a34207c515e8e66da",
+    "weather-module/tests/WeatherDatesHarness.java": "bbc72150d1aeee1a788e82e956d8adf3232371cdea5279a594e60975d2bf2f43",
+    "weather-module/tests/test_weather_dates.py": "041d44b166f0722fd149be058022951def1b733b558de85d5350b9185964d288",
+    "weather-module/tests/BoundaryHarness.java": "bdfe18561120d04315c196d2276ab64b1dfff9634b35367d86e7a2f8ee17da28",
+    "weather-module/tests/test_weather_boundary.py": "2e8f8db9a9cd212b9589cb1fb1134cd894585168929c092dc5fe292b543098b9",
+    "offline-core/tests/test_local_router_regex_compat.py": "edfde797b8d4519005fd1e5f77add42a9df089883e0efef2dd12c7b108cda151"
+  },
+  "device_operations": false,
+  "public_weather_requests": false
+}

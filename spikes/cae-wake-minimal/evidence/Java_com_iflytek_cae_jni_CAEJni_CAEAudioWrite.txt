@@ -1,0 +1,50 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libcae.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+000a0704 <Java_com_iflytek_cae_jni_CAEJni_CAEAudioWrite>:
+   a0704:	e59fc090 	ldr	ip, [pc, #144]	@ a079c <Java_com_iflytek_cae_jni_CAEJni_CAEAudioWrite+0x98>
+   a0708:	e92d41f0 	push	{r4, r5, r6, r7, r8, lr}
+   a070c:	e79fc00c 	ldr	ip, [pc, ip]
+   a0710:	e1a05003 	mov	r5, r3
+   a0714:	e1a04000 	mov	r4, r0
+   a0718:	e5dc3000 	ldrb	r3, [ip]
+   a071c:	e1a08002 	mov	r8, r2
+   a0720:	e59d7018 	ldr	r7, [sp, #24]
+   a0724:	e3530000 	cmp	r3, #0
+   a0728:	0a000006 	beq	a0748 <Java_com_iflytek_cae_jni_CAEJni_CAEAudioWrite+0x44>
+   a072c:	e59f106c 	ldr	r1, [pc, #108]	@ a07a0 <Java_com_iflytek_cae_jni_CAEJni_CAEAudioWrite+0x9c>
+   a0730:	e3a00003 	mov	r0, #3
+   a0734:	e59f2068 	ldr	r2, [pc, #104]	@ a07a4 <Java_com_iflytek_cae_jni_CAEJni_CAEAudioWrite+0xa0>
+   a0738:	e1a03007 	mov	r3, r7
+   a073c:	e08f1001 	add	r1, pc, r1
+   a0740:	e08f2002 	add	r2, pc, r2
+   a0744:	ebfd9afa 	bl	7334 <__android_log_print@plt>
+   a0748:	e5943000 	ldr	r3, [r4]
+   a074c:	e1a01005 	mov	r1, r5
+   a0750:	e1a00004 	mov	r0, r4
+   a0754:	e3a02000 	mov	r2, #0
+   a0758:	e59332e0 	ldr	r3, [r3, #736]	@ 0x2e0
+   a075c:	e12fff33 	blx	r3
+   a0760:	e1a02007 	mov	r2, r7
+   a0764:	e1a06000 	mov	r6, r0
+   a0768:	e1a00008 	mov	r0, r8
+   a076c:	e1a01006 	mov	r1, r6
+   a0770:	ebfe6601 	bl	39f7c <CAEAudioWrite>
+   a0774:	e594c000 	ldr	ip, [r4]
+   a0778:	e1a02006 	mov	r2, r6
+   a077c:	e1a01005 	mov	r1, r5
+   a0780:	e3a03000 	mov	r3, #0
+   a0784:	e59cc300 	ldr	ip, [ip, #768]	@ 0x300
+   a0788:	e1a07000 	mov	r7, r0
+   a078c:	e1a00004 	mov	r0, r4
+   a0790:	e12fff3c 	blx	ip
+   a0794:	e1a00007 	mov	r0, r7
+   a0798:	e8bd81f0 	pop	{r4, r5, r6, r7, r8, pc}
+   a079c:	000617a8 	andeq	r1, r6, r8, lsr #15
+   a07a0:	00048ad8 	ldrdeq	r8, [r4], -r8	@ <UNPREDICTABLE>
+   a07a4:	00048c20 	andeq	r8, r4, r0, lsr #24

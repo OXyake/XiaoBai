@@ -1,0 +1,87 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001af0 <_Z16RecordThreadFuncPv>:
+    1af0:	e92d 4df3 	stmdb	sp!, {r0, r1, r4, r5, r6, r7, r8, sl, fp, lr}
+    1af4:	4680      	mov	r8, r0
+    1af6:	4c24      	ldr	r4, [pc, #144]	@ (1b88 <_Z16RecordThreadFuncPv+0x98>)
+    1af8:	4b24      	ldr	r3, [pc, #144]	@ (1b8c <_Z16RecordThreadFuncPv+0x9c>)
+    1afa:	447c      	add	r4, pc
+    1afc:	58e2      	ldr	r2, [r4, r3]
+    1afe:	6813      	ldr	r3, [r2, #0]
+    1b00:	4692      	mov	sl, r2
+    1b02:	b15b      	cbz	r3, 1b1c <_Z16RecordThreadFuncPv+0x2c>
+    1b04:	4b22      	ldr	r3, [pc, #136]	@ (1b90 <_Z16RecordThreadFuncPv+0xa0>)
+    1b06:	58e6      	ldr	r6, [r4, r3]
+    1b08:	2301      	movs	r3, #1
+    1b0a:	7033      	strb	r3, [r6, #0]
+    1b0c:	f7ff eee4 	blx	18d8 <_Znaj@plt>
+    1b10:	4b20      	ldr	r3, [pc, #128]	@ (1b94 <_Z16RecordThreadFuncPv+0xa4>)
+    1b12:	4637      	mov	r7, r6
+    1b14:	58e3      	ldr	r3, [r4, r3]
+    1b16:	9301      	str	r3, [sp, #4]
+    1b18:	4605      	mov	r5, r0
+    1b1a:	e01b      	b.n	1b54 <_Z16RecordThreadFuncPv+0x64>
+    1b1c:	4618      	mov	r0, r3
+    1b1e:	e02f      	b.n	1b80 <_Z16RecordThreadFuncPv+0x90>
+    1b20:	4b1d      	ldr	r3, [pc, #116]	@ (1b98 <_Z16RecordThreadFuncPv+0xa8>)
+    1b22:	58e6      	ldr	r6, [r4, r3]
+    1b24:	4630      	mov	r0, r6
+    1b26:	46b3      	mov	fp, r6
+    1b28:	f7ff eedc 	blx	18e4 <pthread_mutex_lock@plt>
+    1b2c:	f8da 0000 	ldr.w	r0, [sl]
+    1b30:	b118      	cbz	r0, 1b3a <_Z16RecordThreadFuncPv+0x4a>
+    1b32:	4629      	mov	r1, r5
+    1b34:	4642      	mov	r2, r8
+    1b36:	f7ff eedc 	blx	18f0 <pcm_read@plt>
+    1b3a:	4606      	mov	r6, r0
+    1b3c:	4658      	mov	r0, fp
+    1b3e:	f7ff eede 	blx	18fc <pthread_mutex_unlock@plt>
+    1b42:	b966      	cbnz	r6, 1b5e <_Z16RecordThreadFuncPv+0x6e>
+    1b44:	4b15      	ldr	r3, [pc, #84]	@ (1b9c <_Z16RecordThreadFuncPv+0xac>)
+    1b46:	58e3      	ldr	r3, [r4, r3]
+    1b48:	6818      	ldr	r0, [r3, #0]
+    1b4a:	b118      	cbz	r0, 1b54 <_Z16RecordThreadFuncPv+0x64>
+    1b4c:	4629      	mov	r1, r5
+    1b4e:	4642      	mov	r2, r8
+    1b50:	f000 fabf 	bl	20d2 <queue_write>
+    1b54:	9a01      	ldr	r2, [sp, #4]
+    1b56:	7813      	ldrb	r3, [r2, #0]
+    1b58:	2b00      	cmp	r3, #0
+    1b5a:	d0e1      	beq.n	1b20 <_Z16RecordThreadFuncPv+0x30>
+    1b5c:	e00b      	b.n	1b76 <_Z16RecordThreadFuncPv+0x86>
+    1b5e:	4b10      	ldr	r3, [pc, #64]	@ (1ba0 <_Z16RecordThreadFuncPv+0xb0>)
+    1b60:	58e3      	ldr	r3, [r4, r3]
+    1b62:	781b      	ldrb	r3, [r3, #0]
+    1b64:	b13b      	cbz	r3, 1b76 <_Z16RecordThreadFuncPv+0x86>
+    1b66:	490f      	ldr	r1, [pc, #60]	@ (1ba4 <_Z16RecordThreadFuncPv+0xb4>)
+    1b68:	2006      	movs	r0, #6
+    1b6a:	4a0f      	ldr	r2, [pc, #60]	@ (1ba8 <_Z16RecordThreadFuncPv+0xb8>)
+    1b6c:	4633      	mov	r3, r6
+    1b6e:	4479      	add	r1, pc
+    1b70:	447a      	add	r2, pc
+    1b72:	f7ff eeca 	blx	1908 <__android_log_print@plt>
+    1b76:	4628      	mov	r0, r5
+    1b78:	2300      	movs	r3, #0
+    1b7a:	703b      	strb	r3, [r7, #0]
+    1b7c:	f7ff eeca 	blx	1914 <_ZdlPv@plt>
+    1b80:	b002      	add	sp, #8
+    1b82:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+    1b86:	bf00      	nop
+    1b88:	3452      	adds	r4, #82	@ 0x52
+    1b8a:	0000      	movs	r0, r0
+    1b8c:	ffbc ffff 			@ <UNDEFINED> instruction: 0xffbcffff
+    1b90:	ffc0 ffff 			@ <UNDEFINED> instruction: 0xffc0ffff
+    1b94:	ffc4 ffff 			@ <UNDEFINED> instruction: 0xffc4ffff
+    1b98:	ffc8 ffff 			@ <UNDEFINED> instruction: 0xffc8ffff
+    1b9c:	ffcc ffff 			@ <UNDEFINED> instruction: 0xffccffff
+    1ba0:	ffd0 ffff 			@ <UNDEFINED> instruction: 0xffd0ffff
+    1ba4:	17c2      	asrs	r2, r0, #31
+    1ba6:	0000      	movs	r0, r0
+    1ba8:	17c9      	asrs	r1, r1, #31
+	...

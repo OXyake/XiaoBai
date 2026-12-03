@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "apk": "/root/work/xiaobai-ai/releases/weather-20261109-candidate-2/xiaobai-weather.apk",
+      "sha256": "bbd21e67f3cecce82785ee3460e4bcdcaec4f864ff3db0637a5397b398437eac",
+      "bytes": 33109,
+      "source_matches_now": {
+        "module-api/aidl/com/xiaobai/module/IWeatherEvents.aidl": true,
+        "module-api/aidl/com/xiaobai/module/IWeatherModule.aidl": true,
+        "module-api/build_snapshot.py": true,
+        "module-api/src/com/xiaobai/module/WeatherContract.java": true,
+        "module-api/src/com/xiaobai/module/WeatherDates.java": true,
+        "weather-module/AndroidManifest.xml": true,
+        "weather-module/build.py": true,
+        "weather-module/src/com/xiaobai/weather/WeatherCache.java": true,
+        "weather-module/src/com/xiaobai/weather/WeatherEngine.java": true,
+        "weather-module/src/com/xiaobai/weather/WeatherHttp.java": true,
+        "weather-module/src/com/xiaobai/weather/WeatherService.java": true,
+        "weather-module/src/com/xiaobai/weather/WeatherTls.java": true
+      }
+    },
+    {
+      "apk": "/root/work/xiaobai-ai/releases/weather-core-20261109-candidate-1/xiaobai-offline-core.apk",
+      "sha256": "8260544643b57036b7e80ced780ba99c415e7752be23db49e1d687f7623e16a6",
+      "bytes": 33671654,
+      "source_matches_now": {
+        "module-api/aidl/com/xiaobai/module/ILocalEvents.aidl": true,
+        "module-api/aidl/com/xiaobai/module/ILocalModule.aidl": true,
+        "module-api/aidl/com/xiaobai/module/IWeatherEvents.aidl": true,
+        "module-api/aidl/com/xiaobai/module/IWeatherModule.aidl": true,
+        "module-api/android-src/com/xiaobai/module/LocalModuleService.java": true,
+        "module-api/android-src/com/xiaobai/module/ModuleClient.java": true,
+        "module-api/build_snapshot.py": true,
+        "module-api/src/com/xiaobai/module/CommandGate.java": true,
+        "module-api/src/com/xiaobai/module/InteractionTimeline.java": true,
+        "module-api/src/com/xiaobai/module/LocalProtocol.java": true,
+        "module-api/src/com/xiaobai/module/WeatherContract.java": true,
+        "module-api/src/com/xiaobai/module/WeatherDates.java": true,
+        "offline-core/AndroidManifest.xml": true,
+        "offline-core/build.py": true,
+        "offline-core/package_assets.py": true,
+        "offline-core/src/com/xiaobai/core/AssetStore.java": true,
+        "offline-core/src/com/xiaobai/core/BundleContent.java": true,
+        "offline-core/src/com/xiaobai/core/CoreActivity.java": true,
+        "offline-core/src/com/xiaobai/core/CoreBootReceiver.java": true,
+        "offline-core/src/com/xiaobai/core/CoreController.java": true,
+        "offline-core/src/com/xiaobai/core/CoreService.java": true,
+        "offline-core/src/com/xiaobai/core/CoreState.java": true,
+        "offline-core/src/com/xiaobai/core/Decision.java": true,
+        "offline-core/src/com/xiaobai/core/LocalRouter.java": true,
+        "offline-core/src/com/xiaobai/core/MicCapture.java": true,
+        "offline-core/src/com/xiaobai/core/NativeAsr.java": true,
+        "offline-core/src/com/xiaobai/core/PcmVad.java": true,
+        "offline-core/src/com/xiaobai/core/WeatherClient.java": true
+      }
+    }
+  ],
+  "test_suites": [
+    {
+      "suite": "weather-tests",
+      "run": 40,
+      "passed": 40,
+      "skipped": 0
+    },
+    {
+      "suite": "module-tests",
+      "run": 9,
+      "passed": 7,
+      "skipped": 2
+    },
+    {
+      "suite": "core-tests",
+      "run": 35,
+      "passed": 31,
+      "skipped": 4
+    }
+  ],
+  "total_passed": 78,
+  "total_skipped": 6,
+  "live_host_returncode": 0,
+  "installed_by_this_task": false,
+  "core_wiring": "parent-agent pending",
+  "handoff": "/root/work/xiaobai-ai/weather-module/HANDOFF.md"
+}

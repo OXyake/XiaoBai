@@ -1,0 +1,32 @@
+test_colloquial_requests_and_missing_story_classification (test_spoken_routing.SpokenRoutingTests.test_colloquial_requests_and_missing_story_classification) ... ok
+test_media_qualified_controls_keep_standby_gate (test_spoken_routing.SpokenRoutingTests.test_media_qualified_controls_keep_standby_gate) ... ok
+test_negated_quoted_and_ambient_input_stays_bounded (test_spoken_routing.SpokenRoutingTests.test_negated_quoted_and_ambient_input_stays_bounded) ... ok
+test_next_missing_media_retains_wake_session (test_spoken_routing.SpokenRoutingTests.test_next_missing_media_retains_wake_session) ... ok
+test_next_music_advances_named_selection_and_wraps (test_spoken_routing.SpokenRoutingTests.test_next_music_advances_named_selection_and_wraps) ... ok
+test_next_story_retains_type_and_advances_named_selection (test_spoken_routing.SpokenRoutingTests.test_next_story_retains_type_and_advances_named_selection) ... ok
+test_prefix_suffix_particles_preserve_same_turn_payload (test_spoken_routing.SpokenRoutingTests.test_prefix_suffix_particles_preserve_same_turn_payload) ... ok
+test_repeated_particle_wake_uses_one_cached_prompt (test_spoken_routing.SpokenRoutingTests.test_repeated_particle_wake_uses_one_cached_prompt) ... ok
+test_spoken_controls_delegate_without_replacing_current_media (test_spoken_routing.SpokenRoutingTests.test_spoken_controls_delegate_without_replacing_current_media) ... ok
+test_title_particles_and_story_music_collision (test_spoken_routing.SpokenRoutingTests.test_title_particles_and_story_music_collision) ... FAIL
+
+======================================================================
+FAIL: test_title_particles_and_story_music_collision (test_spoken_routing.SpokenRoutingTests.test_title_particles_and_story_music_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 239, in test_title_particles_and_story_music_collision
+    self.scenario('title_integrity')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 223, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 公子小哥哈喽: unexpected file 
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.expect(SpokenHarness.java:21)
+	at com.xiaobai.core.SpokenHarness.titleIntegrity(SpokenHarness.java:96)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:182)
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.423s
+
+FAILED (failures=1)

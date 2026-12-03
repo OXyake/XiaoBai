@@ -1,0 +1,75 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001e90 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record>:
+    1e90:	b570      	push	{r4, r5, r6, lr}
+    1e92:	461d      	mov	r5, r3
+    1e94:	4c1f      	ldr	r4, [pc, #124]	@ (1f14 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x84>)
+    1e96:	b088      	sub	sp, #32
+    1e98:	4b1f      	ldr	r3, [pc, #124]	@ (1f18 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x88>)
+    1e9a:	4616      	mov	r6, r2
+    1e9c:	447c      	add	r4, pc
+    1e9e:	58e1      	ldr	r1, [r4, r3]
+    1ea0:	780b      	ldrb	r3, [r1, #0]
+    1ea2:	b163      	cbz	r3, 1ebe <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x2e>
+    1ea4:	4b1d      	ldr	r3, [pc, #116]	@ (1f1c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x8c>)
+    1ea6:	58e3      	ldr	r3, [r4, r3]
+    1ea8:	781b      	ldrb	r3, [r3, #0]
+    1eaa:	2b00      	cmp	r3, #0
+    1eac:	d02e      	beq.n	1f0c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x7c>
+    1eae:	491c      	ldr	r1, [pc, #112]	@ (1f20 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x90>)
+    1eb0:	2006      	movs	r0, #6
+    1eb2:	4a1c      	ldr	r2, [pc, #112]	@ (1f24 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x94>)
+    1eb4:	4479      	add	r1, pc
+    1eb6:	447a      	add	r2, pc
+    1eb8:	f7ff ed26 	blx	1908 <__android_log_print@plt>
+    1ebc:	e026      	b.n	1f0c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x7c>
+    1ebe:	f105 0019 	add.w	r0, r5, #25
+    1ec2:	f7ff ed0a 	blx	18d8 <_Znaj@plt>
+    1ec6:	4b18      	ldr	r3, [pc, #96]	@ (1f28 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x98>)
+    1ec8:	58e1      	ldr	r1, [r4, r3]
+    1eca:	6008      	str	r0, [r1, #0]
+    1ecc:	1c69      	adds	r1, r5, #1
+    1ece:	f000 f869 	bl	1fa4 <queue_init>
+    1ed2:	4b16      	ldr	r3, [pc, #88]	@ (1f2c <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x9c>)
+    1ed4:	ad02      	add	r5, sp, #8
+    1ed6:	58e1      	ldr	r1, [r4, r3]
+    1ed8:	6008      	str	r0, [r1, #0]
+    1eda:	4628      	mov	r0, r5
+    1edc:	f7ff ed68 	blx	19b0 <pthread_attr_init@plt>
+    1ee0:	2102      	movs	r1, #2
+    1ee2:	4628      	mov	r0, r5
+    1ee4:	f7ff ed6a 	blx	19bc <pthread_attr_setschedpolicy@plt>
+    1ee8:	2002      	movs	r0, #2
+    1eea:	f7ff ed6e 	blx	19c8 <sched_get_priority_max@plt>
+    1eee:	a908      	add	r1, sp, #32
+    1ef0:	f841 0d20 	str.w	r0, [r1, #-32]!
+    1ef4:	4669      	mov	r1, sp
+    1ef6:	4628      	mov	r0, r5
+    1ef8:	f7ff ed6c 	blx	19d4 <pthread_attr_setschedparam@plt>
+    1efc:	4b0c      	ldr	r3, [pc, #48]	@ (1f30 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0xa0>)
+    1efe:	a801      	add	r0, sp, #4
+    1f00:	4629      	mov	r1, r5
+    1f02:	58e2      	ldr	r2, [r4, r3]
+    1f04:	4633      	mov	r3, r6
+    1f06:	f7ff ed6c 	blx	19e0 <pthread_create@plt>
+    1f0a:	e001      	b.n	1f10 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1start_1record+0x80>
+    1f0c:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+    1f10:	b008      	add	sp, #32
+    1f12:	bd70      	pop	{r4, r5, r6, pc}
+    1f14:	30b0      	adds	r0, #176	@ 0xb0
+    1f16:	0000      	movs	r0, r0
+    1f18:	ffc0 ffff 			@ <UNDEFINED> instruction: 0xffc0ffff
+    1f1c:	ffd0 ffff 			@ <UNDEFINED> instruction: 0xffd0ffff
+    1f20:	147c      	asrs	r4, r7, #17
+    1f22:	0000      	movs	r0, r0
+    1f24:	15c7      	asrs	r7, r0, #23
+    1f26:	0000      	movs	r0, r0
+    1f28:	ffdc ffff 			@ <UNDEFINED> instruction: 0xffdcffff
+    1f2c:	ffcc ffff 			@ <UNDEFINED> instruction: 0xffccffff
+    1f30:	ffe0 ffff 			@ <UNDEFINED> instruction: 0xffe0ffff

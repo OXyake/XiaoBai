@@ -1,0 +1,235 @@
+{
+  "recorded_at": "2026-11-09T04:34:51.401795+00:00",
+  "scope": "Documentation reconciliation, archival evidence and existing local reviewer replay only; no production source/test edits, ADB, device contact, deployment or external API calls in this follow-up.",
+  "historical_review": {
+    "handle": "deleg_18c5c6ee",
+    "result_file": "docs/evidence/historical-readonly-review.json",
+    "verdict": "failed_for_historical_snapshot",
+    "scenario_count": 10,
+    "failure_observation_count": 9,
+    "source_hash_comparison": [
+      {
+        "file": "player/src/com/xiaobai/player/PlayerService.java",
+        "review_sha256": "022887d4994e6c2cb5156979904424af2b8e437a32b6cefe5c2dbda5e418b906",
+        "current_sha256": "07a6e7226e708ce317228334d187128b6a6ba7325270221669ce19b8f9488ca9",
+        "matches_review": false
+      },
+      {
+        "file": "player/src/com/xiaobai/player/StandaloneBrain.java",
+        "review_sha256": "01016f2d4ddfd127e95f87cf4084ab0fba953fb0a284fea77b6237b43b8e9598",
+        "current_sha256": "752ab04d1f9f124d974a312251a788388f79c08c7631131fb1b0492907cae225",
+        "matches_review": false
+      },
+      {
+        "file": "player/src/com/xiaobai/player/OfflineTts.java",
+        "review_sha256": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+        "current_sha256": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+        "matches_review": true
+      },
+      {
+        "file": "player/src/com/xiaobai/player/DeviceSteward.java",
+        "review_sha256": "197ed914c14ebbd13cf93f51256b6c63ce7364cb384c517c02ea66fb026928fc",
+        "current_sha256": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+        "matches_review": false
+      },
+      {
+        "file": "player/src/com/xiaobai/player/EmotionPolicy.java",
+        "review_sha256": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+        "current_sha256": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+        "matches_review": true
+      },
+      {
+        "file": "player/src/com/xiaobai/player/EmotionReplies.java",
+        "review_sha256": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+        "current_sha256": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+        "matches_review": true
+      },
+      {
+        "file": "player/src/com/xiaobai/player/TouchReceiver.java",
+        "review_sha256": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+        "current_sha256": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+        "matches_review": true
+      }
+    ],
+    "unchanged_production_during_original_review": true
+  },
+  "current_rechecks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python -m unittest discover -s tests -p 'test_companion_boundaries.py' -v",
+      "exit_code": 0,
+      "expected_count": 12,
+      "evidence_file": "docs/evidence/current-boundary-recheck.txt",
+      "executed_count": 12,
+      "duration_s": 9.989,
+      "passed": true
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python -m unittest discover -s tests -p 'test_verified_tls.py' -v",
+      "exit_code": 0,
+      "expected_count": 6,
+      "evidence_file": "docs/evidence/current-tls-recheck.txt",
+      "executed_count": 6,
+      "duration_s": 7.061,
+      "passed": true
+    }
+  ],
+  "documentation_scope_baseline": {
+    "recorded_at": "2026-11-09T11:52:05.366316+08:00",
+    "files_checked": 52,
+    "changed": []
+  },
+  "disposition": "Preserve old failed reports by snapshot and verify each relevant contract. Current 12 boundary and 6 TLS unittest rechecks remain passing subset evidence, while nine reviewer scenarios replayed on the frozen documentation snapshot leave six failures across five open defects. No current-source independent code approval or deployment clearance.",
+  "deployment_clearance": false,
+  "outstanding_requirements": [
+    "Close all five replay-confirmed current code defects and obtain independent approval for the exact source/candidate snapshot",
+    "Local wake-before-upload and offline acoustic command acceptance",
+    "Unified calibrated idle-center/interactive-turn/normal-return motion gate and fault protection",
+    "Shared bounded device cache and correct weather freshness/city configuration",
+    "Authorized candidate install, real audio/display/touch, cold boot and long-duration acceptance"
+  ],
+  "additional_historical_reviews": [
+    {
+      "handle": "deleg_9411c0e1/task-0",
+      "verdict": "failed_for_captured_snapshot",
+      "evidence_file": "docs/evidence/historical-independent-owner-probes.json",
+      "source_hashes": {
+        "player/src/com/xiaobai/player/PlayerService.java": "979956d579aa43cea77034b807725e5e2cd8103b9676929ec9498f9d9468a8c8",
+        "player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+        "player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f"
+      },
+      "original_scenarios": 9,
+      "snapshot_note": "The old PlayerService hash differs, but unchanged methods can still contain reported defects. Per-contract current replay is retained below, not blanket dismissal."
+    },
+    {
+      "handle": "deleg_9411c0e1/task-1",
+      "verdict": "failed_for_captured_snapshot",
+      "evidence_file": "docs/evidence/historical-independent-intent-boundaries.json",
+      "source_and_test_sha256": {
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/PlayerService.java": "979956d579aa43cea77034b807725e5e2cd8103b9676929ec9498f9d9468a8c8",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/StandaloneBrain.java": "45d58d7408632c3d053a31d9f1631542c85fc8951b5364729436c83d16816c1b",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/OfflineTts.java": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionReplies.java": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/TouchReceiver.java": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EarManager.java": "7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/MusicActivity.java": "5b858b9e3af0c9cc3ffb266c431b2dc9bb177e4a97ead2732a3d9df77d61a597",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/VisualizerView.java": "33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954",
+        "/root/work/xiaobai-ai/player/src/com/xiaobai/player/FactoryMoodIcon.java": "c9aab6f6734ce9321b2737c88d92cd502a1c31b874996da1c614a6339bd4bcd9",
+        "/root/work/xiaobai-ai/tests/test_companion_priority.py": "9b4037cf5df729defbe012519b807a1a72bb66505b3d59a878d476aec43589d2",
+        "/root/work/xiaobai-ai/tests/test_standalone_regressions.py": "d86490e22632a82a345fee3ce2fe4b4ef4293999881e31de21bd6e3671b22148",
+        "/root/work/xiaobai-ai/tests/test_manual_head_boundary.py": "2bfb88c4d868767ce64585e3ec977ac51cdbbd796789095dc30993abd6fdc48f",
+        "/root/work/xiaobai-ai/tests/test_offline_tts_regressions.py": "338c2d4678586fe18afbfa531b4fb23ff50938ba02ae3bcdad5479605cf3de3e",
+        "/root/work/xiaobai-ai/tests/test_qa_corpus.py": "b8bb8ea457b978a751a4a420b5a7f38dc8975c3be55598be880df993f6446d4b",
+        "/root/work/xiaobai-ai/tests/test_qa_routing.py": "71958e923c34ff1ade79474939f1a39488ce2840a4d5c7cb9b250c369c5ea9a0",
+        "/root/work/xiaobai-ai/tests/test_emotion_routing.py": "c259d2894789001fb7f8f7c1a42cd1e8275a6975e48f804e2aa0524e72f7ca3a",
+        "/root/work/xiaobai-ai/tests/test_player_companion.py": "d7bdd85fc967da82788d64aa99e3059675b056e7004648d47fdd2b2a1b0ee716",
+        "/root/work/xiaobai-ai/tests/test_music_emotion_ui.py": "dee457ea8380fe6c64c6df55cc82d3c9c53b7569f383d6905eeabf2af45d3baa",
+        "/root/work/xiaobai-ai/tests/test_emotion_policy.py": "a237b919c97d14bdcf58a94de7dd40a3b934290e3f1674ba722f8f23306ef6ad",
+        "/root/work/xiaobai-ai/tests/test_companion_boundaries.py": "6eebcd676edd9578d0d3e888cfb25ea1bd76d372c745934ff13c84f6277fff79",
+        "/root/work/xiaobai-ai/device/data/xiaobai-qa.json": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872"
+      },
+      "original_scenarios": 18,
+      "snapshot_note": "Original report records a test-file change during execution; it is not a frozen current-snapshot approval. Later source and existing tests fixed online-media classification, TLS and double-touch; residual failures are replayed on the frozen documentation snapshot."
+    }
+  ],
+  "current_residual_recheck": {
+    "recorded_at": "2026-11-09T04:32:49.991366+00:00",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python /root/.hermes/cache/scratch/xiaobai-plan-reconcile/recheck-reviewed-residuals.py",
+    "exit_code": 1,
+    "evidence_file": "docs/evidence/current-residual-review-recheck.json",
+    "scenario_count": 9,
+    "scenario_pass_count": 3,
+    "scenario_fail_count": 6,
+    "failed_behavior_contracts": [
+      "tts-completion-error",
+      "tts-timeout",
+      "unknown-qa-expression",
+      "legacy-head-bypass",
+      "legacy-emotion-completion",
+      "hourly-volume-overlap"
+    ],
+    "infrastructure_errors": [],
+    "replay_completed": true,
+    "is_product_acceptance": false,
+    "test_total_policy": "Nine existing reviewer scenarios, not new unittest-suite IDs. Do not add to the historical 240 tests, or erase failing behavior assertions."
+  },
+  "still_open_defects": [
+    {
+      "id": "LEGACY-MOTOR",
+      "severity": "P1",
+      "contracts": [
+        "legacy-head-bypass"
+      ],
+      "locations": [
+        "player/src/com/xiaobai/player/PlayerService.java:235-240"
+      ],
+      "problem": "Legacy response turn values still issue raw center/left/right broadcasts, bypassing a unified calibrated interaction permission and safety gate.",
+      "current_observation": "turn_center, turn|90, turn|270 emitted by fixture; no physical motor action."
+    },
+    {
+      "id": "HOURLY-VOLUME-RACE",
+      "severity": "P1",
+      "contracts": [
+        "hourly-volume-overlap"
+      ],
+      "locations": [
+        "player/src/com/xiaobai/player/PlayerService.java:55-56",
+        "player/src/com/xiaobai/player/DeviceSteward.java:86-87"
+      ],
+      "problem": "isMediaBusy excludes volumePending, so an in-flight volume command does not suppress a scheduled hourly prompt.",
+      "current_observation": "pendingVolume=true, parentReportsBusy=false, hourly_9.mp3 started in fixture."
+    },
+    {
+      "id": "LEGACY-FACE-COMPLETION",
+      "severity": "P2",
+      "contracts": [
+        "legacy-emotion-completion"
+      ],
+      "locations": [
+        "player/src/com/xiaobai/player/PlayerService.java:241-243"
+      ],
+      "problem": "Legacy envelope face135 with local audio is reset to completionFace104.",
+      "current_observation": "Selected face135 restored as104 after fixture media completion."
+    },
+    {
+      "id": "UNKNOWN-QA-FACE",
+      "severity": "P2",
+      "contracts": [
+        "unknown-qa-expression"
+      ],
+      "locations": [
+        "player/src/com/xiaobai/player/StandaloneBrain.java:744-749",
+        "player/src/com/xiaobai/player/StandaloneBrain.java:876-883"
+      ],
+      "problem": "Unknown question policy selects136, but the LLM fallback turnInteractive selects104 and does not restore136.",
+      "current_observation": "policy_face=136, restored_face=104 after fixture native completion."
+    },
+    {
+      "id": "ASYNC-TTS-NOTICE",
+      "severity": "P2",
+      "contracts": [
+        "tts-completion-error",
+        "tts-timeout"
+      ],
+      "locations": [
+        "player/src/com/xiaobai/player/OfflineTts.java:114-137",
+        "player/src/com/xiaobai/player/PlayerService.java:154-162"
+      ],
+      "problem": "TTS asynchronous completion error and timeout release ownership/microphone state but produce no user-facing failure notice.",
+      "current_observation": "state_released=true, failure_notice_dispatched=false for error24006 and timeout-2. Synchronous start failure notice is a passing positive control."
+    }
+  ],
+  "still_open_defect_count": 5,
+  "current_residual_pass_controls": [
+    "explicit-music-over-mood",
+    "tts-start-error",
+    "doubletouch"
+  ],
+  "documentation_independent_acceptance": {
+    "handle": "deleg_b5d05646",
+    "passed": true,
+    "evidence_file": "docs/evidence/independent-document-review.json",
+    "scope": "Eight documentation entry points at the recorded document hashes, before this follow-up defect addendum; not code or deployment approval."
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "recorded_at": "2026-11-09T12:51:50.288990+08:00",
+  "scope": "Read-only exact-target follow-up; no install, activation, service start/stop, playback, mixer, motor, reboot, credential reads or external API calls.",
+  "serial": "192.168.124.47:5555",
+  "counts": {
+    "qa_rows": 320,
+    "qa_aliases": 679,
+    "prompt_count": 21,
+    "story_count": 5,
+    "resource_file_count": 27,
+    "staged_file_count": 3,
+    "exact_file_targets_checked": 31
+  },
+  "files": [
+    {
+      "remote": "/data/local/tmp/xiaobai-qa.json",
+      "local": "/root/work/xiaobai-ai/device/data/xiaobai-qa.json",
+      "expected_sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+      "local_sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+      "actual": {
+        "sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 104359
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/ability_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/ability_1.mp3",
+      "expected_sha256": "300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae",
+      "local_sha256": "300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae",
+      "actual": {
+        "sha256": "300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 60336
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/greet_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_1.mp3",
+      "expected_sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600",
+      "local_sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600",
+      "actual": {
+        "sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 32544
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/greet_2.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_2.mp3",
+      "expected_sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba",
+      "local_sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba",
+      "actual": {
+        "sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 30528
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/greet_3.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/greet_3.mp3",
+      "expected_sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5",
+      "local_sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5",
+      "actual": {
+        "sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 31968
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/identity_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/identity_1.mp3",
+      "expected_sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562",
+      "local_sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562",
+      "actual": {
+        "sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 34416
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/identity_2.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/identity_2.mp3",
+      "expected_sha256": "8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616",
+      "local_sha256": "8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616",
+      "actual": {
+        "sha256": "8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 44784
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/joke_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_1.mp3",
+      "expected_sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6",
+      "local_sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6",
+      "actual": {
+        "sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 61056
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/joke_2.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_2.mp3",
+      "expected_sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c",
+      "local_sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c",
+      "actual": {
+        "sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 55728
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/joke_3.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/joke_3.mp3",
+      "expected_sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6",
+      "local_sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6",
+      "actual": {
+        "sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 42336
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/next_song.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/next_song.mp3",
+      "expected_sha256": "d220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c",
+      "local_sha256": "d220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c",
+      "actual": {
+        "sha256": "d220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 19584
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/praise_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/praise_1.mp3",
+      "expected_sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce",
+      "local_sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce",
+      "actual": {
+        "sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 42336
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/praise_2.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/praise_2.mp3",
+      "expected_sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f",
+      "local_sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f",
+      "actual": {
+        "sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 35856
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/sleep.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/sleep.mp3",
+      "expected_sha256": "467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708",
+      "local_sha256": "467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708",
+      "actual": {
+        "sha256": "467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 27792
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/sleep_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/sleep_1.mp3",
+      "expected_sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be",
+      "local_sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be",
+      "actual": {
+        "sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 37152
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/stop.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/stop.mp3",
+      "expected_sha256": "730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8",
+      "local_sha256": "730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8",
+      "actual": {
+        "sha256": "730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 17136
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/stop_1.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/stop_1.mp3",
+      "expected_sha256": "1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56",
+      "local_sha256": "1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56",
+      "actual": {
+        "sha256": "1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 29808
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/touch_double.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/touch_double.mp3",
+      "expected_sha256": "8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0",
+      "local_sha256": "8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0",
+      "actual": {
+        "sha256": "8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 22608
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/voice_unavailable.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/voice_unavailable.mp3",
+      "expected_sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded",
+      "local_sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded",
+      "actual": {
+        "sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 31148
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/vol_down.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/vol_down.mp3",
+      "expected_sha256": "c48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6",
+      "local_sha256": "c48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6",
+      "actual": {
+        "sha256": "c48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 12816
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/vol_up.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/vol_up.mp3",
+      "expected_sha256": "0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36",
+      "local_sha256": "0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36",
+      "actual": {
+        "sha256": "0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 12960
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/prompts/zaine.mp3",
+      "local": "/root/work/xiaobai-ai/data/prompts/zaine.mp3",
+      "expected_sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275",
+      "local_sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275",
+      "actual": {
+        "sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275",
+        "mode": "644",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 9072
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/stories/story_guitusaipao.mp3",
+      "local": "/root/work/xiaobai-ai/data/stories/story_guitusaipao.mp3",
+      "expected_sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b",
+      "local_sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b",
+      "actual": {
+        "sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b",
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 307872
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+      "local": "/root/work/xiaobai-ai/data/stories/story_sanzhixiaozhu.mp3",
+      "expected_sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de",
+      "local_sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de",
+      "actual": {
+        "sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de",
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 319248
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/stories/story_wuyasheshui.mp3",
+      "local": "/root/work/xiaobai-ai/data/stories/story_wuyasheshui.mp3",
+      "expected_sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4",
+      "local_sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4",
+      "actual": {
+        "sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4",
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 292176
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/stories/story_xiaohongmao.mp3",
+      "local": "/root/work/xiaobai-ai/data/stories/story_xiaohongmao.mp3",
+      "expected_sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8",
+      "local_sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8",
+      "actual": {
+        "sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8",
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 351792
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/tmp/stories/story_xiaomaguoghe.mp3",
+      "local": "/root/work/xiaobai-ai/data/stories/story_xiaomaguoghe.mp3",
+      "expected_sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9",
+      "local_sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9",
+      "actual": {
+        "sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9",
+        "mode": "666",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 326448
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk",
+      "local": "/root/work/xiaobai-ai/player/build/xiaobai-player.apk",
+      "expected_sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2",
+      "local_sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2",
+      "actual": {
+        "sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2",
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 119125
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk",
+      "local": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/installed-player-before.apk",
+      "expected_sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+      "local_sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+      "actual": {
+        "sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 94549
+      },
+      "matched": true
+    },
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json",
+      "local": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/import-receipt.json",
+      "expected_sha256": "fdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6",
+      "local_sha256": "fdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6",
+      "actual": {
+        "sha256": "fdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6",
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 16157
+      },
+      "matched": true
+    }
+  ],
+  "installed_package_path": "/data/app/com.xiaobai.player-2.apk",
+  "installed_package_actual": {
+    "sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+    "mode": "644",
+    "uid": "1000",
+    "gid": "1000",
+    "bytes": 94549
+  },
+  "installed_package_unchanged": true,
+  "candidate_installed": false,
+  "resident_process_readback": [
+    "u0_a53    4259  1374  719036 28728 ffffffff 400d674c S com.xiaobai.player"
+  ],
+  "staging_directory": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed",
+  "staging_directory_metadata": {
+    "mode": "700",
+    "uid": "0",
+    "gid": "0",
+    "bytes": 4096
+  },
+  "remote_readback_rc_marker": "__FINAL_READBACK_RC_0",
+  "commands": [
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "pm path com.xiaobai.player; rc=$?; /system/xbin/busybox printf '\\n__PROCESSES__\\n'; ps; /system/xbin/busybox printf '\\n__IDENTITY_RC_%s\\n' \"$rc\""
+      ],
+      "exit_code": 0,
+      "stdout": "package:/data/app/com.xiaobai.player-2.apk\n\n__PROCESSES__\nUSER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME\nroot      1     0     688    552   c012ab2c 0001ab4c S /init\nroot      2     0     0      0     c007f43c 00000000 S kthreadd\nroot      3     2     0      0     c0066d9c 00000000 S ksoftirqd/0\nroot      6     2     0      0     c00b6a04 00000000 S migration/0\nroot      16    2     0      0     c007a118 00000000 S cpuset\nroot      17    2     0      0     c007a118 00000000 S khelper\nroot      18    2     0      0     c02f7e44 00000000 S kdevtmpfs\nroot      19    2     0      0     c007a118 00000000 S netns\nroot      23    2     0      0     c007a118 00000000 S suspend\nroot      24    2     0      0     c007a118 00000000 S sync_system_wor\nroot      293   2     0      0     c01004f0 00000000 S sync_supers\nroot      295   2     0      0     c01017a8 00000000 S bdi-default\nroot      297   2     0      0     c007a118 00000000 S kblockd\nroot      313   2     0      0     c033f01c 00000000 S khubd\nroot      318   2     0      0     c007a118 00000000 S cpufreq_uevent\nroot      399   2     0      0     c007a118 00000000 S cfg80211\nroot      488   2     0      0     c006d8b4 00000000 D usb-hardware-sc\nroot      491   2     0      0     c007a118 00000000 S rpciod\nroot      500   2     0      0     c00f9858 00000000 S kswapd0\nroot      501   2     0      0     c015322c 00000000 S fsnotify_mark\nroot      502   2     0      0     c007a118 00000000 S nfsiod\nroot      506   2     0      0     c007a118 00000000 S crypto\nroot      643   2     0      0     c007a118 00000000 S f_mtp\nroot      648   2     0      0     c0374c54 00000000 S file-storage\nroot      713   2     0      0     c007a118 00000000 S fantasys\nroot      737   2     0      0     c007a118 00000000 S binder\nroot      809   2     0      0     c057078c 00000000 S krfcommd\nroot      823   1     588    260   c012ab2c 0001ab4c S /sbin/ueventd\nroot      1179  2     0      0     bf0042b0 00000000 S nftld\nroot      1180  2     0      0     bf0037b8 00000000 S nand0\nroot      1183  2     0      0     bf0037b8 00000000 S nand1\nroot      1186  2     0      0     bf0037b8 00000000 S nand2\nroot      1189  2     0      0     bf0037b8 00000000 S nand3\nroot      1192  2     0      0     bf0037b8 00000000 S nand4\nroot      1195  2     0      0     bf0037b8 00000000 S nand5\nroot      1198  2     0      0     bf0037b8 00000000 S nand6\nroot      1201  2     0      0     bf0037b8 00000000 S nand7\nroot      1204  2     0      0     bf0037b8 00000000 S nand8\nroot      1207  2     0      0     bf0042b0 00000000 S nftld\nroot      1208  2     0      0     bf0037b8 00000000 S nand9\nroot      1212  2     0      0     c01bd330 00000000 S jbd2/nandd-8\nroot      1213  2     0      0     c007a118 00000000 S ext4-dio-unwrit\nroot      1218  2     0      0     c01bd330 00000000 S jbd2/nandh-8\nroot      1219  2     0      0     c007a118 00000000 S ext4-dio-unwrit\nroot      1230  2     0      0     c01bd330 00000000 S jbd2/nande-8\nroot      1231  2     0      0     c007a118 00000000 S ext4-dio-unwrit\nroot      1256  2     0      0     bf173054 00000000 S hdmi proc\nroot      1260  2     0      0     c007a118 00000000 S pvr_timer\nroot      1265  2     0      0     c007a118 00000000 S pvr_sync_workqu\nroot      1340  2     0      0     c0084eac 00000000 S wl_event_handle\nroot      1346  2     0      0     c0084eac 00000000 S dhd_watchdog_th\nroot      1347  2     0      0     c0084eac 00000000 S dhd_dpc\nroot      1348  2     0      0     c0084eac 00000000 S dhd_rxf\nroot      1360  2     0      0     c007a118 00000000 S sw_wq\nroot      1367  1     1428   4     c01567d4 00011228 S /sbin/healthd\nsystem    1368  1     1008   172   c04165f0 400d759c S /system/bin/servicemanager\nroot      1369  1     4452   824   ffffffff 400bae94 S /system/bin/vold\nroot      1371  1     9764   1172  ffffffff 40143e94 S /system/bin/netd\nroot      1372  1     1084   604   c045516c 4007c290 S /system/bin/debuggerd\nsystem    1373  1     29280  8940  ffffffff 400db74c S /system/bin/surfaceflinger\nroot      1374  1     679624 42864 ffffffff 400d56e8 S zygote\ndrm       1375  1     10568  3204  ffffffff 401d559c S /system/bin/drmserver\nmedia     1376  1     45048  9068  ffffffff 400f059c S /system/bin/mediaserver\ninstall   1377  1     996    452   c04ff64c 400ac2d8 S /system/bin/installd\nkeystore  1379  1     3340   964   c04165f0 4008a59c S /system/bin/keystore\nroot      1380  1     23112  7144  ffffffff 4008959c S /system/bin/updatesoftwinner\nroot      1381  1     4528   676   ffffffff 4009ce94 S /system/bin/rild\nshell     1384  1     928    444   c02d0d2c 400692d8 S /system/bin/sh\nroot      1395  1     7680   232   ffffffff 00019004 S /sbin/adbd\nroot      1403  2     0      0     c007a118 00000000 S pvr_workqueue\nroot      1481  2     0      0     c007a118 00000000 S dc_sunxi\nsystem    1829  1374  754620 42884 ffffffff 400d674c S system_server\nu0_a9     1952  1374  693664 21020 ffffffff 400d674c S com.android.systemui\nwifi      2030  1     3324   1768  c012ab2c 401ba6e8 S /system/bin/wpa_supplicant\nsystem    2032  1374  700988 22160 ffffffff 400d674c S com.android.settings\nu0_a47    2061  1374  689936 21200 ffffffff 400d674c S com.android.inputmethod.pinyin\nradio     2075  1374  706320 25896 ffffffff 400d674c S com.android.phone\nu0_a30    2091  1374  740848 66448 ffffffff 400d674c S com.gowild.gif\nu0_a48    2122  1374  690844 18612 ffffffff 400d674c S com.android.printspooler\nroot      2136  2     0      0     c03fd1ec 00000000 S ksdioirqd/mmc1\nu0_a10    2147  1374  692028 24084 ffffffff 400d674c S android.process.media\nu0_a2     2168  1374  694632 23984 ffffffff 400d674c S android.process.acore\nbluetooth 2243  1374  715700 25056 ffffffff 400d674c S com.android.bluetooth\nu0_a7     2261  1374  688488 18060 ffffffff 400d674c S com.android.onetimeinitializer\nu0_a50    2286  1374  688648 17748 ffffffff 400d674c S com.softwinner.baseservice\nu0_a50    2334  1374  690760 21908 ffffffff 400d674c S com.softwinner.baseservice:baseservice\ndhcp      2414  1     1028   464   c012ab2c 401397d4 S /system/bin/dhcpcd\nroot      2583  1     1272   16    c04aa72c 000fc284 S /system/xbin/busybox\nroot      2712  1     1272   16    c04aa72c 000fc284 S /system/xbin/busybox\nu0_a3     3875  1374  688628 19240 ffffffff 400d674c S com.android.defcontainer\nu0_a53    4259  1374  719036 28728 ffffffff 400d674c S com.xiaobai.player\nroot      5916  2     0      0     c013f828 00000000 S flush-93:32\nroot      7741  2     0      0     c007a3b8 00000000 S kworker/u:1\nroot      12381 2     0      0     c00b6a04 00000000 S migration/3\nroot      12382 2     0      0     c007a3b8 00000000 S kworker/3:0\nroot      12383 2     0      0     c0066d9c 00000000 S ksoftirqd/3\nroot      12393 2     0      0     c007a3b8 00000000 S kworker/3:1\nroot      12647 2     0      0     c007a3b8 00000000 S kworker/u:0\nroot      13199 2     0      0     c007a3b8 00000000 S kworker/0:0\nroot      13302 2     0      0     c007a3b8 00000000 S kworker/0:2\nroot      13420 1395  912    320   c00122bc 400bf120 S /system/bin/sh\nroot      13433 13420 1244   232   00000000 400ee2d8 R ps\n\n__IDENTITY_RC_0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "rc=0; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/xiaobai-qa.json; /system/xbin/busybox sha256sum /data/local/tmp/xiaobai-qa.json || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/xiaobai-qa.json || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/ability_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/ability_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/ability_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/greet_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/greet_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/greet_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/greet_2.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/greet_2.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/greet_2.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/greet_3.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/greet_3.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/greet_3.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/identity_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/identity_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/identity_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/identity_2.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/identity_2.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/identity_2.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/joke_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/joke_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/joke_1.mp3 || rc=1; /system/xbin/busybox printf '__FINAL_READBACK_RC_%s\\n' \"$rc\""
+      ],
+      "exit_code": 0,
+      "stdout": "__FILE__ /data/local/tmp/xiaobai-qa.json\n19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872  /data/local/tmp/xiaobai-qa.json\n644 0 0 104359\n__FILE__ /data/local/tmp/prompts/ability_1.mp3\n300a1df235d4a8294ffff97afc547987cd87f571bd6412b0d691a366f3ce9cae  /data/local/tmp/prompts/ability_1.mp3\n644 0 0 60336\n__FILE__ /data/local/tmp/prompts/greet_1.mp3\nee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600  /data/local/tmp/prompts/greet_1.mp3\n644 0 0 32544\n__FILE__ /data/local/tmp/prompts/greet_2.mp3\n024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba  /data/local/tmp/prompts/greet_2.mp3\n644 0 0 30528\n__FILE__ /data/local/tmp/prompts/greet_3.mp3\nfbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5  /data/local/tmp/prompts/greet_3.mp3\n644 0 0 31968\n__FILE__ /data/local/tmp/prompts/identity_1.mp3\n889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562  /data/local/tmp/prompts/identity_1.mp3\n644 0 0 34416\n__FILE__ /data/local/tmp/prompts/identity_2.mp3\n8fd65c0997360643f21480e070bc8d4dc985108261b7e605ae0ace6a7fb7d616  /data/local/tmp/prompts/identity_2.mp3\n644 0 0 44784\n__FILE__ /data/local/tmp/prompts/joke_1.mp3\n374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6  /data/local/tmp/prompts/joke_1.mp3\n644 0 0 61056\n__FINAL_READBACK_RC_0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "rc=0; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/joke_2.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/joke_2.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/joke_2.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/joke_3.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/joke_3.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/joke_3.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/next_song.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/next_song.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/next_song.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/praise_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/praise_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/praise_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/praise_2.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/praise_2.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/praise_2.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/sleep.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/sleep.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/sleep.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/sleep_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/sleep_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/sleep_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/stop.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/stop.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/stop.mp3 || rc=1; /system/xbin/busybox printf '__FINAL_READBACK_RC_%s\\n' \"$rc\""
+      ],
+      "exit_code": 0,
+      "stdout": "__FILE__ /data/local/tmp/prompts/joke_2.mp3\nd44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c  /data/local/tmp/prompts/joke_2.mp3\n644 0 0 55728\n__FILE__ /data/local/tmp/prompts/joke_3.mp3\n4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6  /data/local/tmp/prompts/joke_3.mp3\n644 0 0 42336\n__FILE__ /data/local/tmp/prompts/next_song.mp3\nd220c753ff94642c8190c6b5883ac31d063e4b80dca1a6984edd83f406738b1c  /data/local/tmp/prompts/next_song.mp3\n644 0 0 19584\n__FILE__ /data/local/tmp/prompts/praise_1.mp3\n2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce  /data/local/tmp/prompts/praise_1.mp3\n644 0 0 42336\n__FILE__ /data/local/tmp/prompts/praise_2.mp3\n58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f  /data/local/tmp/prompts/praise_2.mp3\n644 0 0 35856\n__FILE__ /data/local/tmp/prompts/sleep.mp3\n467ff06fe6767607b9ed8db8c447d31b374e0a4ce12a4c636bccfa1a483d5708  /data/local/tmp/prompts/sleep.mp3\n644 0 0 27792\n__FILE__ /data/local/tmp/prompts/sleep_1.mp3\na690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be  /data/local/tmp/prompts/sleep_1.mp3\n644 0 0 37152\n__FILE__ /data/local/tmp/prompts/stop.mp3\n730d6bb50e3b5a0fd563e7177b99ef876a3bc5db97dca25b34232cce8fbcfdb8  /data/local/tmp/prompts/stop.mp3\n644 0 0 17136\n__FINAL_READBACK_RC_0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "rc=0; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/stop_1.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/stop_1.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/stop_1.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/touch_double.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/touch_double.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/touch_double.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/voice_unavailable.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/voice_unavailable.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/voice_unavailable.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/vol_down.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/vol_down.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/vol_down.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/vol_up.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/vol_up.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/vol_up.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/prompts/zaine.mp3; /system/xbin/busybox sha256sum /data/local/tmp/prompts/zaine.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/prompts/zaine.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/stories/story_guitusaipao.mp3; /system/xbin/busybox sha256sum /data/local/tmp/stories/story_guitusaipao.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/stories/story_guitusaipao.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/stories/story_sanzhixiaozhu.mp3; /system/xbin/busybox sha256sum /data/local/tmp/stories/story_sanzhixiaozhu.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/stories/story_sanzhixiaozhu.mp3 || rc=1; /system/xbin/busybox printf '__FINAL_READBACK_RC_%s\\n' \"$rc\""
+      ],
+      "exit_code": 0,
+      "stdout": "__FILE__ /data/local/tmp/prompts/stop_1.mp3\n1bcb2376ffcc223b73eef07f1bea1f67176152a3c47b77c5e73e2f834325ff56  /data/local/tmp/prompts/stop_1.mp3\n644 0 0 29808\n__FILE__ /data/local/tmp/prompts/touch_double.mp3\n8e6cd59dbfbb3810910e564be9040d2e6382965d6163136c5cd96b71d9a419b0  /data/local/tmp/prompts/touch_double.mp3\n644 0 0 22608\n__FILE__ /data/local/tmp/prompts/voice_unavailable.mp3\n905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded  /data/local/tmp/prompts/voice_unavailable.mp3\n644 0 0 31148\n__FILE__ /data/local/tmp/prompts/vol_down.mp3\nc48abef66409f29376e14a45c60fefd3885c3a2a368afa212b4f1e618359afa6  /data/local/tmp/prompts/vol_down.mp3\n644 0 0 12816\n__FILE__ /data/local/tmp/prompts/vol_up.mp3\n0fbf2bb851791261bc58fc236863c178298533ae386ff9b491a04f6c0a064c36  /data/local/tmp/prompts/vol_up.mp3\n644 0 0 12960\n__FILE__ /data/local/tmp/prompts/zaine.mp3\n9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275  /data/local/tmp/prompts/zaine.mp3\n644 0 0 9072\n__FILE__ /data/local/tmp/stories/story_guitusaipao.mp3\nf52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b  /data/local/tmp/stories/story_guitusaipao.mp3\n666 0 0 307872\n__FILE__ /data/local/tmp/stories/story_sanzhixiaozhu.mp3\n7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de  /data/local/tmp/stories/story_sanzhixiaozhu.mp3\n666 0 0 319248\n__FINAL_READBACK_RC_0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "rc=0; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/stories/story_wuyasheshui.mp3; /system/xbin/busybox sha256sum /data/local/tmp/stories/story_wuyasheshui.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/stories/story_wuyasheshui.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/stories/story_xiaohongmao.mp3; /system/xbin/busybox sha256sum /data/local/tmp/stories/story_xiaohongmao.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/stories/story_xiaohongmao.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/tmp/stories/story_xiaomaguoghe.mp3; /system/xbin/busybox sha256sum /data/local/tmp/stories/story_xiaomaguoghe.mp3 || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/tmp/stories/story_xiaomaguoghe.mp3 || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk; /system/xbin/busybox sha256sum /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk; /system/xbin/busybox sha256sum /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json; /system/xbin/busybox sha256sum /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json || rc=1; /system/xbin/busybox printf '__FILE__ %s\\n' /data/app/com.xiaobai.player-2.apk; /system/xbin/busybox sha256sum /data/app/com.xiaobai.player-2.apk || rc=1; /system/xbin/busybox stat -c '%a %u %g %s' /data/app/com.xiaobai.player-2.apk || rc=1; /system/xbin/busybox printf '__DIRECTORY__\\n'; /system/xbin/busybox stat -c '%a %u %g %s' /data/local/xiaobai-releases/20261109-124238-staged-not-installed || rc=1; /system/xbin/busybox printf '__FINAL_READBACK_RC_%s\\n' \"$rc\""
+      ],
+      "exit_code": 0,
+      "stdout": "__FILE__ /data/local/tmp/stories/story_wuyasheshui.mp3\na41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4  /data/local/tmp/stories/story_wuyasheshui.mp3\n666 0 0 292176\n__FILE__ /data/local/tmp/stories/story_xiaohongmao.mp3\nca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8  /data/local/tmp/stories/story_xiaohongmao.mp3\n666 0 0 351792\n__FILE__ /data/local/tmp/stories/story_xiaomaguoghe.mp3\n86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9  /data/local/tmp/stories/story_xiaomaguoghe.mp3\n666 0 0 326448\n__FILE__ /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk\nc2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2  /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk\n600 0 0 119125\n__FILE__ /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk\ndb36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2  /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk\n600 0 0 94549\n__FILE__ /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json\nfdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6  /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json\n600 0 0 16157\n__FILE__ /data/app/com.xiaobai.player-2.apk\ndb36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2  /data/app/com.xiaobai.player-2.apk\n644 1000 1000 94549\n__DIRECTORY__\n700 0 0 4096\n__FINAL_READBACK_RC_0\n",
+      "stderr": ""
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

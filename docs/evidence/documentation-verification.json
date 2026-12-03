@@ -1,0 +1,205 @@
+{
+  "recorded_at": "2026-11-09T12:56:53.123386+08:00",
+  "scope": "Final document/citation/source/evidence check and recorded exact-target non-activating import readback; not independent current-code approval or physical product acceptance.",
+  "primary_docs": 9,
+  "source_scope_files_checked": 52,
+  "source_scope_changed": [],
+  "original_plan_equal": true,
+  "original_plan_sha256": "8a0a54b8d7ccbd807f2c771631291dbc9de826bb5cfd4e2f5404f9f51dcdc2f0",
+  "milestones": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15"
+  ],
+  "markdown_links_checked": 41,
+  "physical_acceptance_checked": 0,
+  "execution_evidence": {
+    "docs/evidence/host-regression-240.txt": {
+      "count": 240,
+      "duration_s": 139.885,
+      "ok": true
+    },
+    "docs/evidence/current-boundary-recheck.txt": {
+      "count": 12,
+      "duration_s": 9.989,
+      "ok": true
+    },
+    "docs/evidence/current-tls-recheck.txt": {
+      "count": 6,
+      "duration_s": 7.061,
+      "ok": true
+    },
+    "docs/evidence/host-regression-219-separate.txt": {
+      "count": 219,
+      "duration_s": 121.521,
+      "ok": true
+    }
+  },
+  "evidence_hashes": {
+    "docs/evidence/artifact-readonly-verification.json": "c6a13f129e68bc0c0f15ed0f7def4be6736477ffeabc220bbf79ab8a2ace6664",
+    "docs/evidence/boot-final-write-readback.txt": "e15666c797b09b4066060d4e558542766bd27c08977e335b3c45dfe2f74a213f",
+    "docs/evidence/citation-ledger.json": "145b85f9e7ad0744e54356c135e15f01ca922b4428e686df07a298504a97af6c",
+    "docs/evidence/config-permission-readback.txt": "3437c3cd23977c6c69582acc0db1eddd64b1355302b4abff2b52d2c723e0e82e",
+    "docs/evidence/current-boundary-recheck.txt": "402a24450b53c27394d4410692d5414a75f928141f648ee6f6f2a18cd572e916",
+    "docs/evidence/current-residual-review-recheck.json": "2384fcad962b429e86805968ce9c27994ac60ceb0cba588ef8c912ce99864d7e",
+    "docs/evidence/current-tls-recheck.txt": "80b98c55207474bd69d5a2a25f3f99ba99ae823b5dd62b6c52ae7abe9bf4e373",
+    "docs/evidence/deployed-resources-readback.txt": "3182e97aa339a8bbfc61f7d8684da40b2027bbfc2911cbbce3fcdcc675569b08",
+    "docs/evidence/device-profile-readonly.txt": "1c2429a098cc36a347b3719ca0092f107d8ee3fd8f359f5fe581ab9499884fc3",
+    "docs/evidence/documentation-scope-baseline.json": "1cc80fe978333e1f53ebc20038c80d7197d161142e27d3426ec2f0e3d37c59ec",
+    "docs/evidence/historical-independent-intent-boundaries.json": "b868e5204010cbf6f9015494b2be3f021d16beddfc4fb78169ade9d6e0714420",
+    "docs/evidence/historical-independent-owner-probes.json": "21b1858be873690c506980ab88e8d2773f306c1f9e30b6d8e8b3c881a108aa2c",
+    "docs/evidence/historical-readonly-review.json": "284dd2128375dfc156d026cb9d8dd66ccb0c945634c4edfe642561ce101d704f",
+    "docs/evidence/host-regression-219-separate.txt": "52379e3c16c35705b3e57ce9372b0fbb99d1c8fb3d3b97e954044feb374915c5",
+    "docs/evidence/host-regression-240.txt": "d61a47745ea6e5121fccf9131fad8a1bc8f6381a57ba6e6e71e72c0aca4ff491",
+    "docs/evidence/independent-document-review.json": "cde1a1f6b013338a21e49706c569d782dbce3f6716fb86121b6700c3ce95acad",
+    "docs/evidence/native-tts-verified.json": "af777284eb1908e56ee0586a65a7d2b0ee67455a5d22b9d6044a0bb31ebaf4c4",
+    "docs/evidence/offline-asr-feasibility.md": "067e05a628ad88f1d3c96b3b588dfd66c292dc458403990f0f614114ec13d7f3",
+    "docs/evidence/reconciliation-calculations.json": "77879af480d31989a08fdc2acd34f3594a03c59c3e29cff1e603170d98bf7c33",
+    "docs/evidence/review-reconciliation.json": "f12e33d06d1189d38924f53d7b3483e84730331068da37c643b6ee93e8a7f88c",
+    "docs/evidence/safe-import-final-readback.json": "b39f95d6331a819e63c1148076be38dba8fa757b53e30480095b0a368394fdd4",
+    "docs/evidence/safe-resource-readback.json": "121ab30cd1291b8d2bd4380d9a32fb84cadc45a3fd8b4a912dc5fb346a89008d",
+    "docs/evidence/safe-staging-verification.json": "3d12f9f57336c8e740c924e3a77ede986cd892d15db3152b3609ff97def1089c",
+    "docs/evidence/source-apk-consistency.json": "53de648dafaeef0f7db1b2d6075f51642ef3936021e5cd9dfaaf529cc10536a4",
+    "docs/evidence/storage-and-kernel-readonly.txt": "651e55da0de0abdfa1510b59645b635a4edfd5649269fbe7b1c8479b32960e03",
+    "docs/evidence/test-inventory.json": "17c4900aa146d8f2273c972b5181f043b4518e165393c9828d5402f2534ff10b",
+    "docs/evidence/tts-no-inet-player-context.json": "e21f8061f03512fd50b8fa171b8ade7d70020ffb88af9784dc05b7db49b50019"
+  },
+  "errors": [],
+  "passed": true,
+  "citation_verification": [
+    {
+      "file": "README.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 5 prose sentence(s), 3 with declared provenance (60%) — 3 cited, 0 marked [unverified] (a sentence may be both); 13 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [2], [3], [4], [9], [10], [13], [16], [17], [18], [19], [20], [21], [22], [23], [27], [28], [31], [32], [33], [34], [35]\nwarn: 1 sentence(s) carry more than 3 citations\ncitations OK"
+    },
+    {
+      "file": "docs/development-goals.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 9 prose sentence(s), 6 with declared provenance (67%) — 6 cited, 0 marked [unverified] (a sentence may be both); 15 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [7], [8], [9], [10], [17], [19], [20], [21], [22], [25], [26], [27], [28], [29], [30], [31], [32], [33], [34], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/progress.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 25 prose sentence(s), 18 with declared provenance (72%) — 18 cited, 0 marked [unverified] (a sentence may be both); 30 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [16], [21], [22], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/android-milestones.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 23 prose sentence(s), 12 with declared provenance (52%) — 12 cited, 0 marked [unverified] (a sentence may be both); 23 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [6], [18], [20], [21], [22], [27], [28], [31], [32], [33], [34], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/acceptance.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 65 prose sentence(s), 11 with declared provenance (17%) — 11 cited, 0 marked [unverified] (a sentence may be both); 28 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [15], [17], [31], [32], [33], [34], [35]\nwarn: 1 sentence(s) carry more than 3 citations\ncitations OK"
+    },
+    {
+      "file": "docs/device-profile.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 16 prose sentence(s), 15 with declared provenance (94%) — 15 cited, 0 marked [unverified] (a sentence may be both); 10 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [5], [9], [10], [13], [14], [15], [16], [17], [19], [20], [21], [22], [23], [24], [25], [26], [27], [28], [29], [30], [31], [32], [33], [34], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/hardware-map.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 19 prose sentence(s), 15 with declared provenance (79%) — 15 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [2], [4], [5], [6], [7], [8], [15], [16], [18], [20], [24], [25], [26], [27], [28], [29], [30], [31], [32], [33], [34], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/local-first-reconciliation.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 1 prose sentence(s), 1 with declared provenance (100%) — 1 cited, 0 marked [unverified] (a sentence may be both); 29 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [16], [21], [22], [23], [28], [35]\ncitations OK"
+    },
+    {
+      "file": "docs/safe-import-next-steps.md",
+      "render_exit_code": 0,
+      "verify_exit_code": 0,
+      "stdout": "info: stats: 1 prose sentence(s), 1 with declared provenance (100%) — 1 cited, 0 marked [unverified] (a sentence may be both); 6 distinct source(s) cited, 35 in ledger (35 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14], [15], [16], [17], [18], [19], [20], [21], [22], [23], [25], [26], [27], [28], [31], [32]\ncitations OK"
+    }
+  ],
+  "delivery_documents": [
+    {
+      "file": "README.md",
+      "sha256": "4af3d134ee25e135d95c647ab90a6030311ea6c4984cfc2dd2403c5e858111ef"
+    },
+    {
+      "file": "docs/development-goals.md",
+      "sha256": "f89d2f596338c445570eb97456e83349410a009134f73e8e236b9cc027ea49d2"
+    },
+    {
+      "file": "docs/progress.md",
+      "sha256": "df770ca5d72f68042c9e0a9e3af310e03d509728aadf310907a53203a40d9331"
+    },
+    {
+      "file": "docs/android-milestones.md",
+      "sha256": "225d1b481057d986f5d3057f57186ff2416c99007dc465aed582277dff6c9776"
+    },
+    {
+      "file": "docs/acceptance.md",
+      "sha256": "a226a5414f4f8f9664815b1d8095b50712726a7c5c3928f8b92938990bed10ca"
+    },
+    {
+      "file": "docs/device-profile.md",
+      "sha256": "301238bb6a26fc5a81ae534afcae51efd99bb1f6116e92f42804be9386fe08f7"
+    },
+    {
+      "file": "docs/hardware-map.md",
+      "sha256": "53afc2f9441e12c7ac74b1fd1adfbdb4a714592b914d3c77641b55b05b8018e7"
+    },
+    {
+      "file": "docs/local-first-reconciliation.md",
+      "sha256": "4d62418dfe50187ce98bb9646445b7e4be5b3bba1d2034c91f3537cf79e43ed1"
+    },
+    {
+      "file": "docs/safe-import-next-steps.md",
+      "sha256": "796107154891de58fdfd92c805dd12396e02aecfa7437a9e2721e84a8f970313"
+    }
+  ],
+  "current_residual_scenarios": {
+    "count": 9,
+    "passed": 3,
+    "failed": 6,
+    "open_defect_classes": 5,
+    "is_additional_unittest_total": false
+  },
+  "safe_import_final_readback": {
+    "file": "docs/evidence/safe-import-final-readback.json",
+    "passed": true,
+    "counts": {
+      "qa_rows": 320,
+      "qa_aliases": 679,
+      "prompt_count": 21,
+      "story_count": 5,
+      "resource_file_count": 27,
+      "staged_file_count": 3,
+      "exact_file_targets_checked": 31
+    },
+    "installed_package_unchanged": true,
+    "candidate_installed": false
+  },
+  "independent_document_review": {
+    "file": "docs/evidence/independent-document-review.json",
+    "passed": true,
+    "reviewed_document_count": 8,
+    "scope": "Original eight exact document hashes before addenda; no current-code or deployment approval."
+  },
+  "deployment_clearance": false
+}

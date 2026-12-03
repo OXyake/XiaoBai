@@ -1,0 +1,128 @@
+{
+  "recorded_at": "2026-11-09T04:43:18.542706+00:00",
+  "operation": "root-private staging only; no install, service start/stop, playback, mixer, motor, reboot or credential access",
+  "remote_release_dir": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed",
+  "staged_file_count": 3,
+  "staged_files": [
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk",
+      "local": "/root/work/xiaobai-ai/player/build/xiaobai-player.apk",
+      "sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2",
+      "bytes": 119125,
+      "remote_sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2",
+      "remote_metadata": {
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 119125
+      }
+    },
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk",
+      "local": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/installed-player-before.apk",
+      "sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+      "bytes": 94549,
+      "remote_sha256": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+      "remote_metadata": {
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 94549
+      }
+    },
+    {
+      "remote": "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json",
+      "local": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/import-receipt.json",
+      "sha256": "fdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6",
+      "bytes": 16157,
+      "remote_sha256": "fdf20f806f816319ab742a99bbd67d2fa60bfa424b6e423fe830235eb1fcc4e6",
+      "remote_metadata": {
+        "mode": "600",
+        "uid": "0",
+        "gid": "0",
+        "bytes": 16157
+      }
+    }
+  ],
+  "directory_metadata": {
+    "mode": "700",
+    "uid": "0",
+    "gid": "0",
+    "bytes": 4096
+  },
+  "installed_apk_sha256_before": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+  "installed_apk_sha256_after": "db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2",
+  "resident_package_unchanged": true,
+  "candidate_installed": false,
+  "resident_process_readback": [
+    "u0_a53    4259  1374  719036 28532 ffffffff 400d674c S com.xiaobai.player"
+  ],
+  "stage_commands": [
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "umask 077; mkdir -p /data/local/xiaobai-releases && chmod 700 /data/local/xiaobai-releases && test ! -e /data/local/xiaobai-releases/20261109-124238-staged-not-installed && mkdir /data/local/xiaobai-releases/20261109-124238-staged-not-installed && chmod 700 /data/local/xiaobai-releases/20261109-124238-staged-not-installed && chown 0:0 /data/local/xiaobai-releases /data/local/xiaobai-releases/20261109-124238-staged-not-installed; rc=$?; echo __STAGE_SETUP_RC_$rc"
+      ],
+      "host_exit_code": 0,
+      "stdout": "__STAGE_SETUP_RC_0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "push",
+        "/root/work/xiaobai-ai/player/build/xiaobai-player.apk",
+        "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk"
+      ],
+      "host_exit_code": 0,
+      "stdout": "/root/work/xiaobai-ai/player/build/xiaobai-player.apk: 1 file pushed, 0 skipped. 144.8 MB/s (119125 bytes in 0.001s)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "push",
+        "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/installed-player-before.apk",
+        "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk"
+      ],
+      "host_exit_code": 0,
+      "stdout": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/installed-player-before.apk: 1 file pushed, 0 skipped. 131.8 MB/s (94549 bytes in 0.001s)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "push",
+        "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/import-receipt.json",
+        "/data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json"
+      ],
+      "host_exit_code": 0,
+      "stdout": "/root/work/xiaobai-ai/releases/20261109-124238-staged-not-installed/import-receipt.json: 1 file pushed, 0 skipped. 33.7 MB/s (16157 bytes in 0.000s)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adb",
+        "-s",
+        "192.168.124.47:5555",
+        "shell",
+        "chmod 600 /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json && chown 0:0 /data/local/xiaobai-releases/20261109-124238-staged-not-installed/candidate-not-installed.apk /data/local/xiaobai-releases/20261109-124238-staged-not-installed/installed-player-before.apk /data/local/xiaobai-releases/20261109-124238-staged-not-installed/import-receipt.json; rc=$?; echo __STAGE_MODE_RC_$rc"
+      ],
+      "host_exit_code": 0,
+      "stdout": "__STAGE_MODE_RC_0\n",
+      "stderr": ""
+    }
+  ],
+  "readback_host_exit_code": 0,
+  "readback_marker": "__STAGE_READBACK_RC_0",
+  "verified": true
+}

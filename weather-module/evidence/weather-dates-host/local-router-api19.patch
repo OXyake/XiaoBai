@@ -1,0 +1,11 @@
+--- a/offline-core/src/com/xiaobai/core/LocalRouter.java
++++ b/offline-core/src/com/xiaobai/core/LocalRouter.java
+@@ -48,7 +48,7 @@
+     private static final String WEATHER_WHEN = "(?:" + WEATHER_DAY + "(?:起)?(?:" + WEATHER_RANGE + ")?|" + WEATHER_RANGE + ")";
+     private static final Pattern WEATHER_QUERY = Pattern.compile(
+             "^(?:请你|请|麻烦你)?(?:(?:帮我|给我)?(?:查一下|查查|查询|查|播报一下|播报|报一下|看看))?"
+-            + "(" + WEATHER_WHEN + ")?([\\p{IsHan}]{2,20}?)?(" + WEATHER_WHEN + ")?(?:的)?"
++            + "(" + WEATHER_WHEN + ")?([一-鿿]{2,20}?)?(" + WEATHER_WHEN + ")?(?:的)?"
+             + "(?:天气(?:预报)?(?:怎么样|如何|多少度)?|气温(?:多少度)?|冷不冷|热不热|会下雨吗|下雨吗)[呀啊吧啦哦呢吗了]*$");
+     private boolean weatherModuleEnabled;
+ 

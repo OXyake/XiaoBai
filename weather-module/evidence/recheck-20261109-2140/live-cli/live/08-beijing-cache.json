@@ -1,0 +1,56 @@
+{
+  "result": {
+    "reason": "",
+    "fetched_at_ms": 1794232142124,
+    "face": 104,
+    "stale": false,
+    "provider": "Open-Meteo",
+    "speech": "北京的天气预报：2026-11-10，晴，最低0度，最高11度，降水概率百分之0。2026-11-11，晴，最低0度，最高10度，降水概率百分之0。2026-11-12，晴，最低1度，最高12度，降水概率百分之0。",
+    "days": [
+      {
+        "date": "2026-11-10",
+        "max_c": 11.4,
+        "min_c": -0.2,
+        "precipitation_probability": 0,
+        "description": "晴",
+        "weather_code": 0
+      },
+      {
+        "date": "2026-11-11",
+        "max_c": 10.4,
+        "min_c": -0.2,
+        "precipitation_probability": 0,
+        "description": "晴",
+        "weather_code": 0
+      },
+      {
+        "date": "2026-11-12",
+        "max_c": 11.5,
+        "min_c": 1.1,
+        "precipitation_probability": 0,
+        "description": "晴",
+        "weather_code": 0
+      }
+    ],
+    "location": {
+      "city": "北京",
+      "timezone": "Asia\/Shanghai",
+      "latitude": 39.9075,
+      "longitude": 116.39723
+    },
+    "source": "cache",
+    "ok": true,
+    "version": 1
+  },
+  "request": {
+    "offset": 1,
+    "city": "北京",
+    "days": 3,
+    "version": 1
+  },
+  "began_ms": 1794232142132,
+  "http_calls_after": 4,
+  "http_calls_before": 4,
+  "name": "08-beijing-cache",
+  "ended_ms": 1794232142145
+}

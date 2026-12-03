@@ -1,0 +1,149 @@
+{
+  "recorded_at": "2026-11-09T11:45:08.027173+08:00",
+  "scope": "Documentation reconciliation plus user-authorized non-activating safe import; existing resources read back, candidate and installed-APK backup staged root-private, exact targets verified; no install/activation, playback, mixer, motor, reboot or credential access.",
+  "verification_record": "docs/evidence/documentation-verification.json",
+  "original_plan_copy_sha256": "8a0a54b8d7ccbd807f2c771631291dbc9de826bb5cfd4e2f5404f9f51dcdc2f0",
+  "original_plan_equal": true,
+  "files": [
+    {
+      "file": "docs/evidence/artifact-readonly-verification.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/artifact-readonly-verification.json",
+      "sha256": "c6a13f129e68bc0c0f15ed0f7def4be6736477ffeabc220bbf79ab8a2ace6664"
+    },
+    {
+      "file": "docs/evidence/boot-final-write-readback.txt",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/acceptance/boot-final-write-readback.txt",
+      "sha256": "e15666c797b09b4066060d4e558542766bd27c08977e335b3c45dfe2f74a213f"
+    },
+    {
+      "file": "docs/evidence/citation-ledger.json",
+      "origin": "Task-local numbered source ledger, evidence quotes and generated citations; original IDs retained.",
+      "sha256": "145b85f9e7ad0744e54356c135e15f01ca922b4428e686df07a298504a97af6c"
+    },
+    {
+      "file": "docs/evidence/config-permission-readback.txt",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/acceptance/config-permission-readback.txt",
+      "sha256": "3437c3cd23977c6c69582acc0db1eddd64b1355302b4abff2b52d2c723e0e82e"
+    },
+    {
+      "file": "docs/evidence/current-boundary-recheck.txt",
+      "origin": "parent existing test_companion_boundaries.py local recheck; exact command and output in file",
+      "sha256": "402a24450b53c27394d4410692d5414a75f928141f648ee6f6f2a18cd572e916"
+    },
+    {
+      "file": "docs/evidence/current-residual-review-recheck.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/recheck-reviewed-residuals.py; nine explicit-doubles local replay scenarios, 3 passed and 6 failed across 5 defect classes.",
+      "sha256": "2384fcad962b429e86805968ce9c27994ac60ceb0cba588ef8c912ce99864d7e"
+    },
+    {
+      "file": "docs/evidence/current-tls-recheck.txt",
+      "origin": "parent existing test_verified_tls.py local recheck; real loopback TLS and SDK19 only",
+      "sha256": "80b98c55207474bd69d5a2a25f3f99ba99ae823b5dd62b6c52ae7abe9bf4e373"
+    },
+    {
+      "file": "docs/evidence/deployed-resources-readback.txt",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/acceptance/deployed-resources-readback.txt",
+      "sha256": "3182e97aa339a8bbfc61f7d8684da40b2027bbfc2911cbbce3fcdcc675569b08"
+    },
+    {
+      "file": "docs/evidence/device-profile-readonly.txt",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/device-profile-readonly.txt",
+      "sha256": "1c2429a098cc36a347b3719ca0092f107d8ee3fd8f359f5fe581ab9499884fc3"
+    },
+    {
+      "file": "docs/evidence/documentation-scope-baseline.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/documentation-scope-baseline.json",
+      "sha256": "1cc80fe978333e1f53ebc20038c80d7197d161142e27d3426ec2f0e3d37c59ec"
+    },
+    {
+      "file": "docs/evidence/historical-independent-intent-boundaries.json",
+      "origin": "deleg_9411c0e1/task-1 preserved historical read-only probe output.",
+      "sha256": "b868e5204010cbf6f9015494b2be3f021d16beddfc4fb78169ade9d6e0714420"
+    },
+    {
+      "file": "docs/evidence/historical-independent-owner-probes.json",
+      "origin": "deleg_9411c0e1/task-0 preserved historical read-only probe output.",
+      "sha256": "21b1858be873690c506980ab88e8d2773f306c1f9e30b6d8e8b3c881a108aa2c"
+    },
+    {
+      "file": "docs/evidence/historical-readonly-review.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-readonly-review-20261109-results.json; deleg_18c5c6ee old snapshot preserved",
+      "sha256": "284dd2128375dfc156d026cb9d8dd66ccb0c945634c4edfe642561ce101d704f"
+    },
+    {
+      "file": "docs/evidence/host-regression-219-separate.txt",
+      "origin": "process_manage log proc_26a573deec61; separate historical result, no captured source inventory",
+      "sha256": "52379e3c16c35705b3e57ce9372b0fbb99d1c8fb3d3b97e954044feb374915c5"
+    },
+    {
+      "file": "docs/evidence/host-regression-240.txt",
+      "origin": "process_manage log proc_f116fdbfd247; historical full host regression",
+      "sha256": "d61a47745ea6e5121fccf9131fad8a1bc8f6381a57ba6e6e71e72c0aca4ff491"
+    },
+    {
+      "file": "docs/evidence/independent-document-review.json",
+      "origin": "deleg_b5d05646 exact eight-document reviewed hashes before follow-up addenda; approval restricted to those documents, not current code or deployment.",
+      "sha256": "cde1a1f6b013338a21e49706c569d782dbce3f6716fb86121b6700c3ce95acad"
+    },
+    {
+      "file": "docs/evidence/native-tts-verified.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/native-tts-verified.json",
+      "sha256": "af777284eb1908e56ee0586a65a7d2b0ee67455a5d22b9d6044a0bb31ebaf4c4"
+    },
+    {
+      "file": "docs/evidence/offline-asr-feasibility.md",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-offline-asr-feasibility/RESULT.md",
+      "sha256": "067e05a628ad88f1d3c96b3b588dfd66c292dc458403990f0f614114ec13d7f3"
+    },
+    {
+      "file": "docs/evidence/reconciliation-calculations.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/reconciliation-calculations.json",
+      "sha256": "77879af480d31989a08fdc2acd34f3594a03c59c3e29cff1e603170d98bf7c33"
+    },
+    {
+      "file": "docs/evidence/review-reconciliation.json",
+      "origin": "Parent per-snapshot and per-contract reconciliation, nine current reviewer replays retained; no code or deployment clearance.",
+      "sha256": "f12e33d06d1189d38924f53d7b3483e84730331068da37c643b6ee93e8a7f88c"
+    },
+    {
+      "file": "docs/evidence/safe-import-final-readback.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/verify-safe-import-delivery.py; final four bounded ADB readback batches verify 27 resource files, 3 staged files and exact installed APK. No activation or hardware operations.",
+      "sha256": "b39f95d6331a819e63c1148076be38dba8fa757b53e30480095b0a368394fdd4"
+    },
+    {
+      "file": "docs/evidence/safe-resource-readback.json",
+      "origin": "User-authorized read-only exact remote QA/prompts/stories SHA-256 and metadata verification before staging.",
+      "sha256": "121ab30cd1291b8d2bd4380d9a32fb84cadc45a3fd8b4a912dc5fb346a89008d"
+    },
+    {
+      "file": "docs/evidence/safe-staging-verification.json",
+      "origin": "Root-private non-activating candidate/installed-APK-backup/receipt staging, followed by exact remote readback and unchanged installed package.",
+      "sha256": "3d12f9f57336c8e740c924e3a77ede986cd892d15db3152b3609ff97def1089c"
+    },
+    {
+      "file": "docs/evidence/source-apk-consistency.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/acceptance/source-apk-consistency.json",
+      "sha256": "53de648dafaeef0f7db1b2d6075f51642ef3936021e5cd9dfaaf529cc10536a4"
+    },
+    {
+      "file": "docs/evidence/storage-and-kernel-readonly.txt",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-plan-reconcile/storage-and-kernel-readonly.txt",
+      "sha256": "651e55da0de0abdfa1510b59645b635a4edfd5649269fbe7b1c8479b32960e03"
+    },
+    {
+      "file": "docs/evidence/test-inventory.json",
+      "origin": "historical unittest discovery-only inventory; not execution proof",
+      "sha256": "17c4900aa146d8f2273c972b5181f043b4518e165393c9828d5402f2534ff10b"
+    },
+    {
+      "file": "docs/evidence/tts-no-inet-player-context.json",
+      "origin": "/root/.hermes/cache/scratch/xiaobai-repair-20261109-091554/tts-no-inet-player-context.json",
+      "sha256": "e21f8061f03512fd50b8fa171b8ade7d70020ffb88af9784dc05b7db49b50019"
+    }
+  ],
+  "initial_documentation_scope": "documentation reconciliation; read-only device evidence and existing local regression rechecks; no production-code changes or deployment",
+  "updated_at": "2026-11-09T12:55:34.788527+08:00",
+  "evidence_file_count": 27,
+  "delivery_document_count": 9,
+  "original_independent_document_review_count": 8
+}

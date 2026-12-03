@@ -1,0 +1,22 @@
+{
+  "apk": "/root/work/xiaobai-ai/releases/voice-asr-fix/candidate/xiaobai-voice.apk",
+  "package": "com.xiaobai.voice",
+  "version_code": 2,
+  "version_name": "1.1-xfyun-asr-fix",
+  "source_sha256": {
+    "voice-module/AndroidManifest.xml": "8e9985c7df115289a1bde6cb2aefd72d16fcc5fa2a95a3d2c45ee8d1e225de39",
+    "voice-module/build.py": "ffbe27b81662ff5ee92232ed1311fc53f3894234ed939332852e2aba5acdc161",
+    "module-api/aidl/com/xiaobai/module/IVoiceModule.aidl": "40bed5d3dcb2b1b8821a7691d0ba96449481410d3412029ffb2bfc2dee1cb464",
+    "voice-module/src/com/xiaobai/voice/VoiceService.java": "32ce513337e15a063147f0068ca5b7ebdf3365d7aaad0d9b708880efd0d76c28",
+    "voice-module/src/com/xiaobai/voice/VoiceTls.java": "0aebd7628c7274f1fdabf3d42c91012d4953b79dbda6b00e7c861ed28be1007d",
+    "voice-module/src/com/xiaobai/voice/XfyunEngine.java": "8dad732586c7b8c5eb18f4c293bebac8e578672af35eb7aba3f567c6325d7a85",
+    "voice-module/libs/nv-websocket-client.jar": "eed0fb6f5ef5db17d087039f1e829cfe827363b2863265258a96f0ed323313b7"
+  },
+  "signer_sha256": "3c187cc8da61c1f93022864b83bb4bd42f9d4cd57ae1d18b72290cd88c48b539",
+  "bytes": 82261,
+  "sha256": "8f58765c089f3310430e5de606ce8237283a9b18f878d4d361a544473805db01",
+  "min_api": 19,
+  "dex": "035",
+  "v1_signature_verified": true,
+  "network_permission": true
+}

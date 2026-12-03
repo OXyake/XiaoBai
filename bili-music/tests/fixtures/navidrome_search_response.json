@@ -1,0 +1,49 @@
+{
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.51.0",
+    "openSubsonic": true,
+    "searchResult3": {
+      "song": [
+        {
+          "id": "navi-1001",
+          "parent": "album-2001",
+          "isDir": false,
+          "title": "晴天",
+          "album": "叶惠美",
+          "artist": "周杰伦",
+          "track": 3,
+          "year": 2003,
+          "genre": "Pop",
+          "coverArt": "al-2001",
+          "size": 38947200,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 269,
+          "bitRate": 920,
+          "path": "周杰伦/叶惠美/03 晴天.flac"
+        },
+        {
+          "id": "navi-1002",
+          "parent": "album-2002",
+          "isDir": false,
+          "title": "青花瓷",
+          "album": "我很忙",
+          "artist": "周杰伦",
+          "track": 4,
+          "year": 2007,
+          "genre": "Pop",
+          "coverArt": "al-2002",
+          "size": 35641200,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 240,
+          "bitRate": 910,
+          "path": "周杰伦/我很忙/04 青花瓷.flac"
+        }
+      ]
+    }
+  }
+}

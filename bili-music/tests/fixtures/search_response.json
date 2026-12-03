@@ -1,0 +1,71 @@
+{
+  "code": 0,
+  "message": "0",
+  "ttl": 1,
+  "data": {
+    "seid": "14005422816819560829",
+    "page": 1,
+    "pagesize": 20,
+    "numResults": 1000,
+    "numPages": 50,
+    "result": [
+      {
+        "result_type": "tips",
+        "data": []
+      },
+      {
+        "result_type": "video",
+        "data": [
+          {
+            "type": "video",
+            "id": 86670567,
+            "author": "zyl2012_音乐无限",
+            "mid": 293793435,
+            "typeid": "130",
+            "typename": "音乐",
+            "arcurl": "http://www.bilibili.com/video/av86670567",
+            "aid": 86670567,
+            "bvid": "BV1r7411p7R4",
+            "title": "【4K修复】周杰伦 - <em class=\"keyword\">青花瓷</em>MV 2160P修复版 经典中国风",
+            "description": "周杰伦经典歌曲《青花瓷》超清修复",
+            "arcrank": "0",
+            "pic": "//i0.hdslb.com/bfs/archive/d6d5176730f19c23e03d3304c7bd30041024d5d8.jpg",
+            "play": 1250000,
+            "video_review": 12000,
+            "favorites": 45000,
+            "tag": "周杰伦,青花瓷,中国风",
+            "review": 3400,
+            "pubdate": 1581000000,
+            "senddate": 1581000000,
+            "duration": "4:02",
+            "badgepay": false
+          },
+          {
+            "type": "video",
+            "id": 114857626,
+            "author": "如歌如梦",
+            "mid": 1234567,
+            "typeid": "130",
+            "typename": "音乐",
+            "arcurl": "http://www.bilibili.com/video/av114857626",
+            "aid": 114857626,
+            "bvid": "BV1cEunzPEum",
+            "title": "【4K Hi-Res】<em class=\"keyword\">青花瓷</em>-周杰伦",
+            "description": "青花瓷无损音频",
+            "arcrank": "0",
+            "pic": "//i0.hdslb.com/bfs/archive/7aee9225a48b813e70528f352119201706dc3e91.jpg",
+            "play": 500000,
+            "video_review": 3000,
+            "favorites": 15000,
+            "tag": "周杰伦,青花瓷",
+            "review": 800,
+            "pubdate": 1690000000,
+            "senddate": 1690000000,
+            "duration": "03:58",
+            "badgepay": false
+          }
+        ]
+      }
+    ]
+  }
+}

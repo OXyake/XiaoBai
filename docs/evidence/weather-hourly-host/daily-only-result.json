@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "offline-core/tests",
+    "-p",
+    "test_weather_daily_expansion.py",
+    "-v"
+  ],
+  "cwd": "/root/work/xiaobai-ai/docs/evidence/weather-hourly-host/daily-only",
+  "exit_code": 0,
+  "tests_run": 50,
+  "production_files": [
+    "offline-core/src/com/xiaobai/core/LocalRouter.java"
+  ],
+  "test_files": [
+    "offline-core/tests/test_weather_daily_expansion.py"
+  ],
+  "hourly_admission": false,
+  "patch_sha256": "2cae793a2d12dfe5145a66030c45d0535bff934002b6db8a609c226efeb4808b"
+}

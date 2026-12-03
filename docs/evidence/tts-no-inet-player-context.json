@@ -1,0 +1,12 @@
+[
+  {
+    "voice": "xiaocaoNeutral",
+    "stdout": "TTS_PROBE_STARTED voice=xiaocaoNeutral uid=10053 network_group=absent start_code=0 output=/data/data/com.xiaobai.player/files/tts-probe-xiaocaoNeutral.wav\n本地引擎错误.(错误码:24006)\n\tat com.iflytek.cloud.a.h.i.a(Unknown Source)\n\tat com.iflytek.cloud.a.h.a.f(Unknown Source)\n\tat com.iflytek.cloud.a.h.a.a(Unknown Source)\n\tat com.iflytek.cloud.a.f.a.handleMessage(Unknown Source)\n\tat android.os.Handler.dispatchMessage(Handler.java:102)\n\tat android.os.Looper.loop(Looper.java:137)\n\tat android.os.HandlerThread.run(HandlerThread.java:61)\nTTS_PROBE_COMPLETED voice=xiaocaoNeutral error_code=24006 wav_exists=false wav_bytes=0 elapsed_ms=100\n\n__TTS_RC_4\n",
+    "host_exit": 0
+  },
+  {
+    "voice": "xiaocao",
+    "stdout": "TTS_PROBE_STARTED voice=xiaocao uid=10053 network_group=absent start_code=0 output=/data/data/com.xiaobai.player/files/tts-probe-xiaocao.wav\nTTS_PROBE_COMPLETED voice=xiaocao error_code=0 wav_exists=true wav_bytes=109984 elapsed_ms=375\n\n__TTS_RC_0\n",
+    "host_exit": 0
+  }
+]

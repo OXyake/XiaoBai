@@ -1,0 +1,38 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001db8 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size>:
+    1db8:	b510      	push	{r4, lr}
+    1dba:	4614      	mov	r4, r2
+    1dbc:	b142      	cbz	r2, 1dd0 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size+0x18>
+    1dbe:	4610      	mov	r0, r2
+    1dc0:	f7ff edea 	blx	1998 <pcm_get_buffer_size@plt>
+    1dc4:	4601      	mov	r1, r0
+    1dc6:	4620      	mov	r0, r4
+    1dc8:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+    1dcc:	f001 b984 	b.w	30d8 <_Unwind_GetTextRelBase+0x8>
+    1dd0:	4b07      	ldr	r3, [pc, #28]	@ (1df0 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size+0x38>)
+    1dd2:	447b      	add	r3, pc
+    1dd4:	681b      	ldr	r3, [r3, #0]
+    1dd6:	781b      	ldrb	r3, [r3, #0]
+    1dd8:	b133      	cbz	r3, 1de8 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size+0x30>
+    1dda:	4906      	ldr	r1, [pc, #24]	@ (1df4 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size+0x3c>)
+    1ddc:	2006      	movs	r0, #6
+    1dde:	4a06      	ldr	r2, [pc, #24]	@ (1df8 <Java_com_iflytek_alsa_jni_AlsaJni_pcm_1buffer_1size+0x40>)
+    1de0:	4479      	add	r1, pc
+    1de2:	447a      	add	r2, pc
+    1de4:	f7ff ed90 	blx	1908 <__android_log_print@plt>
+    1de8:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+    1dec:	bd10      	pop	{r4, pc}
+    1dee:	bf00      	nop
+    1df0:	314a      	adds	r1, #74	@ 0x4a
+    1df2:	0000      	movs	r0, r0
+    1df4:	1550      	asrs	r0, r2, #21
+    1df6:	0000      	movs	r0, r0
+    1df8:	163f      	asrs	r7, r7, #24
+	...

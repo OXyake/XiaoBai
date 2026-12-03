@@ -1,0 +1,165 @@
+{
+  "boundary": "仅本地JVM替身；无ADB、真实网络、声音、头部或生产写入",
+  "source_sha256": {
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/PlayerService.java": "022887d4994e6c2cb5156979904424af2b8e437a32b6cefe5c2dbda5e418b906",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/StandaloneBrain.java": "01016f2d4ddfd127e95f87cf4084ab0fba953fb0a284fea77b6237b43b8e9598",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/OfflineTts.java": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/DeviceSteward.java": "197ed914c14ebbd13cf93f51256b6c63ce7364cb384c517c02ea66fb026928fc",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionReplies.java": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/TouchReceiver.java": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873"
+  },
+  "production_changed_during_run": [],
+  "cases": [
+    {
+      "case": "voice-conversation-hourly",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "voice-conversation-hourly",
+          "blocked": true,
+          "brain_awake": true,
+          "parent_conversation_active": false,
+          "actual_source": "file:///data/local/tmp/prompts/hourly_9.mp3",
+          "expected": "唤醒会话仍有效时不插入整点报时"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "old-llm-over-new-story",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "old-llm-over-new-story",
+          "blocked": true,
+          "generation_before": 0,
+          "generation_after_new_command": 0,
+          "new_story_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+          "new_story_still_playing": false,
+          "actual_native_text": "过期的旧回答",
+          "expected": "后来的用户故事请求取消旧云端回答，不得迟到抢播"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "day-restart-after-night",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "day-restart-after-night",
+          "blocked": false,
+          "night_stream": 3,
+          "persisted_day_step": 10,
+          "actual_day_stream_after_service_restart": 10,
+          "expected": "白天服务重建应恢复持久化白天音量，而非保持上次夜间3档"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "night-start-first-tick-day",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "night-start-first-tick-day",
+          "blocked": true,
+          "startup_volume_at_075955": 3,
+          "actual_stream_after_first_day_tick": 3,
+          "parent_night_after_080010": true,
+          "expected": "首次steward tick跨过8点也必须退出启动夜间状态并恢复白天10档"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "night-overtakes-pending-volume",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "night-overtakes-pending-volume",
+          "blocked": true,
+          "pending_volume_counted_busy": false,
+          "generation_before_night": 1,
+          "generation_after_night": 1,
+          "night_transition_stream": 3,
+          "actual_late_stream": 13,
+          "actual_late_profile": 13,
+          "expected": "22点新夜间策略应取消之前在途的调大结果，不得被旧13档覆盖"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "alarm-reference-midnight",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "alarm-reference-midnight",
+          "blocked": true,
+          "last_tick_beijing": "2026-11-09 23:59:50",
+          "command_clock_beijing": "2026-11-10 00:00:10",
+          "actual_alarm_date": "2026-11-10 08:00",
+          "expected_alarm_date": "2026-11-11 08:00"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "legacy-envelope-whitelist",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "legacy-envelope-whitelist",
+          "blocked": true,
+          "policy_accepts_100000": false,
+          "actual_takepic_broadcast_in_double": true,
+          "expected": "兼容旧主机响应也应拒绝原厂相机/模式码"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "named-story-outranks-generic-listen",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "named-story-outranks-generic-listen",
+          "blocked": true,
+          "actual_source": "http://music.163.com/song/media/outer/url?id=11.mp3",
+          "actual_request_count": 1,
+          "expected_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "unknown-qa-incidental-listen",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "unknown-qa-incidental-listen",
+          "blocked": true,
+          "actual_source": "http://music.163.com/song/media/outer/url?id=11.mp3",
+          "actual_request_count": 1,
+          "expected": "未知百科问题中出现听说不应当成点歌；应回答或诚实失败"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "case": "double-touch-wake-overrides",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "double-touch-wake-overrides",
+          "blocked": true,
+          "actual_source_after_double_touch": "file:///data/local/tmp/prompts/zaine.mp3",
+          "expected_source": "file:///data/local/tmp/prompts/touch_double.mp3"
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

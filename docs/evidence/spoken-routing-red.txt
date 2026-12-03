@@ -1,0 +1,114 @@
+test_colloquial_requests_and_missing_story_classification (test_spoken_routing.SpokenRoutingTests.test_colloquial_requests_and_missing_story_classification) ... FAIL
+test_media_qualified_controls_keep_standby_gate (test_spoken_routing.SpokenRoutingTests.test_media_qualified_controls_keep_standby_gate) ... FAIL
+test_negated_quoted_and_ambient_input_stays_bounded (test_spoken_routing.SpokenRoutingTests.test_negated_quoted_and_ambient_input_stays_bounded) ... ok
+test_next_missing_media_retains_wake_session (test_spoken_routing.SpokenRoutingTests.test_next_missing_media_retains_wake_session) ... FAIL
+test_next_music_advances_named_selection_and_wraps (test_spoken_routing.SpokenRoutingTests.test_next_music_advances_named_selection_and_wraps) ... ok
+test_next_story_retains_type_and_advances_named_selection (test_spoken_routing.SpokenRoutingTests.test_next_story_retains_type_and_advances_named_selection) ... ok
+test_prefix_suffix_particles_preserve_same_turn_payload (test_spoken_routing.SpokenRoutingTests.test_prefix_suffix_particles_preserve_same_turn_payload) ... FAIL
+test_repeated_particle_wake_uses_one_cached_prompt (test_spoken_routing.SpokenRoutingTests.test_repeated_particle_wake_uses_one_cached_prompt) ... FAIL
+test_title_particles_and_story_music_collision (test_spoken_routing.SpokenRoutingTests.test_title_particles_and_story_music_collision) ... FAIL
+
+======================================================================
+FAIL: test_colloquial_requests_and_missing_story_classification (test_spoken_routing.SpokenRoutingTests.test_colloquial_requests_and_missing_story_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 204, in test_colloquial_requests_and_missing_story_classification
+    self.scenario('colloquial_media')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 来首歌: expected music, got reply / 小哥现在只会离线的日常对话，这个我还不懂。可以让我讲故事呀。
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.expect(SpokenHarness.java:20)
+	at com.xiaobai.core.SpokenHarness.colloquialMedia(SpokenHarness.java:63)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:152)
+
+
+======================================================================
+FAIL: test_media_qualified_controls_keep_standby_gate (test_spoken_routing.SpokenRoutingTests.test_media_qualified_controls_keep_standby_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 207, in test_media_qualified_controls_keep_standby_gate
+    self.scenario('controls')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 停止音乐: expected stop, got reply / 小哥现在只会离线的日常对话，这个我还不懂。可以让我讲故事呀。
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.expect(SpokenHarness.java:20)
+	at com.xiaobai.core.SpokenHarness.controls(SpokenHarness.java:88)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:153)
+
+
+======================================================================
+FAIL: test_next_missing_media_retains_wake_session (test_spoken_routing.SpokenRoutingTests.test_next_missing_media_retains_wake_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 222, in test_next_missing_media_retains_wake_session
+    self.scenario('next_wake')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: next resolution must preserve explicit wake flag
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.nextWake(SpokenHarness.java:143)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:158)
+
+
+======================================================================
+FAIL: test_prefix_suffix_particles_preserve_same_turn_payload (test_spoken_routing.SpokenRoutingTests.test_prefix_suffix_particles_preserve_same_turn_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 201, in test_prefix_suffix_particles_preserve_same_turn_payload
+    self.scenario('wake_payload')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 公子小哥呀，播放小星星: expected music, got reply / 小哥现在只会离线的日常对话，这个我还不懂。可以让我讲故事呀。
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.expect(SpokenHarness.java:20)
+	at com.xiaobai.core.SpokenHarness.wakePayload(SpokenHarness.java:54)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:151)
+
+
+======================================================================
+FAIL: test_repeated_particle_wake_uses_one_cached_prompt (test_spoken_routing.SpokenRoutingTests.test_repeated_particle_wake_uses_one_cached_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 198, in test_repeated_particle_wake_uses_one_cached_prompt
+    self.scenario('pure_wake')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 公子小哥呀，公子小哥哥啊: pure wake must use exactly one cached prompt
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.pureWake(SpokenHarness.java:41)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:150)
+
+
+======================================================================
+FAIL: test_title_particles_and_story_music_collision (test_spoken_routing.SpokenRoutingTests.test_title_particles_and_story_music_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 210, in test_title_particles_and_story_music_collision
+    self.scenario('title_integrity')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_spoken_routing.py", line 194, in scenario
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Exception in thread "main" java.lang.AssertionError: 公子小哥呀，播放啊朋友再见: expected music, got reply / 小哥现在只会离线的日常对话，这个我还不懂。可以让我讲故事呀。
+	at com.xiaobai.core.SpokenHarness.check(SpokenHarness.java:8)
+	at com.xiaobai.core.SpokenHarness.expect(SpokenHarness.java:20)
+	at com.xiaobai.core.SpokenHarness.titleIntegrity(SpokenHarness.java:96)
+	at com.xiaobai.core.SpokenHarness.main(SpokenHarness.java:154)
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.830s
+
+FAILED (failures=6)

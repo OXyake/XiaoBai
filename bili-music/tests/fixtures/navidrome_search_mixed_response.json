@@ -1,0 +1,85 @@
+{
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.51.0",
+    "openSubsonic": true,
+    "searchResult3": {
+      "song": [
+        {
+          "id": "navi-9001",
+          "parent": "album-9001",
+          "isDir": false,
+          "title": "しとど晴天大迷惑",
+          "album": "メロディー・アルバム",
+          "artist": "メロディー",
+          "track": 1,
+          "year": 2018,
+          "genre": "J-Pop",
+          "coverArt": "al-9001",
+          "size": 30123456,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 210,
+          "bitRate": 900,
+          "path": "メロディー/しとど晴天大迷惑/01 しとど晴天大迷惑.flac"
+        },
+        {
+          "id": "navi-1001",
+          "parent": "album-2001",
+          "isDir": false,
+          "title": "晴天",
+          "album": "叶惠美",
+          "artist": "周杰伦",
+          "track": 3,
+          "year": 2003,
+          "genre": "Pop",
+          "coverArt": "al-2001",
+          "size": 38947200,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 269,
+          "bitRate": 920,
+          "path": "周杰伦/叶惠美/03 晴天.flac"
+        },
+        {
+          "id": "navi-9002",
+          "parent": "album-9002",
+          "isDir": false,
+          "title": "晴天 (Live)",
+          "album": "现场集",
+          "artist": "翻唱乐队",
+          "track": 1,
+          "year": 2020,
+          "genre": "Pop",
+          "coverArt": "al-9002",
+          "size": 30000000,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 280,
+          "bitRate": 900,
+          "path": "翻唱乐队/晴天 (Live).flac"
+        },
+        {
+          "id": "navi-1002",
+          "parent": "album-2002",
+          "isDir": false,
+          "title": "青花瓷",
+          "album": "我很忙",
+          "artist": "周杰伦",
+          "track": 4,
+          "year": 2007,
+          "genre": "Pop",
+          "coverArt": "al-2002",
+          "size": 35641200,
+          "contentType": "audio/flac",
+          "suffix": "flac",
+          "duration": 240,
+          "bitRate": 910,
+          "path": "周杰伦/我很忙/04 青花瓷.flac"
+        }
+      ]
+    }
+  }
+}

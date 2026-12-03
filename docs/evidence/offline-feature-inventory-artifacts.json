@@ -1,0 +1,193 @@
+{
+  "device_evidence_at": "2026-11-10T08:46:40.087632+08:00",
+  "host_artifact_check_only": true,
+  "packages": [
+    {
+      "package": "com.xiaobai.player",
+      "sha256": "f3457d94ff36ec1106a89806b0f27abc9089c75e0dae1745f923770728f43ca9",
+      "artifact": "releases/local-speech-host-fix/audio/xiaobai-local-audio.apk",
+      "device_readback_at": "2026-11-10T08:46:40.087632+08:00",
+      "permissions": "package: com.xiaobai.player\npermission: com.xiaobai.permission.LOCAL_MODULE\nuses-permission: name='com.xiaobai.permission.LOCAL_MODULE'\nuses-permission: name='android.permission.MODIFY_AUDIO_SETTINGS'\n"
+    },
+    {
+      "package": "com.xiaobai.hardware",
+      "sha256": "786ab3f30508e6de5e0eba529c733fe58eea760c53beccdf6f71228062d4ff7f",
+      "artifact": "releases/voice-weather-final/hardware/xiaobai-local-hardware.apk",
+      "device_readback_at": "2026-11-10T08:46:40.087632+08:00",
+      "permissions": "package: com.xiaobai.hardware\nuses-permission: name='com.xiaobai.permission.LOCAL_MODULE'\nuses-permission: name='android.permission.MODIFY_AUDIO_SETTINGS'\n"
+    },
+    {
+      "package": "com.xiaobai.weather",
+      "sha256": "fe162cd2d747a69d7ebe49b70bac13f14df1ecf0f92d75254c46b149f1845456",
+      "artifact": "releases/voice-weather-final/weather-dates/xiaobai-weather.apk",
+      "device_readback_at": "2026-11-10T08:46:40.087632+08:00",
+      "permissions": "package: com.xiaobai.weather\nuses-permission: name='com.xiaobai.permission.LOCAL_MODULE'\nuses-permission: name='android.permission.INTERNET'\n"
+    },
+    {
+      "package": "com.xiaobai.core",
+      "sha256": "dc46e5f54333416543fcb198d41695f92836c8f746ad887e0995768714c2505c",
+      "artifact": "releases/asr-device-candidate-20261110/core/xiaobai-offline-core.apk",
+      "device_readback_at": "2026-11-10T08:46:40.087632+08:00",
+      "permissions": "package: com.xiaobai.core\nuses-permission: name='com.xiaobai.permission.LOCAL_MODULE'\nuses-permission: name='android.permission.RECORD_AUDIO'\nuses-permission: name='android.permission.WAKE_LOCK'\nuses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'\n"
+    },
+    {
+      "package": "com.xiaobai.input",
+      "sha256": "cfd92132018d5e6676329f2a53b391c9215b28d51e0363a0a0d145f367b40a98",
+      "artifact": "releases/physical-input-host-fix/input-0535/xiaobai-local-input.apk",
+      "device_readback_at": "2026-11-10T08:46:40.087632+08:00",
+      "permissions": "package: com.xiaobai.input\nuses-permission: name='com.xiaobai.permission.LOCAL_MODULE'\n"
+    }
+  ],
+  "bundle": {
+    "schema_version": 1,
+    "files": [
+      {
+        "file": "models/decoder_jit_trace-pnnx.ncnn.bin",
+        "bytes": 3548808,
+        "sha256": "efe0670c3303ddb5988885b9004c0dc7df1a7c77dad0aad4ee2bc00b904fe4fd"
+      },
+      {
+        "file": "models/decoder_jit_trace-pnnx.ncnn.param",
+        "bytes": 438,
+        "sha256": "2e72cd5dfd2299150b3e7389c5a97ecd8dee6f937e77162294646ae3d91c0b17"
+      },
+      {
+        "file": "models/encoder_jit_trace-pnnx.ncnn.bin",
+        "bytes": 17353204,
+        "sha256": "ab6627f0bad28738e3a4a7ea0c6dbb7c231f18e1f16c7454465dae22557eb6ce"
+      },
+      {
+        "file": "models/encoder_jit_trace-pnnx.ncnn.param",
+        "bytes": 131638,
+        "sha256": "461946e4d609c50ad56e05997e8b0574b85c5a054c97078f9774ba2f288d1515"
+      },
+      {
+        "file": "models/joiner_jit_trace-pnnx.ncnn.bin",
+        "bytes": 3875600,
+        "sha256": "837f13b40a01ff8af10bbe33d32fb0273d46f7470ac9fc6e242980c80d8d86dc"
+      },
+      {
+        "file": "models/joiner_jit_trace-pnnx.ncnn.param",
+        "bytes": 489,
+        "sha256": "8f01409278f72e8ab5c5fe3c94ffe1c7c533ceaa25965887cb56bb9314b2b8ea"
+      },
+      {
+        "file": "models/tokens.txt",
+        "bytes": 48697,
+        "sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac"
+      },
+      {
+        "file": "music/twinkle.mp3",
+        "bytes": 488010,
+        "sha256": "c0f67cb0ce7d81094d87d23aa43d5a49c9d629d47e63c95eee302a808d8a2df2"
+      },
+      {
+        "file": "music/two_tigers.mp3",
+        "bytes": 303272,
+        "sha256": "7cbc8b48ed8a322bb1cab01b915a1899763ec18aaeef58ace9ce7372085bbbc0"
+      },
+      {
+        "file": "prompts/greet_1.mp3",
+        "bytes": 32544,
+        "sha256": "ee7b20f3e6e2c7ece215065c215cac3a26dd6a8f09684cd0b6d7f47deb539600"
+      },
+      {
+        "file": "prompts/greet_2.mp3",
+        "bytes": 30528,
+        "sha256": "024708754bedb9c5df78e71f8ab3c201efe5d138f9a3e56980a4e0f33cd0e4ba"
+      },
+      {
+        "file": "prompts/greet_3.mp3",
+        "bytes": 31968,
+        "sha256": "fbab02322201d790c882de153da917f65ccb28bfc72809834664058ab511e5a5"
+      },
+      {
+        "file": "prompts/identity_1.mp3",
+        "bytes": 34416,
+        "sha256": "889625190ac6b61b7b413f11c7b1827037480dd4262fd2c8fd41baaf34e67562"
+      },
+      {
+        "file": "prompts/joke_1.mp3",
+        "bytes": 61056,
+        "sha256": "374ddd8b03b483083a21cb56b25364b143aff16933d45d0c6103ac2b55f603d6"
+      },
+      {
+        "file": "prompts/joke_2.mp3",
+        "bytes": 55728,
+        "sha256": "d44fca5a087c980fa96b81cfe733c6193591f6a6d326927560e2cfd286bd795c"
+      },
+      {
+        "file": "prompts/joke_3.mp3",
+        "bytes": 42336,
+        "sha256": "4d2a6cae88abaeced2d758068dccee59e66c2e37ec9a382e15af4c90de552ba6"
+      },
+      {
+        "file": "prompts/praise_1.mp3",
+        "bytes": 42336,
+        "sha256": "2793f90020d6a013847ea444525957580450c87ee3d7b2bbc93c96c70c53e8ce"
+      },
+      {
+        "file": "prompts/praise_2.mp3",
+        "bytes": 35856,
+        "sha256": "58b1a5f2f6e0d9403e123c0af44fa1be333ffc2401fc9d486c530689a019873f"
+      },
+      {
+        "file": "prompts/sleep_1.mp3",
+        "bytes": 37152,
+        "sha256": "a690167e8b52e48454a66b448a31d0d2da4b93800f3fe8a435b349c34387c5be"
+      },
+      {
+        "file": "prompts/voice_unavailable.mp3",
+        "bytes": 31148,
+        "sha256": "905efe03b88f5a6370802ac242b355ad0ced002b645becc378cf0a8e7a042ded"
+      },
+      {
+        "file": "prompts/zaine.mp3",
+        "bytes": 9072,
+        "sha256": "9bd8a6b558a32d9f2f23483abc25b876e7d92cad8e2b64e2e90253f57cb82275"
+      },
+      {
+        "file": "stories/story_guitusaipao.mp3",
+        "bytes": 307872,
+        "sha256": "f52c7a3842209e8a12ef8ffa4c55e749436f7f11e1f39a83b2e30671c0d8e13b"
+      },
+      {
+        "file": "stories/story_sanzhixiaozhu.mp3",
+        "bytes": 319248,
+        "sha256": "7aa9eecae6251b440db5e4e1f690bf848c6cd0d89e94f63853e003b9590d87de"
+      },
+      {
+        "file": "stories/story_wuyasheshui.mp3",
+        "bytes": 292176,
+        "sha256": "a41a156f96493091b5b976cc20dff1f14d0af1de06f4e758e613b671dee3bce4"
+      },
+      {
+        "file": "stories/story_xiaohongmao.mp3",
+        "bytes": 351792,
+        "sha256": "ca2ff2855908532b821a99af3d02d934f7b5f8744da669d539c6c1af5eec6bc8"
+      },
+      {
+        "file": "stories/story_xiaomaguoghe.mp3",
+        "bytes": 326448,
+        "sha256": "86088f755748879f0eeceef0b83436e717127d3af1dce959f4b006fd557a31d9"
+      }
+    ],
+    "music": [
+      {
+        "title": "小星星",
+        "file": "music/twinkle.mp3",
+        "display_title": "小星星（纯音乐）"
+      },
+      {
+        "title": "两只老虎",
+        "file": "music/two_tigers.mp3",
+        "display_title": "两只老虎（纯音乐）"
+      }
+    ],
+    "weather": {
+      "city": "上海",
+      "date": "2026-11-09",
+      "summary": "阴天多云，气温10度，体感6度，最高15度，最低8度，相对湿度百分之67"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+test_discovered_signature_protected_audio_provider_compiles_api19_dex035 (test_android_modules.AndroidModuleTests.test_discovered_signature_protected_audio_provider_compiles_api19_dex035) ... ok
+test_hardware_provider_compiles_api19_dex035 (test_android_modules.AndroidModuleTests.test_hardware_provider_compiles_api19_dex035) ... ok
+test_cancel_queue_death_cleanup_and_fd_ownership (test_binder_boundary.BinderBoundaryTests.test_cancel_queue_death_cleanup_and_fd_ownership) ... ok
+test_core_delegates_playback_and_hardware_without_implementation_binding (test_core_modules.CoreModuleTests.test_core_delegates_playback_and_hardware_without_implementation_binding) ... ok
+test_hardware_provider_has_internal_display_and_no_motor_or_network_entry (test_core_modules.CoreModuleTests.test_hardware_provider_has_internal_display_and_no_motor_or_network_entry) ... ok
+test_session_ordering_and_shared_scene_lifecycle (test_local_contract.LocalContractTests.test_session_ordering_and_shared_scene_lifecycle) ... ok
+test_real_playback_events_controls_errors_and_stale_callbacks (test_playback_adapter.PlaybackAdapterTests.test_real_playback_events_controls_errors_and_stale_callbacks) ... ok
+test_provider_source_change_after_compile_keeps_snapshot_digest (test_provider_packaging.ProviderPackagingTests.test_provider_source_change_after_compile_keeps_snapshot_digest) ... ok
+test_two_providers_are_separate_v1_api19_apks_with_shared_signer (test_provider_packaging.ProviderPackagingTests.test_two_providers_are_separate_v1_api19_apks_with_shared_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 30.553s
+
+OK

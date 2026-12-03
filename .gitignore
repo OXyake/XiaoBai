@@ -1,0 +1,45 @@
+# —— 运行时与产物（不进仓库）——
+releases/
+apk/
+reports/
+data/
+logs/
+__pycache__/
+*.pyc
+.scratch-serial-motor-test/
+location_cache.json
+*.log
+
+# —— 回滚点/快照（本地 guard 用）——
+.fixloop/snap/
+.fixloop/run.lock
+*.bak-*
+*.orig
+
+# —— 凭据（绝不入库）——
+config.json
+local_phrases.json
+*.keystore
+*.jks
+*.pem
+*.p12
+
+# —— 二进制依赖与模型（体积大，另行分发）——
+*.so
+*.onnx
+*.ncnn.bin
+*.ncnn.param
+*.jet
+*.wav
+*.mp3
+*.mp4
+*.apk
+*.zip
+*.tar.bz2
+
+# —— 编译产物 ——
+*.class
+*.jar
+
+# —— 密钥目录 ——
+secrets/

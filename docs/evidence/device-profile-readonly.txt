@@ -1,0 +1,86 @@
+G02
+4.4.2
+19
+armeabi-v7a
+armeabi
+/system/bin/sh: /system/bin/uname: not found
+Processor	: ARMv7 Processor rev 3 (v7l)
+processor	: 0
+BogoMIPS	: 19.42
+
+processor	: 2
+BogoMIPS	: 19.42
+
+Features	: swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpv4 idiva idivt 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 3
+
+Hardware	: sun6i
+Revision	: 000d
+Serial: [device identifier omitted]
+MemTotal:         725648 kB
+MemFree:          315968 kB
+Buffers:           13376 kB
+Cached:           181852 kB
+SwapCached:            0 kB
+Active:           158432 kB
+Inactive:         134024 kB
+Active(anon):      97240 kB
+Inactive(anon):      296 kB
+Active(file):      61192 kB
+Inactive(file):   133728 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        409600 kB
+HighFree:          68308 kB
+LowTotal:         316048 kB
+LowFree:          247660 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:         97248 kB
+Mapped:            79620 kB
+Shmem:               336 kB
+Slab:              44284 kB
+SReclaimable:       9748 kB
+SUnreclaim:        34536 kB
+KernelStack:        3344 kB
+PageTables:         4188 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      362824 kB
+Committed_AS:   10460872 kB
+VmallocTotal:     385024 kB
+VmallocUsed:       31720 kB
+VmallocChunk:     212992 kB
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/block/by-name/data
+                       1033512    293528    739984  28% /data
+/dev/block/by-name/system
+                        774944    604756    170188  78% /system
+/dev/block/vold/93:72
+                       4357780    106400   4251380   2% /mnt/sdcard
+major minor  #blocks  name
+
+  93        0      16384 nanda
+  93        8      16384 nandb
+  93       16      16384 nandc
+  93       24     786432 nandd
+  93       32    1048576 nande
+  93       40      16384 nandf
+  93       48      32768 nandg
+  93       56     524288 nandh
+  93       64     131072 nandi
+  93       72    4366336 nandj
+package:/data/app/com.xiaobai.player-2.apk
+db36f6804980c1d9deabc89e2bd5f65f4817aac03111d47b673a604fb93d94c2  /data/app/com.xiaobai.player-2.apk
+a97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d  /system/etc/install-recovery.sh
+37de8651ece2954f662faa651631641430778632fa59d8d99a8ee20b1e402d0d  /system/app/GowildGif.apk
+19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872  /data/local/tmp/xiaobai-qa.json
+640 0 10053 /data/local/tmp/xiaobai-config.json
+__READONLY_PROFILE_DONE

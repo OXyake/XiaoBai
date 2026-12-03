@@ -63,3 +63,24 @@ adb shell 'su 0 busybox rm -f /data/local/tmp/core.apk'   # 必须：/data 只�
 iFlytek（讯飞）离线合成库与音色资源，`com.xiaobai.voice` 基于原厂采集/唤醒组件。
 **这些第三方组件版权归各自权利人**，本仓库只作为个人设备维护记录，不构成再分发授权。
 其余自研部分可视为 MIT。
+
+## 源码与测试（2026-12-03 合入）
+
+本仓库现在同时存放**源码**与**已构建包**，不再分两个仓：
+
+- `offline-core/` — 离线语音核心（ASR/KWS/本地路由/管家命令），含 `build.py`、`package_assets.py`
+- `player/`、`voice-module/`、`hardware-module/`、`input-module/`、`weather-module/`、`module-api/`
+- `bili-music/` — Navidrome 随机播放源
+- `tests/`、`offline-core/tests/` — 生产生命周期与核心单测（未安装任何东西，纯主机侧）
+- `tools/fixloop/` — `guard.py`（红项快照比对）/ `next.py`（一次一项认领）
+- `docs/` — 审计、修复循环契约、pcm_vad 计划、现场验收脚本、证据
+
+不含：`releases/`（13 GB 构建中间产物）、`config.json`、`secrets/`、keystore、`.so/.onnx` 二进制。构建时按 `docs/acceptance-runbook-20261203.md` 的入参复跑。
+
+### 本次变更（管家复合句）
+
+- `offline-core/src/com/xiaobai/core/StewardCommand.java`：新增 `COMPOUND` 守卫，`明天七点提醒我吃药，然后删除所有闹钟` 这类复合句整句拒识（回「请说完整的管家指令。」），不再出现"删了闹钟却回已保存"的欺骗性反馈
+- `offline-core/tests/StewardHarness.java`：8 条负向 + 1 条正向（绝对时间提醒仍工作）
+- `AndroidManifest.xml`：versionCode 94 → **95**，versionName `1.05-stewardguard`
+- 包：`packages/core/com.xiaobai.core-1.05-stewardguard.apk`（sha256 `4373f69e…`，**已构建未安装**）
+- 证据：`docs/evidence/steward-compound-20261203.txt`；计划：`docs/pcm-vad-plan.md`；现场脚本：`docs/acceptance-runbook-20261203.md`

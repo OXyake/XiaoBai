@@ -1,0 +1,44 @@
+{
+  "artifact": "watchdog core restart attribution + crash-loop breaker",
+  "generated_at": "2026-12-02T08:57:48+08:00",
+  "question": "watchdog.log 记录 72 次 core 重启，是否说明 core 在崩溃循环",
+  "finding": {
+    "restarts_per_hour_before_20261202": {
+      "2026-11-25T19": 4,
+      "2026-11-25T21": 10,
+      "2026-11-26T19": 2,
+      "2026-11-27T12": 1,
+      "2026-11-27T13": 3,
+      "2026-11-27T15": 1,
+      "2026-11-27T16": 1,
+      "2026-11-27T18": 1,
+      "2026-11-28T07": 6,
+      "2026-11-28T16": 1,
+      "2026-11-28T18": 4,
+      "2026-11-28T19": 11,
+      "2026-11-30T08": 14,
+      "2026-11-30T09": 1
+    },
+    "restarts_per_hour_20261202": "8 次为本次修复的设备验证（force-stop 逐项复测），非故障",
+    "correlation": "11-30 08 时的 14 次重启对应 08:01/08:07/08:40/08:47/08:50/08:58 六次 core APK 构建；11-28 19 时的 11 次对应 19:50 的 final-core 构建",
+    "stable_window": "2026-11-30T09:01 → 2026-12-02T08:35 无重启，期间 core 常驻，排除持续崩溃循环",
+    "root_cause": "开发装机窗口内 core 被反复替换/force-stop；旧版 watchdog 把每次 am startservice 尝试无条件记为 core restarted，且固定 60s 冷却在包缺失时反复重试，于是形成假重启风暴"
+  },
+  "fix": {
+    "reason_attribution": "install|forced|lmk|died（pm path + logcat 关键字）",
+    "install_skip": "包不存在时跳过重启，5 分钟内只记一次",
+    "start_verification": "am 返回后轮询 pid，日志写 pid；未确认则记录 unconfirmed，不再谎报 restarted",
+    "crash_loop_breaker": "600s 窗口内最多 3 次启动，超过则保持等待，窗口滑动后自动重试，只记一次",
+    "counter_reset": "core 稳定存活满一个窗口后自动清零（core.seen）",
+    "death_evidence": "/data/local/xiaobai-watchdog/deaths/core-<ts>.log，保留最近 10 份",
+    "face_guard_fix": "垃圾 focus token 输出 face: unknown（此前误报 ok()）"
+  },
+  "verification": {
+    "host_unit_tests": "device/watchdog/test_watchdog.py 28/28 OK",
+    "device_force_stop": "am force-stop → 日志 'core restarted pid=4069 reason=forced attempts=1'，deaths/core-20261202-085637.log 写入 AMS 死亡上下文",
+    "device_breaker": "预置 3 条启动记录后 force-stop → 仅一条 'core crash-loop: 3 starts in 600s, holding until the window slides (reason=forced)'，40s 内无重复",
+    "device_recovery": "清空 core.attempts 后 check 立即拉起 core，pid 1365",
+    "watchdog_status": "rc=0",
+    "core_running_now": "u0_a55    4069  1373  768252 85328 ffffffff 4013774c S com.xiaobai.core"
+  }
+}

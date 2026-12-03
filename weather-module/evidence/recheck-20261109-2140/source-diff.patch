@@ -1,0 +1,55 @@
+--- before/WeatherEngine.java
++++ after/WeatherEngine.java
+@@ -72,7 +72,11 @@
+         try { return cache.get(key); } catch (IOException ignored) { return null; }
+     }
+     private void putCache(String key, JSONObject value) {
++        if (Thread.currentThread().isInterrupted()) return;
+         try { cache.put(key, value.toString()); } catch (IOException ignored) { /* Valid network data still works. */ }
++    }
++    private static void checkCancelled() throws IOException {
++        if (Thread.currentThread().isInterrupted()) throw new IOException("cancelled");
+     }
+     private static boolean age(long now, long then, long ttl) { return then > 0 && now >= then && now - then < ttl; }
+     private JSONObject location(JSONObject q, long now) throws IOException, JSONException {
+@@ -88,7 +92,10 @@
+         } catch (JSONException | IllegalArgumentException ignored) { }
+         String url = "https://geocoding-api.open-meteo.com/v1/search?name="
+                 + URLEncoder.encode(name, "UTF-8") + "&count=1&language=zh&format=json";
+-        JSONArray results = json(transport.get(url)).optJSONArray("results");
++        checkCancelled();
++        String response = transport.get(url);
++        checkCancelled();
++        JSONArray results = json(response).optJSONArray("results");
+         if (results == null || results.length() == 0) throw new IOException("city_not_found");
+         JSONObject r = results.getJSONObject(0);
+         JSONObject loc = checkedLocation(new JSONObject().put("city", r.getString("name"))
+@@ -142,9 +149,11 @@
+     }
+     public String query(String raw) {
+         try {
++            checkCancelled();
+             validate(raw);
+             JSONObject q = json(raw); long now = clock.now();
+             JSONObject loc = location(q, now);
++            checkCancelled();
+             String zone = loc.getString("timezone"), today = WeatherDates.today(now, zone);
+             String first = q.has("date") ? q.getString("date") : WeatherDates.plus(today, q.optInt("offset", 0));
+             int count = q.optInt("days", 1);
+@@ -159,6 +168,7 @@
+                 if (!zone.equals(cached.getJSONObject("raw").getString("timezone"))) throw new JSONException("timezone_mismatch");
+                 cachedDays = select(parseDaily(cached.getJSONObject("raw")), first, count);
+             } catch (JSONException | IllegalArgumentException ignored) { cached = null; cachedDays = null; }
++            checkCancelled();
+             if (!q.optBoolean("force_refresh", false) && cached != null
+                     && age(now, cached.getLong("fetched_at_ms"), WeatherContract.FRESH_MS))
+                 return result(loc, cachedDays, cached.getLong("fetched_at_ms"), "cache", false, "");
+@@ -181,7 +191,7 @@
+                 return error("forecast_unavailable");
+             }
+         } catch (JSONException | IllegalArgumentException e) { return error("invalid_request_or_data"); }
+-        catch (IOException e) { return error("location_unavailable"); }
++        catch (IOException e) { return error(Thread.currentThread().isInterrupted() ? "cancelled" : "location_unavailable"); }
+     }
+     private static String result(JSONObject location, JSONArray days, long fetched, String source, boolean stale, String reason) throws JSONException {
+         StringBuilder speech = new StringBuilder();

@@ -1,0 +1,23 @@
+{
+  "apk": "/root/work/xiaobai-ai/bili-music/build/xiaobai-bilimusic.apk",
+  "package": "com.xiaobai.bilimusic",
+  "version_code": 1,
+  "version_name": "1.0-bilimusic",
+  "bytes": 221525,
+  "sha256": "f60ad4b19283af3f1c2a14183f9297c670797d55ac8598ecf0b61eba929f4fd4",
+  "dex_bytes": 448004,
+  "dex_sha256": "1d545abd5f4a67efbe397abc07df22613648aa1dd6b0e7a2690e7f352e02068a",
+  "signer_sha256": "3c187cc8da61c1f93022864b83bb4bd42f9d4cd57ae1d18b72290cd88c48b539",
+  "min_api": 19,
+  "target_api": 19,
+  "dex_version": "035",
+  "v1_signature_verified": true,
+  "v2_signature_verified": true,
+  "network_permission": true,
+  "service_action": "com.xiaobai.module.BILI_MUSIC_V1",
+  "sources_compiled": 23,
+  "libs_bundled": [
+    "okhttp-3.2.0.jar",
+    "okio-1.6.0.jar"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-11-09T11:42:45.198304+08:00",
+  "units": "MiB=1024KiB; GiB=1024MiB",
+  "mem_total_mib": 708.640625,
+  "data_total_mib": 1009.2890625,
+  "data_free_mib": 722.640625,
+  "sdcard_total_gib": 4.155902862548828,
+  "sdcard_free_gib": 4.054431915283203,
+  "sdcard_40pct_free_gib": 1.6217727661132812,
+  "policy": {
+    "proposed_clearable_max_gib": 2,
+    "proposed_free_fraction": 0.4,
+    "proposed_min_free_gib": 1,
+    "data_policy_feasible": false,
+    "sdcard_upper_bound_gib": 1.6217727661132812
+  },
+  "qa_rows": 320,
+  "qa_aliases": 0,
+  "qa_keyword_phrases": 679,
+  "source_manifest": {
+    "player/src/com/xiaobai/player/AudioProfile.java": "6a26bcddf1a162ed34cdb5adc8a63a70137b4be1342313088949ac97eaf4ed61",
+    "player/src/com/xiaobai/player/BootReceiver.java": "a77d26bb5a10176f99d4a149a421d30143089c094aefc239ec50ed634497802a",
+    "player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+    "player/src/com/xiaobai/player/EarManager.java": "7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189",
+    "player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+    "player/src/com/xiaobai/player/EmotionReplies.java": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+    "player/src/com/xiaobai/player/FactoryMoodIcon.java": "c9aab6f6734ce9321b2737c88d92cd502a1c31b874996da1c614a6339bd4bcd9",
+    "player/src/com/xiaobai/player/HardwareMixer.java": "9b7cf0e5cd55540368144b91a4510ec5e5167744f227dca61082cfd2260db3ba",
+    "player/src/com/xiaobai/player/MusicActivity.java": "5b858b9e3af0c9cc3ffb266c431b2dc9bb177e4a97ead2732a3d9df77d61a597",
+    "player/src/com/xiaobai/player/OfflineTts.java": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+    "player/src/com/xiaobai/player/PlayerService.java": "07a6e7226e708ce317228334d187128b6a6ba7325270221669ce19b8f9488ca9",
+    "player/src/com/xiaobai/player/StandaloneBrain.java": "752ab04d1f9f124d974a312251a788388f79c08c7631131fb1b0492907cae225",
+    "player/src/com/xiaobai/player/TouchReceiver.java": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+    "player/src/com/xiaobai/player/VerifiedTls.java": "0e397dc1a23cfdeaec63bf6f94cd4597575b5eac2f0c2fc7e55f8dd69d1ab171",
+    "player/src/com/xiaobai/player/VisualizerView.java": "33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954"
+  }
+}

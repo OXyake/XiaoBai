@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.player"
+    android:versionCode="4"
+    android:versionName="3.1-hourly-off-motion-isolated">
+
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application
+        android:label="Xiaobai Player"
+        android:allowBackup="false">
+
+        <activity
+            android:name=".MusicActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:screenOrientation="landscape"
+            android:launchMode="singleTop"
+            android:exported="true" />
+
+        <service
+            android:name=".PlayerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.xiaobai.player.PLAY" />
+                <action android:name="com.xiaobai.player.STOP" />
+                <action android:name="com.xiaobai.player.PAUSE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.gowild.system_complete" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

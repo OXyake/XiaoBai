@@ -1,0 +1,138 @@
+{
+  "provider": "Edge TTS, network at build time only",
+  "voice": "zh-CN-YunxiaNeural",
+  "files": [
+    {
+      "file": "daily/reply_0_0.mp3",
+      "text": "嗨，小哥在呢！今天想聊点什么？",
+      "bytes": 25488,
+      "sha256": "d2311b10b76c0264d6cf726957549382046f89ba3a2cff7b85bed70c0a62a4dc"
+    },
+    {
+      "file": "daily/reply_0_1.mp3",
+      "text": "你好呀，见到你真高兴！",
+      "bytes": 19728,
+      "sha256": "caf3f38638529eea71f713b8f997a74b1c04e8dfe36fd80675f371cc42339349"
+    },
+    {
+      "file": "daily/reply_0_2.mp3",
+      "text": "哈喽，公子小哥来陪你聊会儿。",
+      "bytes": 20304,
+      "sha256": "d13742c748bee6cf1c954d60d7e4a909ca5d02fc4aa178f2ed6b70bcd33bde71"
+    },
+    {
+      "file": "daily/reply_1_0.mp3",
+      "text": "我是公子小哥，一个爱聊天的机器人小哥。",
+      "bytes": 25488,
+      "sha256": "909302cb5851059a66e9d700575d96a4243a02e96a300b86154458f467ffed0b"
+    },
+    {
+      "file": "daily/reply_1_1.mp3",
+      "text": "叫我公子小哥就好，我会陪你聊天、听歌、听故事。",
+      "bytes": 32976,
+      "sha256": "08205b47648b4ca606ea7539d3b6d671d93fc640e9908a6de91be24295b2e3e1"
+    },
+    {
+      "file": "daily/reply_2_0.mp3",
+      "text": "嘿嘿，谢谢夸奖，小哥继续努力！",
+      "bytes": 24912,
+      "sha256": "abe6f1a641ad8d6c7a73942ea4efb8db10c65e8a7708fa32e9114c42f8fd7f83"
+    },
+    {
+      "file": "daily/reply_2_1.mp3",
+      "text": "收到夸奖啦，今天又多了一点干劲！",
+      "bytes": 23472,
+      "sha256": "b732b88985d0200581a8e90e840bce3cd273f2f85a9ffcbb1f97e04992bbb69d"
+    },
+    {
+      "file": "daily/reply_3_0.mp3",
+      "text": "小书包说自己很有学问，因为每天都装着一肚子书！",
+      "bytes": 31968,
+      "sha256": "35770d5c33b7ae279a0cbf146e2086b40e775f347ea8caa324bdf29435ea993c"
+    },
+    {
+      "file": "daily/reply_3_1.mp3",
+      "text": "铅笔想参加长跑，橡皮说：你跑错了，我可擦不回来！",
+      "bytes": 35856,
+      "sha256": "fbed6f7a496d1fb4256a80d3d0befd1acffa28cb868031ced69cc92b0b0280d2"
+    },
+    {
+      "file": "daily/reply_3_2.mp3",
+      "text": "小闹钟为什么不赖床？因为它一醒就把大家都叫醒啦！",
+      "bytes": 38880,
+      "sha256": "4bac5a593cf5b84c42587c0977820eb6a1ff5a464487629d476d4594794b3d69"
+    },
+    {
+      "file": "daily/reply_4_0.mp3",
+      "text": "听见你的开心事，小哥也来凑个热闹！",
+      "bytes": 24768,
+      "sha256": "c685add6660d30ca4586b2ad8c88e4d6cc6ccce17aef38fdbf2fcdde2f0e6997"
+    },
+    {
+      "file": "daily/reply_4_1.mp3",
+      "text": "今天精神不错，咱们聊点有趣的吧。",
+      "bytes": 22464,
+      "sha256": "774769df748bfcaa02bf58d4f5dae4ec554ec312ffa416ea0282545df9ca70fb"
+    },
+    {
+      "file": "daily/reply_4_2.mp3",
+      "text": "这份开心记下来，下次还能回味。",
+      "bytes": 23328,
+      "sha256": "5968b6e71a396c5a3d81c879d04d8ac5be337730131e2ef32a2fb58e2b6438f0"
+    },
+    {
+      "file": "daily/reply_5_0.mp3",
+      "text": "慢慢来，一次做好一小步就很棒，小哥给你加油！",
+      "bytes": 31248,
+      "sha256": "52ff8a4accb9ef6215cacf5fba33b550d62666f5a6ff333b1c2213611bc9ad1f"
+    },
+    {
+      "file": "daily/reply_5_1.mp3",
+      "text": "累了就歇一会儿，准备好了再出发。",
+      "bytes": 21024,
+      "sha256": "3f9014b65e23a119854888fe44bae6e6863e1e26ee099399eaca634a5b4d1135"
+    },
+    {
+      "file": "daily/reply_5_2.mp3",
+      "text": "不必一下子做到最好，小哥陪你继续试试。",
+      "bytes": 27504,
+      "sha256": "9a62f51637a04435feb40a9f276d3e690169f3d7415babd68ca89034e0ab9e19"
+    },
+    {
+      "file": "daily/reply_6_0.mp3",
+      "text": "不客气呀，能帮到你我就高兴。",
+      "bytes": 20736,
+      "sha256": "af23f50586e524e3fb2d6dec2663945ada1f0e48bbacd52c6ee9a580d5750c6b"
+    },
+    {
+      "file": "daily/reply_6_1.mp3",
+      "text": "嘿嘿，收到啦，有事再叫小哥！",
+      "bytes": 22608,
+      "sha256": "b064c7efa8b1456625587511b820dcead2b82c77ec2a929f2593793dbd693e61"
+    },
+    {
+      "file": "daily/reply_6_2.mp3",
+      "text": "谢谢你的谢谢，小哥继续待命！",
+      "bytes": 21888,
+      "sha256": "ebd417e3c0eb11b3270fc30647bc2a5fa96665d7cb11dcf4d286fd8720ca8f52"
+    },
+    {
+      "file": "daily/goodbye_0.mp3",
+      "text": "好嘞，小哥先休息，有事再叫我！",
+      "bytes": 25344,
+      "sha256": "7f90ee2623283e3de7d2d92a0a022f4e72557d947f6f5f994cbec6c6157cece9"
+    },
+    {
+      "file": "daily/goodbye_1.mp3",
+      "text": "回头见！祝你接下来的时间顺顺利利。",
+      "bytes": 28368,
+      "sha256": "06e0024c00cfe99f7e3c10bdd5c8bc5973a914fda59dc9835ce3ffe7d4f32f28"
+    },
+    {
+      "file": "daily/goodbye_2.mp3",
+      "text": "拜拜，小哥在这里等你回来。",
+      "bytes": 20016,
+      "sha256": "236fc2cc5f4e229f7a55e690f9a6cb23ba295994e6c21e874e0fbb8ee2280e4c"
+    }
+  ]
+}

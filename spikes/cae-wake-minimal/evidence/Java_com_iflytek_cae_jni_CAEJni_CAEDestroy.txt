@@ -1,0 +1,24 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libcae.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+000a07b0 <Java_com_iflytek_cae_jni_CAEJni_CAEDestroy>:
+   a07b0:	e92d4038 	push	{r3, r4, r5, lr}
+   a07b4:	e1a04000 	mov	r4, r0
+   a07b8:	e1a00002 	mov	r0, r2
+   a07bc:	ebfe64d0 	bl	39b04 <CAEDestroy>
+   a07c0:	e59f3020 	ldr	r3, [pc, #32]	@ a07e8 <Java_com_iflytek_cae_jni_CAEJni_CAEDestroy+0x38>
+   a07c4:	e5942000 	ldr	r2, [r4]
+   a07c8:	e79f3003 	ldr	r3, [pc, r3]
+   a07cc:	e5922058 	ldr	r2, [r2, #88]	@ 0x58
+   a07d0:	e5931000 	ldr	r1, [r3]
+   a07d4:	e1a05000 	mov	r5, r0
+   a07d8:	e1a00004 	mov	r0, r4
+   a07dc:	e12fff32 	blx	r2
+   a07e0:	e1a00005 	mov	r0, r5
+   a07e4:	e8bd8038 	pop	{r3, r4, r5, pc}
+   a07e8:	000616f4 	strdeq	r1, [r6], -r4

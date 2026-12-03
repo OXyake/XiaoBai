@@ -1,0 +1,51 @@
+{
+  "result": {
+    "songs": [
+      {
+        "id": 259138,
+        "name": "青花瓷",
+        "artists": [
+          {
+            "id": 8359,
+            "name": "刘芳",
+            "picUrl": null,
+            "alias": [],
+            "albumSize": 0,
+            "picId": 0,
+            "img1v1Url": "https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg"
+          }
+        ],
+        "album": {
+          "id": 25819,
+          "name": "再醉一次.精选二",
+          "publishTime": 1214668800000,
+          "size": 15,
+          "picUrl": "https://p1.music.126.net/cover_netease_25819.jpg"
+        },
+        "duration": 268878,
+        "status": 0,
+        "fee": 0
+      },
+      {
+        "id": 1819582,
+        "name": "晴天",
+        "artists": [
+          {
+            "id": 6452,
+            "name": "周杰伦"
+          }
+        ],
+        "album": {
+          "id": 18151,
+          "name": "叶惠美",
+          "picUrl": "https://p1.music.126.net/cover_netease_18151.jpg"
+        },
+        "duration": 269000,
+        "status": 0,
+        "fee": 0
+      }
+    ],
+    "songCount": 2
+  },
+  "code": 200
+}

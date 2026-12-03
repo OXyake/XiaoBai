@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.weather" android:versionCode="1" android:versionName="0.1-weather">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="小哥 · 多天天气" android:allowBackup="false">
+        <service android:name=".WeatherService" android:exported="true"
+            android:permission="com.xiaobai.permission.LOCAL_MODULE">
+            <meta-data android:name="com.xiaobai.module.protocol" android:value="1" />
+            <intent-filter><action android:name="com.xiaobai.module.WEATHER_V1" /></intent-filter>
+        </service>
+    </application>
+</manifest>

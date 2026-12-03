@@ -1,0 +1,750 @@
+diff --git a/bili-music/REPORT.md b/bili-music/REPORT.md
+index 5d657cc..1b458d8 100644
+--- a/bili-music/REPORT.md
++++ b/bili-music/REPORT.md
+@@ -1,5 +1,34 @@
+ # BiliMusic 多曲源在线与本地音乐接入模块交付报告
+ 
++## 本轮补丁：Navi 随机请求与原格式流约束（仅主机验收）
++
++- **请求契约保持 V1**：Binder `query(id, "navidrome:@random", limit, events)`；
++  `OP_SEARCH_SOURCE` 使用 `source=Navi`、`keyword=@random`。Navi 别名及大小写
++  不敏感，另外接受完整关键词 `random` / `随机`，不以子串识别命令。Java 调用方
++  可用 `MusicSourceRouter.randomSource("navi", limit)` 或
++  `NavidromeMusicSource.random(limit)`。空关键词不代表随机；未指定源的关键词仍按
++  原瀑布流程搜索；其他曲源的 `random` / `随机` 歌名不受影响。未改 AIDL 或 Core 语音解析。
++- **随机选曲**：请求 `/rest/getRandomSongs.view?size={1..20}&...&f=json`，动态读取
++  配置并生成盐和 token，解析 `randomSongs.song` 数组或单对象；保留服务端顺序，
++  不做关键词搜索、精确标题过滤或重排序。无凭据、禁用、空库、异常和不支持随机的
++  曲源均返回空结果，不访问缓存、不跨源降级；Binder 延用 V1 `STATUS_NOT_FOUND`。
++- **原格式约束**：搜索与随机结果共用 `NavidromeMusicSource.buildStreamUrl()`，
++  统一生成 `format=raw&maxBitRate=0`，不加入兼容流或有损备用流。曲目/封面 ID
++  分别 URL 编码；原始 `suffix` / `bitRate` 保留，未知格式不再默认 FLAC，音质仅标
++  “原格式”而不是“无损”。本轮仅验证请求、URL 与元数据，不验证服务器音频字节或设备解码。
++- **设备结果边界**：主代理反馈 16bit/44.1k FLAC 原流可解码，但 AudioFlinger 帧推进
++  约 0.74x、明显欠载；24bit/48k FLAC 原流约 3s 失败。默认流和 `format=raw` 均为
++  `fLaC`。因此不能宣称 raw 能正常播放所有 FLAC；后续兼容流选择可只调整上述方法，
++  兼容流实测与策略由主代理另行完成，本补丁不扩大转码策略。
++- **纯主机验证**：`bash bili-music/tests/run_tests.sh --host-only`（默认也是 host-only），
++  共发现 32 项，31 项通过、1 项 APK 构建显式跳过。新增 7 项场景覆盖真实 source/router/
++  Service Binder/Intent、鉴权/编码、数量边界、响应异常、源隔离、不可变结果及搜索/随机
++  原格式 URL。网络 transport 使用 fixture；代理仅绑定回环，不连接外部服务。
++  全量回归保留 B 站选流、防盗链代理与现有多源路由测试；APK 检查改为
++  `bash bili-music/tests/run_tests.sh --with-apk` 显式启用，本轮未执行。
++
++以下为既有模块报告；设备播放能力以本轮边界及后续实测为准。
++
+ ## 1. 模块设计与架构概览
+ 
+ 本项目在原有 `bili-music` 模块的基础上，扩展开发了一套轻耦合、高兼容性的多曲源聚合与串联降级调度引擎。模块原生运行在 Android 4.4.2 (API 19, ARMv7) 环境上，完全遵循 Xiaobai 机器人的组件解耦规范与安全约束。
+@@ -87,7 +116,8 @@
+   - 鉴权 Token：`token = md5(password + salt)`（十六进制小写）。
+ - **接口端点**：
+   - 检索：`/rest/search3.view?query={kw}&u={user}&t={token}&s={salt}&v=1.16.1&c=xiaobai&f=json`
+-  - 播放直链：`/rest/stream.view?id={songId}&u={user}&t={token}&s={salt}&v=1.16.1&c=xiaobai`
++  - 随机选曲：`/rest/getRandomSongs.view?size={1..20}&u={user}&t={token}&s={salt}&v=1.16.1&c=xiaobai&f=json`
++  - 播放直链：`/rest/stream.view?id={songId}&u={user}&t={token}&s={salt}&v=1.16.1&c=xiaobai&format=raw&maxBitRate=0`
+   - 专辑封面：`/rest/getCoverArt.view?id={coverArt}&u={user}&t={token}&s={salt}&v=1.16.1&c=xiaobai`
+ - **点歌候选匹配（`TrackMatcher` 候选重排序，防误播）**：
+   - 问题背景：Subsonic 服务端模糊检索可能将包含关键词的其他曲目排在首位（如点《晴天》时，日文歌《しとど晴天大迷惑》因标题含「晴天」二字被服务端排第一而被误播放）。
+diff --git a/bili-music/src/com/xiaobai/bilimusic/BiliMusicContract.java b/bili-music/src/com/xiaobai/bilimusic/BiliMusicContract.java
+index c21239a..210d61d 100644
+--- a/bili-music/src/com/xiaobai/bilimusic/BiliMusicContract.java
++++ b/bili-music/src/com/xiaobai/bilimusic/BiliMusicContract.java
+@@ -31,6 +31,10 @@ public final class BiliMusicContract {
+     // Bundle / JSON keys for source-specified routing
+     public static final String KEY_SOURCE = "source";
+ 
++    // V1 query: "navidrome:@random"; OP_SEARCH_SOURCE: source=Navi, keyword=@random.
++    // Only explicit source selection interprets this token, never the waterfall.
++    public static final String RANDOM_KEYWORD = "@random";
++
+     // Music sources
+     public static final String SOURCE_LOCAL = "local";
+     public static final String SOURCE_BILI = "bilibili";
+diff --git a/bili-music/src/com/xiaobai/bilimusic/MusicSourceRouter.java b/bili-music/src/com/xiaobai/bilimusic/MusicSourceRouter.java
+index eea0a9f..6f474cc 100644
+--- a/bili-music/src/com/xiaobai/bilimusic/MusicSourceRouter.java
++++ b/bili-music/src/com/xiaobai/bilimusic/MusicSourceRouter.java
+@@ -95,14 +95,19 @@ public final class MusicSourceRouter {
+     }
+ 
+     /**
+-     * Queries a specific source directly by source ID.
++     * Queries a specific source directly by source ID. @random is an explicit
++     * capability request; Navi also accepts the complete aliases random / 随机.
+      */
+     public List<BiliTrack> searchSource(String sourceId, String keyword, int limit) {
+         if (sourceId == null || keyword == null || keyword.trim().isEmpty()) {
+             return Collections.emptyList();
+         }
+-        int clampedLimit = Math.max(1, Math.min(limit, 20));
+         String selected = normalizeSourceId(sourceId);
++        if (BiliMusicContract.RANDOM_KEYWORD.equalsIgnoreCase(keyword.trim())
++                || (BiliTrack.SOURCE_NAVIDROME.equals(selected) && isRandomKeyword(keyword))) {
++            return randomSource(selected, limit);
++        }
++        int clampedLimit = Math.max(1, Math.min(limit, 20));
+         if (selected.isEmpty() || "online".equals(selected)) return Collections.emptyList();
+         for (int i = 0; i < sources.size(); i++) {
+             IMusicSource source = sources.get(i);
+@@ -114,6 +119,43 @@ public final class MusicSourceRouter {
+         return Collections.emptyList();
+     }
+ 
++    /** Explicit random request: never visit the cache or fall back to another source. */
++    public List<BiliTrack> randomSource(String sourceId, int limit) {
++        String selected = normalizeSourceId(sourceId);
++        if (selected.isEmpty() || "online".equals(selected)) return Collections.emptyList();
++        int clampedLimit = Math.max(1, Math.min(limit, 20));
++        for (int i = 0; i < sources.size(); i++) {
++            IMusicSource source = sources.get(i);
++            if (!selected.equals(source.getSourceId())) continue;
++            try {
++                if (!source.isAvailable() || !(source instanceof RandomMusicSource)) {
++                    return Collections.emptyList();
++                }
++                List<BiliTrack> results = ((RandomMusicSource) source).random(clampedLimit);
++                if (results == null || results.isEmpty() || results.get(0) == null) {
++                    return Collections.emptyList();
++                }
++                BiliTrack ready = source.resolve(results.get(0));
++                if (ready == null || ready.streamUrl.trim().isEmpty()) return Collections.emptyList();
++                List<BiliTrack> copy = new ArrayList<BiliTrack>(
++                        results.subList(0, Math.min(clampedLimit, results.size())));
++                copy.set(0, ready);
++                return prepareTracks(copy);
++            } catch (Exception e) {
++                // Do not log an exception/URL containing private-library credentials.
++                System.err.println("[" + TAG + "] Random source failed: " + source.getSourceId());
++                return Collections.emptyList();
++            }
++        }
++        return Collections.emptyList();
++    }
++
++    private static boolean isRandomKeyword(String keyword) {
++        String k = keyword.trim();
++        return BiliMusicContract.RANDOM_KEYWORD.equalsIgnoreCase(k)
++                || "random".equalsIgnoreCase(k) || "随机".equals(k);
++    }
++
+     public static String normalizeSourceId(String sourceId) {
+         if (sourceId == null) return "";
+         String s = sourceId.trim().toLowerCase(Locale.ROOT);
+diff --git a/bili-music/src/com/xiaobai/bilimusic/NavidromeMusicSource.java b/bili-music/src/com/xiaobai/bilimusic/NavidromeMusicSource.java
+index 7198efe..6b6278a 100644
+--- a/bili-music/src/com/xiaobai/bilimusic/NavidromeMusicSource.java
++++ b/bili-music/src/com/xiaobai/bilimusic/NavidromeMusicSource.java
+@@ -19,7 +19,7 @@ import java.util.Random;
+  * Strictly zero hardcoded passwords.
+  * Fully compatible with Android 4.4 (API 19) and Java 7.
+  */
+-public final class NavidromeMusicSource implements IMusicSource, ExactTitleSource {
++public final class NavidromeMusicSource implements IMusicSource, ExactTitleSource, RandomMusicSource {
+     public static final String SUBSONIC_VERSION = "1.16.1";
+     public static final String CLIENT_NAME = "xiaobai";
+ 
+@@ -143,6 +143,20 @@ public final class NavidromeMusicSource implements IMusicSource, ExactTitleSourc
+         return rankCandidates(keyword.trim(), tracks);
+     }
+ 
++    /** Server chooses the songs; do not rank them as if "random" were a title. */
++    @Override
++    public List<BiliTrack> random(int limit) throws IOException {
++        if (!isAvailable()) return Collections.emptyList();
++        int clampedLimit = Math.max(1, Math.min(limit, 20));
++        String base = normalizeBaseUrl(config.getNavidromeBaseUrl());
++        String user = config.getNavidromeUser();
++        String password = config.getNavidromePassword();
++        String auth = buildAuthParams(user, password, generateSalt());
++        String url = base + "/rest/getRandomSongs.view?size=" + clampedLimit
++                + "&" + auth + "&f=json";
++        return parseRandomResponse(client.getRaw(url, null), base, user, password, clampedLimit);
++    }
++
+     /**
+      * Explicit named-song request. Substitutions and fuzzy matches are rejected
+      * so a different song is never played merely because it contains the title.
+@@ -170,6 +184,17 @@ public final class NavidromeMusicSource implements IMusicSource, ExactTitleSourc
+      */
+     public List<BiliTrack> parseSearchResponse(String jsonString, String baseUrl,
+                                               String user, String password, int limit) {
++        return parseSongsResponse(jsonString, "searchResult3", baseUrl, user, password, limit);
++    }
++
++    public List<BiliTrack> parseRandomResponse(String jsonString, String baseUrl,
++                                              String user, String password, int limit) {
++        return parseSongsResponse(jsonString, "randomSongs", baseUrl, user, password, limit);
++    }
++
++    private List<BiliTrack> parseSongsResponse(String jsonString, String resultKey, String baseUrl,
++                                              String user, String password, int limit) {
++        int clampedLimit = Math.max(1, Math.min(limit, 20));
+         List<BiliTrack> tracks = new ArrayList<BiliTrack>();
+         if (jsonString == null || jsonString.trim().isEmpty()) {
+             return tracks;
+@@ -184,13 +209,13 @@ public final class NavidromeMusicSource implements IMusicSource, ExactTitleSourc
+                 return tracks;
+             }
+ 
+-            JSONObject searchResult3 = response.optJSONObject("searchResult3");
+-            if (searchResult3 == null) return tracks;
++            JSONObject result = response.optJSONObject(resultKey);
++            if (result == null) return tracks;
+ 
+-            JSONArray songList = searchResult3.optJSONArray("song");
++            JSONArray songList = result.optJSONArray("song");
+             if (songList == null) {
+                 // In some Subsonic responses with 1 result, song may be an object
+-                JSONObject singleSong = searchResult3.optJSONObject("song");
++                JSONObject singleSong = result.optJSONObject("song");
+                 if (singleSong != null) {
+                     BiliTrack track = parseSongItem(singleSong, baseUrl, user, password);
+                     if (track != null) tracks.add(track);
+@@ -198,7 +223,7 @@ public final class NavidromeMusicSource implements IMusicSource, ExactTitleSourc
+                 return tracks;
+             }
+ 
+-            for (int i = 0; i < songList.length() && tracks.size() < limit; i++) {
++            for (int i = 0; i < songList.length() && tracks.size() < clampedLimit; i++) {
+                 JSONObject song = songList.optJSONObject(i);
+                 if (song != null) {
+                     BiliTrack track = parseSongItem(song, baseUrl, user, password);
+@@ -212,31 +237,54 @@ public final class NavidromeMusicSource implements IMusicSource, ExactTitleSourc
+     }
+ 
+     private BiliTrack parseSongItem(JSONObject song, String baseUrl, String user, String password) {
++        if (song.isNull("id") || song.optBoolean("isDir", false)
++                || song.optBoolean("isVideo", false)) return null;
+         String id = song.optString("id", "");
+-        if (id.isEmpty()) return null;
++        if (id.trim().isEmpty()) return null;
+ 
+         String title = song.optString("title", "未知曲目");
+         String artist = song.optString("artist", "未知歌手");
+         long duration = song.optLong("duration", 0);
+-        String coverArt = song.optString("coverArt", "");
+-        String suffix = song.optString("suffix", "flac");
++        String coverArt = song.isNull("coverArt") ? "" : song.optString("coverArt", "");
++        // Original files may be lossy or have unknown format. Never invent FLAC.
++        String suffix = song.isNull("suffix") ? "" : song.optString("suffix", "");
+         int bitRate = song.optInt("bitRate", 0);
+ 
+         String streamSalt = generateSalt();
+         String streamAuth = buildAuthParams(user, password, streamSalt);
+         String base = normalizeBaseUrl(baseUrl);
+-        String streamUrl = base + "/rest/stream.view?id=" + id + "&" + streamAuth;
+-        String coverUrl = coverArt.isEmpty() ? "" : (base + "/rest/getCoverArt.view?id=" + coverArt + "&" + streamAuth);
++        String streamUrl = buildStreamUrl(base, id, streamAuth);
++        String coverUrl = coverArt.isEmpty() ? "" : (base + "/rest/getCoverArt.view?id="
++                + encodeId(coverArt) + "&" + streamAuth);
+ 
+         return new BiliTrack(
+                 "", 0, 0, 0,
+                 title, artist, duration, coverUrl,
+                 streamUrl, "", streamUrl,
+-                "无损/原音", suffix, bitRate * 1000,
++                "原格式", suffix, bitRate * 1000,
+                 BiliTrack.SOURCE_NAVIDROME
+         );
+     }
+ 
++    /**
++     * Single policy point for both search and random streams. raw disables server
++     * transcoding; it does NOT guarantee that the device can decode/play the file.
++     * Keep any future compatibility-stream policy here, not in request routing.
++     */
++    private static String buildStreamUrl(String base, String id, String auth) {
++        // Encoding IDs prevents injection of alternate format/bitrate parameters.
++        return base + "/rest/stream.view?id=" + encodeId(id) + "&" + auth
++                + "&format=raw&maxBitRate=0";
++    }
++
++    private static String encodeId(String value) {
++        try {
++            return URLEncoder.encode(value, "UTF-8");
++        } catch (UnsupportedEncodingException e) {
++            throw new IllegalStateException("UTF-8 unavailable", e);
++        }
++    }
++
+     @Override
+     public BiliTrack resolve(BiliTrack track) {
+         if (track == null) return null;
+diff --git a/bili-music/src/com/xiaobai/bilimusic/RandomMusicSource.java b/bili-music/src/com/xiaobai/bilimusic/RandomMusicSource.java
+new file mode 100644
+index 0000000..ec8e5f1
+--- /dev/null
++++ b/bili-music/src/com/xiaobai/bilimusic/RandomMusicSource.java
+@@ -0,0 +1,9 @@
++package com.xiaobai.bilimusic;
++
++import java.io.IOException;
++import java.util.List;
++
++/** Optional server-side random selection; never emulate it with a title search. */
++public interface RandomMusicSource {
++    List<BiliTrack> random(int limit) throws IOException;
++}
+diff --git a/bili-music/tests/NaviRandomHarness.java b/bili-music/tests/NaviRandomHarness.java
+new file mode 100644
+index 0000000..07d254e
+--- /dev/null
++++ b/bili-music/tests/NaviRandomHarness.java
+@@ -0,0 +1,306 @@
++import android.content.Intent;
++import com.xiaobai.bilimusic.*;
++import com.xiaobai.module.IMusicModule;
++import org.json.JSONArray;
++import org.json.JSONObject;
++
++import java.io.ByteArrayOutputStream;
++import java.io.IOException;
++import java.io.PrintStream;
++import java.net.URI;
++import java.net.URLDecoder;
++import java.nio.charset.Charset;
++import java.nio.file.Files;
++import java.nio.file.Paths;
++import java.util.*;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++
++/** Real source/router/Service, injected transport only: no external network or device. */
++public final class NaviRandomHarness {
++    private static final String BASE = "https://library.example.test/music";
++    private static final String USER = "测试 +& user";
++    private static final String PASSWORD = "fixture-only-password";
++    private static String fixture;
++
++    static void check(boolean ok, String why) {
++        if (!ok) throw new AssertionError(why);
++    }
++
++    static Map<String, String> params(String url) throws Exception {
++        Map<String, String> result = new HashMap<String, String>();
++        for (String pair : new URI(url).getRawQuery().split("&")) {
++            String[] kv = pair.split("=", 2);
++            String key = URLDecoder.decode(kv[0], "UTF-8");
++            check(!result.containsKey(key), "duplicate query parameter: " + key);
++            result.put(key, URLDecoder.decode(kv.length == 2 ? kv[1] : "", "UTF-8"));
++        }
++        return result;
++    }
++
++    static void auth(String url) throws Exception {
++        Map<String, String> q = params(url);
++        check(USER.equals(q.get("u")), "user encoding");
++        check(q.get("s").matches("[a-zA-Z0-9]{8}"), "salt format");
++        check(NavidromeMusicSource.md5Hex(PASSWORD + q.get("s")).equals(q.get("t")), "token");
++        check("1.16.1".equals(q.get("v")) && "xiaobai".equals(q.get("c")), "protocol");
++        check(!q.containsKey("p") && !url.contains(PASSWORD), "plaintext password leak");
++    }
++
++    static final class Transport implements BiliMusicClient.Transport {
++        volatile String response = fixture;
++        volatile boolean fail;
++        final List<String> urls = new ArrayList<String>();
++        public String get(String url, Map<String, String> headers) throws IOException {
++            urls.add(url);
++            check(headers == null || !headers.containsKey("Referer"), "Bili Referer leaked into Navi");
++            if (fail) throw new IOException("private URL: " + url + " password=" + PASSWORD);
++            return response;
++        }
++    }
++
++    static MusicConfig config() {
++        MusicConfig c = new MusicConfig();
++        c.setNavidromeBaseUrl(BASE + "///");
++        c.setNavidromeUser(USER);
++        c.setNavidromePassword(PASSWORD);
++        return c;
++    }
++
++    static NavidromeMusicSource source(MusicConfig c, Transport t) {
++        return new NavidromeMusicSource(c, new BiliMusicClient(t));
++    }
++
++    static MusicSourceRouter router(IMusicSource navi, ServiceRoutingHarness.Source local,
++                                    ServiceRoutingHarness.Source bili, BiliStreamProxy proxy) {
++        return new MusicSourceRouter(new MusicConfig(), proxy, Arrays.asList(local, bili, navi));
++    }
++
++    static void testRequest() throws Exception {
++        Transport t = new Transport();
++        MusicConfig c = config();
++        NavidromeMusicSource s = source(c, t);
++        int[] limits = {Integer.MIN_VALUE, 0, 1, 2, 20, Integer.MAX_VALUE};
++        for (int limit : limits) {
++            int expected = Math.max(1, Math.min(limit, 20));
++            List<BiliTrack> songs = s.random(limit);
++            String url = t.urls.get(t.urls.size() - 1);
++            check(url.startsWith(BASE + "/rest/getRandomSongs.view?"), "random endpoint");
++            Map<String, String> q = params(url);
++            check(Integer.toString(expected).equals(q.get("size")), "size clamp");
++            check("json".equals(q.get("f")) && !q.containsKey("query"), "not a search");
++            auth(url);
++            check(songs.size() == Math.min(expected, 3), "response limit");
++            check("服务端首选".equals(songs.get(0).title), "random must not rank titles");
++        }
++        int calls = t.urls.size();
++        c.setNavidromePassword("");
++        check(s.random(5).isEmpty() && t.urls.size() == calls, "missing credentials must not request");
++        c.setNavidromePassword(PASSWORD);
++        c.setNavidromeEnabled(false);
++        check(s.random(5).isEmpty() && t.urls.size() == calls, "disabled source must not request");
++    }
++
++    static void original(BiliTrack song) throws Exception {
++        Map<String, String> q = params(song.streamUrl);
++        check("raw".equals(q.get("format")), "stream must explicitly disable transcoding");
++        check("0".equals(q.get("maxBitRate")), "stream must not cap bitrate");
++        check(!q.containsKey("f"), "JSON response format must not leak to audio stream");
++        check(song.streamUrl.equals(song.proxyUrl) && !song.needsProxy(), "direct original stream");
++        check(song.backupUrl.isEmpty(), "no lossy fallback URL");
++        check("原格式".equals(song.quality), "do not claim lossless for unknown/lossy files");
++        auth(song.streamUrl);
++    }
++
++    static void testOriginal() throws Exception {
++        Transport t = new Transport();
++        NavidromeMusicSource s = source(config(), t);
++        List<BiliTrack> random = s.random(5);
++        for (BiliTrack song : random) original(song);
++        BiliTrack first = random.get(0);
++        check("song /一+&format=mp3#?".equals(params(first.streamUrl).get("id")), "song ID encoding");
++        check("cover /一+&#?".equals(params(first.coverUrl).get("id")), "cover ID encoding");
++        check(!params(first.coverUrl).containsKey("format"), "audio flags must not affect artwork");
++        auth(first.coverUrl);
++        check("mp3".equals(first.codecs) && first.bandwidth == 320000, "original MP3 metadata");
++        check("flac".equals(random.get(1).codecs) && random.get(1).bandwidth == 920000, "FLAC metadata");
++        check(random.get(2).codecs.isEmpty() && random.get(2).coverUrl.isEmpty(), "unknown is not FLAC");
++        original(BiliTrack.fromJson(first.toJson()));
++        // The very same constraints apply to named-song search, not just randomSongs.
++        t.response = fixture.replace("randomSongs", "searchResult3");
++        List<BiliTrack> search = s.search("random", 5);
++        check("random".equals(search.get(0).title), "named search still ranks candidates");
++        for (BiliTrack song : search) original(song);
++        String url = t.urls.get(t.urls.size() - 1);
++        check(url.startsWith(BASE + "/rest/search3.view?"), "named search endpoint");
++        check("random".equals(params(url).get("query")), "literal title search");
++        check(s.searchExact("不存在", 5).isEmpty(), "exact title rejection remains intact");
++    }
++
++    static void testParsing() throws Exception {
++        NavidromeMusicSource s = source(config(), new Transport());
++        String[] invalid = {null, "", "broken", "[]", "{}",
++            "{\"subsonic-response\":{\"status\":\"failed\",\"error\":{\"code\":40}}}",
++            "{\"status\":\"ok\",\"randomSongs\":{}}",
++            fixture.replace("randomSongs", "searchResult3")};
++        for (String json : invalid) {
++            check(s.parseRandomResponse(json, BASE, USER, PASSWORD, 5).isEmpty(), "invalid random response");
++        }
++        JSONObject response = new JSONObject(fixture).getJSONObject("subsonic-response");
++        JSONObject item = response.getJSONObject("randomSongs").getJSONArray("song").getJSONObject(0);
++        response.put("randomSongs", new JSONObject().put("song", item));
++        check(s.parseRandomResponse(response.toString(), BASE, USER, PASSWORD, 1).size() == 1, "single object");
++        JSONArray songs = new JSONArray().put(JSONObject.NULL).put("invalid")
++                .put(new JSONObject()).put(new JSONObject().put("id", JSONObject.NULL))
++                .put(new JSONObject().put("id", "   "))
++                .put(new JSONObject().put("id", "directory").put("isDir", true))
++                .put(new JSONObject().put("id", "video").put("isVideo", true));
++        for (int i = 0; i < 25; i++) songs.put(new JSONObject().put("id", "song-" + i));
++        response.put("randomSongs", new JSONObject().put("song", songs));
++        check(s.parseRandomResponse(response.toString(), BASE, USER, PASSWORD, 99).size() == 20, "skip bad rows/cap");
++        check(s.parseRandomResponse(response.toString(), BASE, USER, PASSWORD, 0).size() == 1, "minimum limit");
++    }
++
++    static void testRouting() throws Exception {
++        Transport t = new Transport();
++        MusicConfig c = config();
++        ServiceRoutingHarness.Source local = new ServiceRoutingHarness.Source("local");
++        ServiceRoutingHarness.Source bili = new ServiceRoutingHarness.Source("bilibili");
++        BiliStreamProxy proxy = new BiliStreamProxy(0);
++        proxy.start();
++        try {
++            MusicSourceRouter r = router(source(c, t), local, bili, proxy);
++            String[] requests = {"navidrome:@random", "navi:random", " NaVi : 随机 ", "NAVIDROME: @RANDOM "};
++            for (String request : requests) {
++                int requestsBefore = t.urls.size();
++                List<BiliTrack> songs = r.searchAndResolve(request, 2);
++                check(t.urls.size() == requestsBefore + 1, "each random request must reach the server");
++                check(songs.size() == 2 && "服务端首选".equals(songs.get(0).title), "explicit random routing");
++                original(songs.get(0));
++            }
++            check(r.searchSource("Navi", "@random", 1).size() == 1, "Intent routing entry");
++            check(r.randomSource("Navi", 1).size() == 1, "typed random API");
++            check(local.calls == 0 && bili.calls == 0, "random visited another provider/cache");
++            t.response = "{\"status\":\"ok\",\"randomSongs\":{\"song\":[]}}";
++            check(r.searchAndResolve("navi:@random", 5).isEmpty(), "empty library");
++            t.fail = true;
++            PrintStream stderr = System.err;
++            ByteArrayOutputStream captured = new ByteArrayOutputStream();
++            try {
++                System.setErr(new PrintStream(captured, true, "UTF-8"));
++                check(r.searchAndResolve("navi:@random", 5).isEmpty(), "network failure");
++            } finally { System.setErr(stderr); }
++            String log = captured.toString("UTF-8");
++            check(!log.contains(PASSWORD) && !log.contains("https://") && !log.contains("&t="), "credential log leak");
++            c.setNavidromePassword("");
++            int calls = t.urls.size();
++            check(r.searchAndResolve("navi:random", 5).isEmpty() && t.urls.size() == calls, "unconfigured source");
++            check(r.randomSource("missing", 5).isEmpty(), "unknown random source");
++            check(r.randomSource("online", 5).isEmpty(), "random must not use waterfall");
++            check(r.searchAndResolve("bili:@random", 5).isEmpty(), "unsupported capability");
++            check(r.searchAndResolve("navi:", 5).isEmpty(), "blank is not random");
++            check(local.calls == 0 && bili.calls == 0, "failure fell back");
++            // Existing titles remain normal searches outside explicit Navi random requests.
++            check(!r.searchAndResolve("随机", 5).isEmpty() && local.calls == 1, "waterfall changed");
++            check(!r.searchSource("bili", "random", 5).isEmpty() && bili.calls == 1, "Bili title intercepted");
++            check(!r.searchSource("bili", "随机", 5).isEmpty() && bili.calls == 2, "Bili Chinese title intercepted");
++            t.fail = false;
++            c.setNavidromePassword(PASSWORD);
++            t.response = fixture.replace("randomSongs", "searchResult3");
++            check(r.searchSource("navi", "随机的歌", 5).isEmpty(), "substring is not a random command");
++            check(t.urls.get(t.urls.size() - 1).contains("/search3.view?"), "named query must use search3");
++        } finally { proxy.stop(); }
++    }
++
++    static final class RandomStub implements IMusicSource, RandomMusicSource {
++        List<BiliTrack> result;
++        BiliTrack resolved;
++        int limit;
++        public String getSourceId() { return "navidrome"; }
++        public String getSourceName() { return "fixture"; }
++        public boolean isAvailable() { return true; }
++        public List<BiliTrack> search(String keyword, int limit) { throw new AssertionError("not a search"); }
++        public List<BiliTrack> random(int limit) { this.limit = limit; return result; }
++        public BiliTrack resolve(BiliTrack track) { return resolved; }
++    }
++
++    static void testProviderContract() throws Exception {
++        RandomStub s = new RandomStub();
++        MusicSourceRouter r = new MusicSourceRouter(new MusicConfig(), null, Arrays.<IMusicSource>asList(s));
++        BiliTrack track = source(config(), new Transport()).random(1).get(0);
++        s.result = Collections.unmodifiableList(Arrays.asList(track, track));
++        s.resolved = track.withProxyUrl("stale");
++        check(r.randomSource("navi", 0).size() == 1 && s.limit == 1, "clamp and immutable provider list");
++        check(s.result.get(0) == track, "provider result mutated");
++        original(r.randomSource("navi", 999).get(0));
++        check(s.limit == 20, "upper limit");
++        s.resolved = null;
++        check(r.randomSource("navi", 1).isEmpty(), "null resolve");
++        s.resolved = track.withStream(0, " ", "", "", "", "", 0);
++        check(r.randomSource("navi", 1).isEmpty(), "empty stream");
++        s.result = null;
++        check(r.randomSource("navi", 1).isEmpty(), "null list");
++        s.result = Collections.singletonList((BiliTrack) null);
++        check(r.randomSource("navi", 1).isEmpty(), "null first track");
++    }
++
++    static void testService(boolean intent) throws Exception {
++        Transport t = new Transport();
++        ServiceRoutingHarness.Source local = new ServiceRoutingHarness.Source("local");
++        ServiceRoutingHarness.Source bili = new ServiceRoutingHarness.Source("bilibili");
++        BiliMusicService service = new BiliMusicService();
++        final BiliMusicInteraction interaction = new BiliMusicInteraction();
++        final CountDownLatch played = new CountDownLatch(1);
++        interaction.addListener(new BiliMusicInteraction.Listener() {
++            public void onInteraction(BiliMusicInteraction.InteractionScene scene) {
++                if (scene.state == BiliMusicInteraction.STATE_PLAYING) played.countDown();
++            }
++        });
++        try {
++            ServiceRoutingHarness.set(service, "router", router(source(config(), t), local, bili, null));
++            ServiceRoutingHarness.set(service, "interaction", interaction);
++            if (intent) {
++                service.onStartCommand(new Intent(BiliMusicContract.ACTION)
++                        .putExtra(BiliMusicContract.KEY_OP, BiliMusicContract.OP_SEARCH_SOURCE)
++                        .putExtra(BiliMusicContract.KEY_SOURCE, "Navi")
++                        .putExtra(BiliMusicContract.KEY_KEYWORD, BiliMusicContract.RANDOM_KEYWORD), 0, 1);
++                check(played.await(3, TimeUnit.SECONDS), "random Intent did not complete playback preparation");
++            } else {
++                IMusicModule binder = (IMusicModule) service.onBind(new Intent(BiliMusicContract.ACTION));
++                check(binder.protocolVersion() == 1, "Binder ABI changed");
++                ServiceRoutingHarness.Events e = new ServiceRoutingHarness.Events();
++                check(binder.query("random-id", "navidrome:@random", 5, e), "Binder rejected random");
++                JSONObject result = e.result();
++                check(result.getBoolean("ok") && "random-id".equals(e.id), "Binder callback success/identity");
++                JSONObject track = result.getJSONObject("track");
++                original(BiliTrack.fromJson(track));
++                check("navidrome".equals(track.getString("source")), "wrong Binder source");
++                check(track.getString("playable_url").equals(track.getString("stream_url")), "Binder raw URL");
++                check("服务端首选".equals(track.getString("title")), "Binder performed exact title matching");
++                t.fail = true;
++                e = new ServiceRoutingHarness.Events();
++                check(binder.query("failed-id", "navi:随机", 5, e), "failure request admission");
++                result = e.result();
++                check(!result.getBoolean("ok") && result.getInt("status") == BiliMusicContract.STATUS_NOT_FOUND,
++                        "failure must return existing V1 not-found result");
++                check(!e.raw.contains(PASSWORD) && !e.raw.contains("&t="), "Binder credential leak");
++            }
++            check(local.calls == 0 && bili.calls == 0, "Service random fallback");
++            check(t.urls.get(0).contains("/getRandomSongs.view?"), "Service hit wrong endpoint");
++        } finally { service.onDestroy(); }
++    }
++
++    public static void main(String[] args) throws Exception {
++        fixture = new String(Files.readAllBytes(Paths.get(args[1])), Charset.forName("UTF-8"));
++        String scenario = args[0];
++        if ("request".equals(scenario)) testRequest();
++        else if ("original".equals(scenario)) testOriginal();
++        else if ("parsing".equals(scenario)) testParsing();
++        else if ("routing".equals(scenario)) testRouting();
++        else if ("provider_contract".equals(scenario)) testProviderContract();
++        else if ("binder".equals(scenario)) testService(false);
++        else if ("intent".equals(scenario)) testService(true);
++        else throw new AssertionError(scenario);
++        System.out.println("PASS " + scenario);
++    }
++}
+diff --git a/bili-music/tests/fixtures/navidrome_random_response.json b/bili-music/tests/fixtures/navidrome_random_response.json
+new file mode 100644
+index 0000000..ca18430
+--- /dev/null
++++ b/bili-music/tests/fixtures/navidrome_random_response.json
+@@ -0,0 +1,35 @@
++{
++  "subsonic-response": {
++    "status": "ok",
++    "version": "1.16.1",
++    "randomSongs": {
++      "song": [
++        {
++          "id": "song /一+&format=mp3#?",
++          "title": "服务端首选",
++          "artist": "测试歌手",
++          "duration": 201,
++          "suffix": "mp3",
++          "bitRate": 320,
++          "coverArt": "cover /一+&#?",
++          "transcodedSuffix": "aac",
++          "transcodedContentType": "audio/aac"
++        },
++        {
++          "id": "random-second",
++          "title": "random",
++          "artist": "另一位歌手",
++          "duration": 269,
++          "suffix": "flac",
++          "bitRate": 920
++        },
++        {
++          "id": "unknown-format",
++          "title": "未知格式",
++          "coverArt": null,
++          "suffix": null
++        }
++      ]
++    }
++  }
++}
+diff --git a/bili-music/tests/run_tests.sh b/bili-music/tests/run_tests.sh
+index 7b18270..f7d183d 100755
+--- a/bili-music/tests/run_tests.sh
++++ b/bili-music/tests/run_tests.sh
+@@ -1,4 +1,9 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ cd "$(dirname "$0")"
+-python3 -m unittest test_bili_music.py -v
++case "${1:---host-only}" in
++  --host-only) export BILI_MUSIC_TEST_APK=0 ;;
++  --with-apk) export BILI_MUSIC_TEST_APK=1 ;;
++  *) printf 'Usage: %s [--host-only|--with-apk]\n' "$0" >&2; exit 2 ;;
++esac
++python3 -m unittest discover -s . -p 'test_*.py' -v
+diff --git a/bili-music/tests/test_bili_music.py b/bili-music/tests/test_bili_music.py
+index 69bd896..d421801 100755
+--- a/bili-music/tests/test_bili_music.py
++++ b/bili-music/tests/test_bili_music.py
+@@ -90,6 +90,8 @@ class BiliMusicUnitTests(unittest.TestCase):
+         """Verify BiliTls initializes modern SSLSocketFactory and trust manager with CA roots."""
+         self.run_harness("tls_verification")
+ 
++    @unittest.skipUnless(os.environ.get("BILI_MUSIC_TEST_APK") == "1",
++                         "APK build is opt-in; run tests/run_tests.sh --with-apk")
+     def test_09_apk_build_and_dex_verification(self):
+         """Verify build script, DEX 035 header, and v1/v2 signature verification."""
+         build_res = subprocess.run([str(MODULE_DIR / "build.py")], capture_output=True, text=True)
+diff --git a/bili-music/tests/test_navi_random.py b/bili-music/tests/test_navi_random.py
+new file mode 100644
+index 0000000..135ab12
+--- /dev/null
++++ b/bili-music/tests/test_navi_random.py
+@@ -0,0 +1,74 @@
++"""Offline Navi random/raw-stream tests using the real source, router and Service."""
++from pathlib import Path
++import os
++import subprocess
++import tempfile
++import unittest
++
++from test_service_routing import HARNESS, STUBS
++
++HERE = Path(__file__).resolve().parent
++BILI = HERE.parent
++ROOT = BILI.parent
++
++
++class NaviRandomTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.tmp = tempfile.TemporaryDirectory(prefix='navi-random-tests-')
++        cls.addClassCleanup(cls.tmp.cleanup)
++        work = Path(cls.tmp.name)
++        sources = []
++        for name, body in STUBS.items():
++            path = work / name
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_text(body, encoding='utf-8')
++            sources.append(path)
++        helper = work / 'ServiceRoutingHarness.java'
++        helper.write_text(HARNESS, encoding='utf-8')
++        sources += [helper, HERE / 'NaviRandomHarness.java']
++        sources += sorted(p for p in (BILI / 'src').rglob('*.java')
++                          if p.name not in ('IMusicModule.java', 'IMusicEvents.java'))
++        sources += [ROOT / 'offline-core/src/com/xiaobai/core' / name
++                    for name in ('LocalRouter.java', 'Decision.java')]
++        jars = sorted((BILI / 'libs').glob('*.jar')) + [HERE / 'lib/android-json-0.0.20131108.vaadin1.jar']
++        cls.cp = os.pathsep.join(map(str, [work] + jars))
++        result = subprocess.run(
++            ['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', cls.cp,
++             '-d', str(work), *map(str, sources)],
++            capture_output=True, text=True, timeout=60)
++        if result.returncode:
++            raise AssertionError(result.stdout + result.stderr)
++
++    def scenario(self, name):
++        result = subprocess.run(
++            ['java', '-cp', self.cp, 'NaviRandomHarness', name,
++             str(HERE / 'fixtures/navidrome_random_response.json')],
++            capture_output=True, text=True, timeout=15)
++        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
++        self.assertIn('PASS ' + name, result.stdout)
++
++    def test_random_endpoint_auth_and_limits(self):
++        self.scenario('request')
++
++    def test_original_streams_for_search_and_random(self):
++        self.scenario('original')
++
++    def test_random_response_shapes_and_invalid_rows(self):
++        self.scenario('parsing')
++
++    def test_source_isolation_and_existing_title_routing(self):
++        self.scenario('routing')
++
++    def test_immutable_and_invalid_provider_results(self):
++        self.scenario('provider_contract')
++
++    def test_binder_random_success_and_failure(self):
++        self.scenario('binder')
++
++    def test_intent_random_path(self):
++        self.scenario('intent')
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

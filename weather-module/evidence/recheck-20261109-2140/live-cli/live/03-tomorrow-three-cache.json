@@ -1,0 +1,59 @@
+{
+  "result": {
+    "reason": "",
+    "fetched_at_ms": 1794232140217,
+    "face": 122,
+    "stale": false,
+    "provider": "Open-Meteo",
+    "speech": "上海的天气预报：2026-11-10，阴，最低8度，最高15度，降水概率百分之0。2026-11-11，阴，最低9度，最高18度，降水概率百分之0。2026-11-12，毛毛雨，最低12度，最高22度，降水概率百分之22。",
+    "days": [
+      {
+        "date": "2026-11-10",
+        "max_c": 14.7,
+        "min_c": 7.5,
+        "precipitation_probability": 0,
+        "description": "阴",
+        "weather_code": 3
+      },
+      {
+        "date": "2026-11-11",
+        "max_c": 18.2,
+        "min_c": 8.6,
+        "precipitation_probability": 0,
+        "description": "阴",
+        "weather_code": 3
+      },
+      {
+        "date": "2026-11-12",
+        "max_c": 22.1,
+        "min_c": 12.3,
+        "precipitation_probability": 22,
+        "description": "毛毛雨",
+        "weather_code": 51
+      }
+    ],
+    "location": {
+      "city": "上海",
+      "timezone": "Asia\/Shanghai",
+      "latitude": 31.23,
+      "longitude": 121.47
+    },
+    "source": "cache",
+    "ok": true,
+    "version": 1
+  },
+  "request": {
+    "offset": 1,
+    "city": "上海",
+    "timezone": "Asia\/Shanghai",
+    "latitude": 31.23,
+    "days": 3,
+    "version": 1,
+    "longitude": 121.47
+  },
+  "began_ms": 1794232140256,
+  "http_calls_after": 1,
+  "http_calls_before": 1,
+  "name": "03-tomorrow-three-cache",
+  "ended_ms": 1794232140271
+}

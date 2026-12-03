@@ -1,0 +1,35 @@
+{
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "randomSongs": {
+      "song": [
+        {
+          "id": "song /一+&format=mp3#?",
+          "title": "服务端首选",
+          "artist": "测试歌手",
+          "duration": 201,
+          "suffix": "mp3",
+          "bitRate": 320,
+          "coverArt": "cover /一+&#?",
+          "transcodedSuffix": "aac",
+          "transcodedContentType": "audio/aac"
+        },
+        {
+          "id": "random-second",
+          "title": "random",
+          "artist": "另一位歌手",
+          "duration": 269,
+          "suffix": "flac",
+          "bitRate": 920
+        },
+        {
+          "id": "unknown-format",
+          "title": "未知格式",
+          "coverArt": null,
+          "suffix": null
+        }
+      ]
+    }
+  }
+}

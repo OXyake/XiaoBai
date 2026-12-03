@@ -1,0 +1,58 @@
+[
+  {
+    "name": "music_generic",
+    "text": "公子小哥，播放音乐",
+    "wav": "music_generic.wav",
+    "sha256": "5c749f3896cf15e7cb80a2155d089381e721834e941a8aa5be8ea36bed992480",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/music_generic.wav"
+  },
+  {
+    "name": "music_tigers",
+    "text": "公子小哥，播放两只老虎",
+    "wav": "music_tigers.wav",
+    "sha256": "a331ba6e429aca19d387f48afa905f77cad640b8b1197637e3b1c843e2098b21",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/music_tigers.wav"
+  },
+  {
+    "name": "resume",
+    "text": "继续播放",
+    "wav": "resume.wav",
+    "sha256": "25374ecbf645cdc71c636a43e7b9a826410a30aca6829d7c274698d3646cfc92",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/resume.wav"
+  },
+  {
+    "name": "next",
+    "text": "下一首",
+    "wav": "next.wav",
+    "sha256": "3ec5eed2135fd9d571e0bc05acd01ed51d211519b295b3b07d7101d10953ee76",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/next.wav"
+  },
+  {
+    "name": "previous",
+    "text": "上一首",
+    "wav": "previous.wav",
+    "sha256": "21837cb5ae31ddd19ae3c1947c6bd5d984acbe61db5818ff7881e4b7c6cfb254",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/previous.wav"
+  },
+  {
+    "name": "weather_seven",
+    "text": "未来七天天气怎么样",
+    "wav": "weather_seven.wav",
+    "sha256": "4767390f640e4456133d555134d0a4e682b2310cfbaf0aef2993be3ebe6fc075",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/weather_seven.wav"
+  },
+  {
+    "name": "weather_tomorrow",
+    "text": "明天天气怎么样",
+    "wav": "weather_tomorrow.wav",
+    "sha256": "682e001518be7347aff25784f7ec5d5921bafc5bad45002e6aa7ed60240f3203",
+    "source": "synthetic Edge TTS, not microphone",
+    "original_path": "releases/voice-weather-final/asr-fixtures/weather_tomorrow.wav"
+  }
+]

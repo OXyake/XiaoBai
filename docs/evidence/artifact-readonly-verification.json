@@ -1,0 +1,131 @@
+{
+  "recorded_at": "2026-11-09T11:49:03.516738+08:00",
+  "scope": "host-side read-only artifact verification, no build/install/device action",
+  "artifacts": [
+    {
+      "path": "player/build/xiaobai-player.apk",
+      "bytes": 119125,
+      "sha256": "c2c90d665cede3bd38a88538ffcd2b7d4c4eaacc1f6f281b877026ffcca09bf2"
+    },
+    {
+      "path": "apk/xiaobai-player.apk",
+      "bytes": 12629,
+      "sha256": "91f32cae4127a758af58415ddcde52342325b7d601a31d5571f74e0cbc415b69"
+    },
+    {
+      "path": "device/install-recovery.sh",
+      "bytes": 6631,
+      "sha256": "a97800da605da9872d455b2b67b5be98e900d50cb8abaa399a4b5ad404dfce9d"
+    },
+    {
+      "path": "device/data/xiaobai-qa.json",
+      "bytes": 104359,
+      "sha256": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872"
+    }
+  ],
+  "source_readback": [
+    {
+      "java": "AudioProfile.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "BootReceiver.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "DeviceSteward.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "EarManager.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "EmotionPolicy.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "EmotionReplies.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "FactoryMoodIcon.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "HardwareMixer.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "MusicActivity.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "OfflineTts.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "PlayerService.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "StandaloneBrain.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "TouchReceiver.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "VerifiedTls.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    },
+    {
+      "java": "VisualizerView.java",
+      "current_source_equal": true,
+      "historical_compiled_equal": true
+    }
+  ],
+  "apksigner": [
+    {
+      "command": [
+        "/opt/android-sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--min-sdk-version",
+        "19",
+        "/root/work/xiaobai-ai/player/build/xiaobai-player.apk"
+      ],
+      "exit_code": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/android-sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--min-sdk-version",
+        "19",
+        "/root/work/xiaobai-ai/apk/xiaobai-player.apk"
+      ],
+      "exit_code": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+      "stderr": ""
+    }
+  ]
+}

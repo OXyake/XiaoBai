@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "tag": "d3b322c0bcd3a007d8177956b58532fc0729efb10f2e7b8322579bab24226eb7",
+    "attributions": [
+      "https://developer.qweather.com/attribution.html"
+    ]
+  },
+  "hours": [
+    {
+      "forecastTime": "2026-11-10T14:00+08:00",
+      "condition": {
+        "text": "晴间多云",
+        "code": "103"
+      },
+      "temperature": {
+        "value": 13.86,
+        "unit": "°C"
+      },
+      "feelsLike": {
+        "value": 11.54,
+        "unit": "°C"
+      },
+      "humidity": 0.49,
+      "wind": {
+        "direction": {
+          "degree": 285,
+          "compass": "wnw"
+        },
+        "speed": {
+          "value": 2.65,
+          "unit": "m/s"
+        },
+        "scale": 2
+      },
+      "windGust": {
+        "value": 7.08,
+        "unit": "m/s"
+      },
+      "precipitation": {
+        "amount": {
+          "value": 0,
+          "unit": "mm"
+        },
+        "intensity": {
+          "value": 0,
+          "unit": "mm/h"
+        },
+        "type": "none",
+        "probability": 0
+      },
+      "pressure": {
+        "value": 1029.89,
+        "unit": "hPa"
+      },
+      "visibility": {
+        "value": 18015,
+        "unit": "m"
+      },
+      "dewPoint": {
+        "value": 3.3,
+        "unit": "°C"
+      },
+      "cloudCover": 0.47,
+      "uvIndex": 2
+    },
+    {
+      "forecastTime": "2026-11-10T15:00+08:00",
+      "condition": {
+        "text": "多云",
+        "code": "101"
+      },
+      "temperature": {
+        "value": 13.67,
+        "unit": "°C"
+      },
+      "feelsLike": {
+        "value": 11.89,
+        "unit": "°C"
+      },
+      "humidity": 0.53,
+      "wind": {
+        "direction": {
+          "degree": 312,
+          "compass": "nw"
+        },
+        "speed": {
+          "value": 2,
+          "unit": "m/s"
+        },
+        "scale": 2
+      },
+      "windGust": {
+        "value": 5.63,
+        "unit": "m/s"
+      },
+      "precipitation": {
+        "amount": {
+          "value": 0,
+          "unit": "mm"
+        },
+        "intensity": {
+          "value": 0,
+          "unit": "mm/h"
+        },
+        "type": "none",
+        "probability": 0
+      },
+      "pressure": {
+        "value": 1029.69,
+        "unit": "hPa"
+      },
+      "visibility": {
+        "value": 22053,
+        "unit": "m"
+      },
+      "dewPoint": {
+        "value": 4.38,
+        "unit": "°C"
+      },
+      "cloudCover": 0.57,
+      "uvIndex": 1
+    },
+    {
+      "forecastTime": "2026-11-10T16:00+08:00",
+      "condition": {
+        "text": "多云",
+        "code": "101"
+      },
+      "temperature": {
+        "value": 13.56,
+        "unit": "°C"
+      },
+      "feelsLike": {
+        "value": 11.89,
+        "unit": "°C"
+      },
+      "humidity": 0.54,
+      "wind": {
+        "direction": {
+          "degree": 325,
+          "compass": "nw"
+        },
+        "speed": {
+          "value": 1.84,
+          "unit": "m/s"
+        },
+        "scale": 2
+      },
+      "windGust": {
+        "value": 4.73,
+        "unit": "m/s"
+      },
+      "precipitation": {
+        "amount": {
+          "value": 0,
+          "unit": "mm"
+        },
+        "intensity": {
+          "value": 0,
+          "unit": "mm/h"
+        },
+        "type": "none",
+        "probability": 0
+      },
+      "pressure": {
+        "value": 1029.69,
+        "unit": "hPa"
+      },
+      "visibility": {
+        "value": 24204,
+        "unit": "m"
+      },
+      "dewPoint": {
+        "value": 4.48,
+        "unit": "°C"
+      },
+      "cloudCover": 0.7,
+      "uvIndex": 0
+    },
+    {
+      "forecastTime": "2026-11-10T17:00+08:00",
+      "condition": {
+        "text": "多云",
+        "code": "101"
+      },
+      "temperature": {
+        "value": 13.31,
+        "unit": "°C"
+      },
+      "feelsLike": {
+        "value": 11.68,
+        "unit": "°C"
+      },
+      "humidity": 0.54,
+      "wind": {
+        "direction": {
+          "degree": 305,
+          "compass": "nw"
+        },
+        "speed": {
+          "value": 1.72,
+          "unit": "m/s"
+        },
+        "scale": 2
+      },
+      "windGust": {
+        "value": 3.36,
+        "unit": "m/s"
+      },
+      "precipitation": {
+        "amount": {
+          "value": 0,
+          "unit": "mm"
+        },
+        "intensity": {
+          "value": 0,
+          "unit": "mm/h"
+        },
+        "type": "none",
+        "probability": 0
+      },
+      "pressure": {
+        "value": 1029.59,
+        "unit": "hPa"
+      },
+      "visibility": {
+        "value": 23679,
+        "unit": "m"
+      },
+      "dewPoint": {
+        "value": 4.25,
+        "unit": "°C"
+      },
+      "cloudCover": 0.67,
+      "uvIndex": 0
+    }
+  ]
+}

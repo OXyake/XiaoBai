@@ -1,0 +1,1 @@
+https://api.open-meteo.com/v1/forecast?latitude=39.9075&longitude=116.39723&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=celsius&forecast_days=16&timezone=Asia%2FShanghai

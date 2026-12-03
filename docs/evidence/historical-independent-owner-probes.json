@@ -1,0 +1,65 @@
+{
+  "source_hashes": {
+    "player/src/com/xiaobai/player/PlayerService.java": "979956d579aa43cea77034b807725e5e2cd8103b9676929ec9498f9d9468a8c8",
+    "player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+    "player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f"
+  },
+  "changed_during_run": [],
+  "boundary": "当前三份源码；只注入墙钟，Android/TTS/AudioProfile 为显式无网络替身",
+  "results": [
+    {
+      "probe": "night-volume-inflight",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: Night mode=true step=3\nOBSERVED|entered-night-before-old-io-finishes|night=true|stewardNight=true|current=3|savedDay=10|software=3|hardware=10|writes=[10]|faces=[144, 102]|source=\nOBSERVED|generationUnchanged=false|volumePending=true\nXiaobaiPlayer: Audio profile verified step=3 mic=4\nOBSERVED|after-old-volume-completion|night=true|stewardNight=true|current=3|savedDay=10|software=3|hardware=3|writes=[10, 13, 3]|faces=[144, 102]|source=\nPASS|night-volume-inflight\n",
+      "stderr": ""
+    },
+    {
+      "probe": "cold-night-late-first-tick",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: Night mode=true step=3\nXiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=3 mic=4\nOBSERVED|cold-night-before-first-tick|night=true|stewardNight=true|current=3|savedDay=10|software=3|hardware=3|writes=[3]|faces=[144, 102]|source=\nXiaobaiPlayer: Night mode=false step=10\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|first-tick-at-080005|night=false|stewardNight=false|current=10|savedDay=10|software=10|hardware=10|writes=[3, 10]|faces=[144, 102, 144, 104]|source=\nPASS|cold-night-late-first-tick\n",
+      "stderr": ""
+    },
+    {
+      "probe": "cold-night-normal-restore",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: Night mode=true step=3\nXiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=3 mic=4\nOBSERVED|night-first-tick-learned|night=true|stewardNight=true|current=3|savedDay=10|software=3|hardware=3|writes=[3]|faces=[144, 102]|source=\nXiaobaiPlayer: Night mode=false step=10\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|normal-0800-restoration|night=false|stewardNight=false|current=10|savedDay=10|software=10|hardware=10|writes=[3, 10]|faces=[144, 102, 144, 104]|source=\nPASS|cold-night-normal-restore\n",
+      "stderr": ""
+    },
+    {
+      "probe": "midnight-reference",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: Night mode=true step=3\nXiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=3 mic=4\nXiaobaiPlayer: STATE=error reason=local-tts-start\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=3 mic=4\nOBSERVED|lastTick=2026-11-09 23:59:50|actualVoiceTime=2026-11-10 00:00:05|alarmDate=2026-11-11 08:00|alarmEnabled=true\nPASS|midnight-reference\nXiaobaiPlayer: STATE=destroyed\n",
+      "stderr": ""
+    },
+    {
+      "probe": "legacy-face-bypass",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacyUnsafeFaces=[]\nPASS|legacy-face-bypass\n",
+      "stderr": ""
+    },
+    {
+      "probe": "legacy-known-face-control",
+      "returncode": 0,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacyKnownFaces=[135]\nPASS|legacy-known-face-control\n",
+      "stderr": ""
+    },
+    {
+      "probe": "legacy-head-bypass",
+      "returncode": 1,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacyUnrequestedTurns=[com.gowild.action.turn_center|-1, com.gowild.action.turn|90, com.gowild.action.turn|270]\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: legacy response can recenter or turn the manually positioned head without a verified explicit head intent\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:83)\n"
+    },
+    {
+      "probe": "legacy-emotion-completion",
+      "returncode": 1,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|legacySelectedDuringAudio=104|faces=[135]\nXiaobaiPlayer: STATE=completed source=local\nOBSERVED|legacyCompletedFaces=[135, 104]\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: legacy allowed selected face135 must survive audio completion instead of resetting to smile104\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:71)\n"
+    },
+    {
+      "probe": "hourly-volume-overlap",
+      "returncode": 1,
+      "stdout": "XiaobaiPlayer: PlayerService created, physical touch registered, hourly steward enabled, EarManager started\nXiaobaiPlayer: Audio profile verified step=10 mic=4\nOBSERVED|pendingVolume=true|parentReportsBusy=false\nXiaobaiPlayer: STATE=loading source=local isTTS=true\nXiaobaiPlayer: STATE=playing source=local duration=1500\nOBSERVED|mediaStartedWhileVolumePending=file:///data/local/tmp/prompts/hourly_9.mp3\nXiaobaiPlayer: STATE=destroyed\n",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: real parent's missing volumePending busy gate lets the hourly chime race a volume confirmation\n\tat ReviewHarness.check(ReviewHarness.java:9)\n\tat ReviewHarness.main(ReviewHarness.java:80)\n"
+    }
+  ]
+}

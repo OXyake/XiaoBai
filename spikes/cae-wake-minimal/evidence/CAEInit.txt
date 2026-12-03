@@ -1,0 +1,267 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libcae.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0003808c <CAEInit>:
+   3808c:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   38090:	e2514000 	subs	r4, r1, #0
+   38094:	e24dd04c 	sub	sp, sp, #76	@ 0x4c
+   38098:	e1a07000 	mov	r7, r0
+   3809c:	e3e00000 	mvn	r0, #0
+   380a0:	e58d0028 	str	r0, [sp, #40]	@ 0x28
+   380a4:	0a00001c 	beq	3811c <CAEInit+0x90>
+   380a8:	e3a00000 	mov	r0, #0
+   380ac:	e30d5fd0 	movw	r5, #57296	@ 0xdfd0
+   380b0:	ebff3c2d 	bl	716c <time@plt>
+   380b4:	e340506f 	movt	r5, #111	@ 0x6f
+   380b8:	ebff3c2e 	bl	7178 <srand48@plt>
+   380bc:	e3a00000 	mov	r0, #0
+   380c0:	ebff3c29 	bl	716c <time@plt>
+   380c4:	e59f23b4 	ldr	r2, [pc, #948]	@ 38480 <CAEInit+0x3f4>
+   380c8:	e3a010fb 	mov	r1, #251	@ 0xfb
+   380cc:	e08f2002 	add	r2, pc, r2
+   380d0:	e1a03000 	mov	r3, r0
+   380d4:	e30d0c98 	movw	r0, #56472	@ 0xdc98
+   380d8:	e340006f 	movt	r0, #111	@ 0x6f
+   380dc:	e0870000 	add	r0, r7, r0
+   380e0:	ebff3c27 	bl	7184 <snprintf@plt>
+   380e4:	e30d0c94 	movw	r0, #56468	@ 0xdc94
+   380e8:	e340006f 	movt	r0, #111	@ 0x6f
+   380ec:	e0870000 	add	r0, r7, r0
+   380f0:	ebff3bf0 	bl	70b8 <strlen@plt>
+   380f4:	e30f15c4 	movw	r1, #62916	@ 0xf5c4
+   380f8:	e3401036 	movt	r1, #54	@ 0x36
+   380fc:	e3a02b07 	mov	r2, #7168	@ 0x1c00
+   38100:	e0871001 	add	r1, r7, r1
+   38104:	e3a03060 	mov	r3, #96	@ 0x60
+   38108:	e7870005 	str	r0, [r7, r5]
+   3810c:	e287001c 	add	r0, r7, #28
+   38110:	eb000226 	bl	389b0 <CAEQueueInit>
+   38114:	e3500000 	cmp	r0, #0
+   38118:	0a000001 	beq	38124 <CAEInit+0x98>
+   3811c:	e28dd04c 	add	sp, sp, #76	@ 0x4c
+   38120:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   38124:	e30715c4 	movw	r1, #30148	@ 0x75c4
+   38128:	e2870e43 	add	r0, r7, #1072	@ 0x430
+   3812c:	e3401041 	movt	r1, #65	@ 0x41
+   38130:	e2800008 	add	r0, r0, #8
+   38134:	e0871001 	add	r1, r7, r1
+   38138:	e308206c 	movw	r2, #32876	@ 0x806c
+   3813c:	e3a03020 	mov	r3, #32
+   38140:	eb00021a 	bl	389b0 <CAEQueueInit>
+   38144:	e3500000 	cmp	r0, #0
+   38148:	1afffff3 	bne	3811c <CAEInit+0x90>
+   3814c:	e3091c94 	movw	r1, #40084	@ 0x9c94
+   38150:	e2870e85 	add	r0, r7, #2128	@ 0x850
+   38154:	e340106f 	movt	r1, #111	@ 0x6f
+   38158:	e2800004 	add	r0, r0, #4
+   3815c:	e0871001 	add	r1, r7, r1
+   38160:	e3a02c02 	mov	r2, #512	@ 0x200
+   38164:	e3a03020 	mov	r3, #32
+   38168:	eb000210 	bl	389b0 <CAEQueueInit>
+   3816c:	e2501000 	subs	r1, r0, #0
+   38170:	0a000002 	beq	38180 <CAEInit+0xf4>
+   38174:	e1a00001 	mov	r0, r1
+   38178:	e28dd04c 	add	sp, sp, #76	@ 0x4c
+   3817c:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   38180:	e59f22fc 	ldr	r2, [pc, #764]	@ 38484 <CAEInit+0x3f8>
+   38184:	e2878d42 	add	r8, r7, #4224	@ 0x1080
+   38188:	e288000c 	add	r0, r8, #12
+   3818c:	e1a03007 	mov	r3, r7
+   38190:	e08f2002 	add	r2, pc, r2
+   38194:	ebff3bf1 	bl	7160 <pthread_create@plt>
+   38198:	e2501000 	subs	r1, r0, #0
+   3819c:	1afffff4 	bne	38174 <CAEInit+0xe8>
+   381a0:	e59f22e0 	ldr	r2, [pc, #736]	@ 38488 <CAEInit+0x3fc>
+   381a4:	e2880010 	add	r0, r8, #16
+   381a8:	e1a03007 	mov	r3, r7
+   381ac:	e08f2002 	add	r2, pc, r2
+   381b0:	ebff3bea 	bl	7160 <pthread_create@plt>
+   381b4:	e2506000 	subs	r6, r0, #0
+   381b8:	11a00006 	movne	r0, r6
+   381bc:	1affffd6 	bne	3811c <CAEInit+0x90>
+   381c0:	e3081344 	movw	r1, #33604	@ 0x8344
+   381c4:	e3401051 	movt	r1, #81	@ 0x51
+   381c8:	e0871001 	add	r1, r7, r1
+   381cc:	e308206c 	movw	r2, #32876	@ 0x806c
+   381d0:	e3a0303c 	mov	r3, #60	@ 0x3c
+   381d4:	e2880014 	add	r0, r8, #20
+   381d8:	eb000298 	bl	38c40 <CAECacheQueueInit>
+   381dc:	e59fa2a8 	ldr	sl, [pc, #680]	@ 3848c <CAEInit+0x400>
+   381e0:	ebff3bea 	bl	7190 <lrand48@plt>
+   381e4:	e30d3fcc 	movw	r3, #57292	@ 0xdfcc
+   381e8:	e340306f 	movt	r3, #111	@ 0x6f
+   381ec:	e3049c6b 	movw	r9, #19563	@ 0x4c6b
+   381f0:	e08fa00a 	add	sl, pc, sl
+   381f4:	e34097a4 	movt	r9, #1956	@ 0x7a4
+   381f8:	e0801fa0 	add	r1, r0, r0, lsr #31
+   381fc:	e2011001 	and	r1, r1, #1
+   38200:	e0411fa0 	sub	r1, r1, r0, lsr #31
+   38204:	e59f0284 	ldr	r0, [pc, #644]	@ 38490 <CAEInit+0x404>
+   38208:	e7871003 	str	r1, [r7, r3]
+   3820c:	e08f0000 	add	r0, pc, r0
+   38210:	ebff3bb4 	bl	70e8 <printf@plt>
+   38214:	e3a0000a 	mov	r0, #10
+   38218:	ebff3bcd 	bl	7154 <putchar@plt>
+   3821c:	e797b005 	ldr	fp, [r7, r5]
+   38220:	e30d8c94 	movw	r8, #56468	@ 0xdc94
+   38224:	e340806f 	movt	r8, #111	@ 0x6f
+   38228:	e086300b 	add	r3, r6, fp
+   3822c:	e0873003 	add	r3, r7, r3
+   38230:	e0838008 	add	r8, r3, r8
+   38234:	ebff3bd5 	bl	7190 <lrand48@plt>
+   38238:	e26610ff 	rsb	r1, r6, #255	@ 0xff
+   3823c:	e2866001 	add	r6, r6, #1
+   38240:	e06b1001 	rsb	r1, fp, r1
+   38244:	e0ce2099 	smull	r2, lr, r9, r0
+   38248:	e1a0cfc0 	asr	ip, r0, #31
+   3824c:	e1a03000 	mov	r3, r0
+   38250:	e1a0200a 	mov	r2, sl
+   38254:	e1a00008 	mov	r0, r8
+   38258:	e06cc0ce 	rsb	ip, ip, lr, asr #1
+   3825c:	e08ce28c 	add	lr, ip, ip, lsl #5
+   38260:	e08cc08e 	add	ip, ip, lr, lsl #1
+   38264:	e06c3003 	rsb	r3, ip, r3
+   38268:	e2833021 	add	r3, r3, #33	@ 0x21
+   3826c:	ebff3bc4 	bl	7184 <snprintf@plt>
+   38270:	e356000a 	cmp	r6, #10
+   38274:	1affffe8 	bne	3821c <CAEInit+0x190>
+   38278:	e2879d53 	add	r9, r7, #5312	@ 0x14c0
+   3827c:	e3a06000 	mov	r6, #0
+   38280:	e2899028 	add	r9, r9, #40	@ 0x28
+   38284:	e301e4ac 	movw	lr, #5292	@ 0x14ac
+   38288:	e3a0bafa 	mov	fp, #1024000	@ 0xfa000
+   3828c:	e301c4e4 	movw	ip, #5348	@ 0x14e4
+   38290:	e30104b0 	movw	r0, #5296	@ 0x14b0
+   38294:	e30114e0 	movw	r1, #5344	@ 0x14e0
+   38298:	e30124a4 	movw	r2, #5284	@ 0x14a4
+   3829c:	e30154a8 	movw	r5, #5288	@ 0x14a8
+   382a0:	f2c00010 	vmov.i32	d16, #0	@ 0x00000000
+   382a4:	e7876000 	str	r6, [r7, r0]
+   382a8:	e30b34e8 	movw	r3, #46312	@ 0xb4e8
+   382ac:	e7876001 	str	r6, [r7, r1]
+   382b0:	e1a00009 	mov	r0, r9
+   382b4:	e7876002 	str	r6, [r7, r2]
+   382b8:	e1a01006 	mov	r1, r6
+   382bc:	e7876005 	str	r6, [r7, r5]
+   382c0:	e1a0200b 	mov	r2, fp
+   382c4:	e787600e 	str	r6, [r7, lr]
+   382c8:	e340300f 	movt	r3, #15
+   382cc:	e787600c 	str	r6, [r7, ip]
+   382d0:	edc70b02 	vstr	d16, [r7, #8]
+   382d4:	e0873003 	add	r3, r7, r3
+   382d8:	e58d3008 	str	r3, [sp, #8]
+   382dc:	ebff3b78 	bl	70c4 <memset@plt>
+   382e0:	e59d3008 	ldr	r3, [sp, #8]
+   382e4:	e30584e8 	movw	r8, #21736	@ 0x54e8
+   382e8:	e340801f 	movt	r8, #31
+   382ec:	e30555b4 	movw	r5, #21940	@ 0x55b4
+   382f0:	e0878008 	add	r8, r7, r8
+   382f4:	e340501f 	movt	r5, #31
+   382f8:	e1a00003 	mov	r0, r3
+   382fc:	e1a0200b 	mov	r2, fp
+   38300:	e1a01006 	mov	r1, r6
+   38304:	e0875005 	add	r5, r7, r5
+   38308:	ebff3b6d 	bl	70c4 <memset@plt>
+   3830c:	e1a01006 	mov	r1, r6
+   38310:	e3a020cc 	mov	r2, #204	@ 0xcc
+   38314:	e1a00008 	mov	r0, r8
+   38318:	ebff3b69 	bl	70c4 <memset@plt>
+   3831c:	e1a01006 	mov	r1, r6
+   38320:	e1a00005 	mov	r0, r5
+   38324:	e3a02a07 	mov	r2, #28672	@ 0x7000
+   38328:	e3402017 	movt	r2, #23
+   3832c:	e3a0a002 	mov	sl, #2
+   38330:	ebff3b63 	bl	70c4 <memset@plt>
+   38334:	e1a0200b 	mov	r2, fp
+   38338:	e1a00009 	mov	r0, r9
+   3833c:	e1a01006 	mov	r1, r6
+   38340:	e3a0c005 	mov	ip, #5
+   38344:	e58d9034 	str	r9, [sp, #52]	@ 0x34
+   38348:	e1cdc4b4 	strh	ip, [sp, #68]	@ 0x44
+   3834c:	e28d9028 	add	r9, sp, #40	@ 0x28
+   38350:	e58dc00c 	str	ip, [sp, #12]
+   38354:	e58db038 	str	fp, [sp, #56]	@ 0x38
+   38358:	e1cda4b6 	strh	sl, [sp, #70]	@ 0x46
+   3835c:	ebff3b58 	bl	70c4 <memset@plt>
+   38360:	e28de034 	add	lr, sp, #52	@ 0x34
+   38364:	e1a02007 	mov	r2, r7
+   38368:	e1a00007 	mov	r0, r7
+   3836c:	e58de014 	str	lr, [sp, #20]
+   38370:	e1a0100e 	mov	r1, lr
+   38374:	e58d7018 	str	r7, [sp, #24]
+   38378:	ebff5df1 	bl	fb44 <CAECreate>
+   3837c:	e1a01006 	mov	r1, r6
+   38380:	e1a02009 	mov	r2, r9
+   38384:	e5970000 	ldr	r0, [r7]
+   38388:	ebff5ebc 	bl	fe80 <CAESetParam>
+   3838c:	e59de018 	ldr	lr, [sp, #24]
+   38390:	e1a0100a 	mov	r1, sl
+   38394:	e1a02009 	mov	r2, r9
+   38398:	e49e0004 	ldr	r0, [lr], #4
+   3839c:	e58de018 	str	lr, [sp, #24]
+   383a0:	ebff5eb6 	bl	fe80 <CAESetParam>
+   383a4:	e59d3008 	ldr	r3, [sp, #8]
+   383a8:	e1a0200b 	mov	r2, fp
+   383ac:	e59dc00c 	ldr	ip, [sp, #12]
+   383b0:	e1a01006 	mov	r1, r6
+   383b4:	e58db038 	str	fp, [sp, #56]	@ 0x38
+   383b8:	e28db020 	add	fp, sp, #32
+   383bc:	e1a00003 	mov	r0, r3
+   383c0:	e58d3034 	str	r3, [sp, #52]	@ 0x34
+   383c4:	e1cdc4b4 	strh	ip, [sp, #68]	@ 0x44
+   383c8:	e284c0d0 	add	ip, r4, #208	@ 0xd0
+   383cc:	e1cda4b6 	strh	sl, [sp, #70]	@ 0x46
+   383d0:	e58dc010 	str	ip, [sp, #16]
+   383d4:	e28dc030 	add	ip, sp, #48	@ 0x30
+   383d8:	e58dc01c 	str	ip, [sp, #28]
+   383dc:	ebff3b38 	bl	70c4 <memset@plt>
+   383e0:	e59d1014 	ldr	r1, [sp, #20]
+   383e4:	e1a02007 	mov	r2, r7
+   383e8:	e59d0018 	ldr	r0, [sp, #24]
+   383ec:	ebff5dd4 	bl	fb44 <CAECreate>
+   383f0:	e1a01006 	mov	r1, r6
+   383f4:	e1a02009 	mov	r2, r9
+   383f8:	e5970004 	ldr	r0, [r7, #4]
+   383fc:	ebff5e9f 	bl	fe80 <CAESetParam>
+   38400:	e1a0100a 	mov	r1, sl
+   38404:	e1a02009 	mov	r2, r9
+   38408:	e5970004 	ldr	r0, [r7, #4]
+   3840c:	ebff5e9b 	bl	fe80 <CAESetParam>
+   38410:	e3a0aa7d 	mov	sl, #512000	@ 0x7d000
+   38414:	e59dc010 	ldr	ip, [sp, #16]
+   38418:	e28d1030 	add	r1, sp, #48	@ 0x30
+   3841c:	e0882006 	add	r2, r8, r6
+   38420:	e1a0300b 	mov	r3, fp
+   38424:	e1a00005 	mov	r0, r5
+   38428:	e3a0e044 	mov	lr, #68	@ 0x44
+   3842c:	e58dc000 	str	ip, [sp]
+   38430:	e2866044 	add	r6, r6, #68	@ 0x44
+   38434:	e58da030 	str	sl, [sp, #48]	@ 0x30
+   38438:	e1cde2b0 	strh	lr, [sp, #32]
+   3843c:	ebffdcaa 	bl	2f6ec <IvwCreate>
+   38440:	e3a01efa 	mov	r1, #4000	@ 0xfa0
+   38444:	e2509000 	subs	r9, r0, #0
+   38448:	e1a00005 	mov	r0, r5
+   3844c:	e1a03009 	mov	r3, r9
+   38450:	1a000008 	bne	38478 <CAEInit+0x3ec>
+   38454:	e1d421f4 	ldrsh	r2, [r4, #20]
+   38458:	e2877004 	add	r7, r7, #4
+   3845c:	ebffdb6b 	bl	2f210 <IvwSetParam>
+   38460:	e35600cc 	cmp	r6, #204	@ 0xcc
+   38464:	e587500c 	str	r5, [r7, #12]
+   38468:	e2855a7d 	add	r5, r5, #512000	@ 0x7d000
+   3846c:	1affffe8 	bne	38414 <CAEInit+0x388>
+   38470:	e1a00009 	mov	r0, r9
+   38474:	eaffff28 	b	3811c <CAEInit+0x90>
+   38478:	e3e00000 	mvn	r0, #0
+   3847c:	eaffff26 	b	3811c <CAEInit+0x90>
+   38480:	000b0984 	andeq	r0, fp, r4, lsl #19
+   38484:	fffffa88 			@ <UNDEFINED> instruction: 0xfffffa88
+   38488:	fffff0f4 			@ <UNDEFINED> instruction: 0xfffff0f4
+   3848c:	000b086c 	andeq	r0, fp, ip, ror #16
+   38490:	000b0848 	andeq	r0, fp, r8, asr #16

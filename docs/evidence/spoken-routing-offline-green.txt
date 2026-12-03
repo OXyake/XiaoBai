@@ -1,0 +1,313 @@
+test_manifest_has_no_network_motor_or_unprotected_commands (test_android_contract.AndroidContract.test_manifest_has_no_network_motor_or_unprotected_commands) ... ok
+test_real_sdk19_classes_compile_and_exclude_host_cloud_motor (test_android_contract.AndroidContract.test_real_sdk19_classes_compile_and_exclude_host_cloud_motor) ... ok
+test_java_source_change_after_compile_keeps_compiled_snapshot_digest (test_build_snapshot.BuildSnapshotTests.test_java_source_change_after_compile_keeps_compiled_snapshot_digest) ... ERROR
+test_native_input_swap_does_not_change_validated_packaged_bytes (test_build_snapshot.BuildSnapshotTests.test_native_input_swap_does_not_change_validated_packaged_bytes) ... ERROR
+test_assets_extraction_stays_private_atomic_and_hash_checked (test_core_runtime.RuntimeTests.test_assets_extraction_stays_private_atomic_and_hash_checked) ... ok
+test_controller_owns_stop_async_failures_and_media_controls (test_core_runtime.RuntimeTests.test_controller_owns_stop_async_failures_and_media_controls) ... ok
+test_pcm_vad_discards_noise_and_bounds_segments (test_core_runtime.RuntimeTests.test_pcm_vad_discards_noise_and_bounds_segments) ... ok
+test_stale_completion_never_reopens_awake_or_media (test_core_runtime.RuntimeTests.test_stale_completion_never_reopens_awake_or_media) ... ok
+test_android_api19_source_target8_compile (test_local_router.LocalRouterTests.test_android_api19_source_target8_compile) ... ok
+test_cached_weather_dates_validation_and_no_live_promises (test_local_router.LocalRouterTests.test_cached_weather_dates_validation_and_no_live_promises) ... ok
+test_daily_categories_variants_sleep_and_honest_abilities (test_local_router.LocalRouterTests.test_daily_categories_variants_sleep_and_honest_abilities) ... ok
+test_data_only_bytecode_and_existing_resource_paths (test_local_router.LocalRouterTests.test_data_only_bytecode_and_existing_resource_paths) ... ok
+test_decision_public_immutable_contract (test_local_router.LocalRouterTests.test_decision_public_immutable_contract) ... ok
+test_decision_rejects_unsafe_paths_and_out_of_contract_kinds (test_local_router.LocalRouterTests.test_decision_rejects_unsafe_paths_and_out_of_contract_kinds) ... ok
+test_existing_story_mapping_rotation_and_non_destructive_wake (test_local_router.LocalRouterTests.test_existing_story_mapping_rotation_and_non_destructive_wake) ... ok
+test_media_controls_interrupts_and_negated_controls (test_local_router.LocalRouterTests.test_media_controls_interrupts_and_negated_controls) ... ok
+test_motion_disabled_local_only_playlist_validation_and_bounded_input (test_local_router.LocalRouterTests.test_motion_disabled_local_only_playlist_validation_and_bounded_input) ... ok
+test_music_registration_genre_preservation_and_story_precedence (test_local_router.LocalRouterTests.test_music_registration_genre_preservation_and_story_precedence) ... ok
+test_on_demand_time_date_weekday_and_battery_without_wake (test_local_router.LocalRouterTests.test_on_demand_time_date_weekday_and_battery_without_wake) ... ok
+test_wake_payload_standby_and_noise_boundaries (test_local_router.LocalRouterTests.test_wake_payload_standby_and_noise_boundaries) ... ok
+test_build_produces_v1_signed_api19_apk_with_complete_assets (test_packaging.PackagingTests.test_build_produces_v1_signed_api19_apk_with_complete_assets) ... FAIL
+test_staged_catalog_contains_every_referenced_audio_and_model (test_packaging.PackagingTests.test_staged_catalog_contains_every_referenced_audio_and_model) ... ok
+test_colloquial_requests_and_missing_story_classification (test_spoken_routing.SpokenRoutingTests.test_colloquial_requests_and_missing_story_classification) ... ok
+test_media_qualified_controls_keep_standby_gate (test_spoken_routing.SpokenRoutingTests.test_media_qualified_controls_keep_standby_gate) ... ok
+test_negated_quoted_and_ambient_input_stays_bounded (test_spoken_routing.SpokenRoutingTests.test_negated_quoted_and_ambient_input_stays_bounded) ... ok
+test_next_missing_media_retains_wake_session (test_spoken_routing.SpokenRoutingTests.test_next_missing_media_retains_wake_session) ... ok
+test_next_music_advances_named_selection_and_wraps (test_spoken_routing.SpokenRoutingTests.test_next_music_advances_named_selection_and_wraps) ... ok
+test_next_story_retains_type_and_advances_named_selection (test_spoken_routing.SpokenRoutingTests.test_next_story_retains_type_and_advances_named_selection) ... ok
+test_prefix_suffix_particles_preserve_same_turn_payload (test_spoken_routing.SpokenRoutingTests.test_prefix_suffix_particles_preserve_same_turn_payload) ... ok
+test_repeated_particle_wake_uses_one_cached_prompt (test_spoken_routing.SpokenRoutingTests.test_repeated_particle_wake_uses_one_cached_prompt) ... ok
+test_spoken_controls_delegate_without_replacing_current_media (test_spoken_routing.SpokenRoutingTests.test_spoken_controls_delegate_without_replacing_current_media) ... ok
+test_title_particles_and_story_music_collision (test_spoken_routing.SpokenRoutingTests.test_title_particles_and_story_music_collision) ... ok
+test_colloquial_wake_uses_one_persistent_local_prompt (test_wake_cache.WakeCacheTests.test_colloquial_wake_uses_one_persistent_local_prompt) ... ok
+test_reopened_wake_cache_repairs_permissions_and_bad_bytes (test_wake_cache.WakeCacheTests.test_reopened_wake_cache_repairs_permissions_and_bad_bytes) ... ok
+
+======================================================================
+ERROR: test_java_source_change_after_compile_keeps_compiled_snapshot_digest (test_build_snapshot.BuildSnapshotTests.test_java_source_change_after_compile_keeps_compiled_snapshot_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_build_snapshot.py", line 113, in test_java_source_change_after_compile_keeps_compiled_snapshot_digest
+    module.build(args)
+    ~~~~~~~~~~~~^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 67, in build
+    run([tools / 'd8', '--min-api', '19', '--lib', jar, '--output', dex,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         *sorted(classes.rglob('*.class'))])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_build_snapshot.py", line 106, in run_with_source_change
+    result = original_run(argv, env=env)
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 27, in run
+    raise RuntimeError(Path(str(argv[0])).name + ' failed:\n' + result.stdout + result.stderr)
+RuntimeError: d8 failed:
+Error in /root/.hermes/cache/scratch/xiaobai-build-snapshot-iwfwtsif/core-build-tvfksaj0/classes/com/xiaobai/core/WeatherClient$Link.class:
+java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+Compilation failed with an internal error.
+Exception in thread "main" java.lang.RuntimeException: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-build-snapshot-iwfwtsif/core-build-tvfksaj0/classes/com/xiaobai/core/WeatherClient$Link.class
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:126)
+	at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+Caused by: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-build-snapshot-iwfwtsif/core-build-tvfksaj0/classes/com/xiaobai/core/WeatherClient$Link.class
+	at Version.fakeStackEntry(Version_8.2.2-dev.java:0)
+	at com.android.tools.r8.M.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:81)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:32)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:31)
+	at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+	at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+	... 1 more
+Caused by: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+	at com.android.tools.r8.graph.u2.<init>(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.graph.p1.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:3)
+	at com.android.tools.r8.graph.Q3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:10)
+	at com.android.tools.r8.internal.Ga.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:873)
+	at com.android.tools.r8.graph.T3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:44)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:129)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:130)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+	at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+	at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Suppressed: java.lang.RuntimeException: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:60)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:9)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:8)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:29)
+		at com.android.tools.r8.D8.d(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:17)
+		at com.android.tools.r8.D8.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:1)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:28)
+		at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+		at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+		at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	Caused by: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at java.base/java.util.concurrent.ForkJoinTask.reportExecutionException(ForkJoinTask.java:581)
+		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:993)
+		at com.android.tools.r8.utils.d3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:64)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:41)
+		... 12 more
+	Caused by: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:149)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+		at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+		at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Caused by: [CIRCULAR REFERENCE: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null]
+
+
+======================================================================
+ERROR: test_native_input_swap_does_not_change_validated_packaged_bytes (test_build_snapshot.BuildSnapshotTests.test_native_input_swap_does_not_change_validated_packaged_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_build_snapshot.py", line 84, in test_native_input_swap_does_not_change_validated_packaged_bytes
+    module.build(args)
+    ~~~~~~~~~~~~^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 67, in build
+    run([tools / 'd8', '--min-api', '19', '--lib', jar, '--output', dex,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         *sorted(classes.rglob('*.class'))])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/tests/test_build_snapshot.py", line 77, in run_with_swap
+    result = original_run(argv, env=env)
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 27, in run
+    raise RuntimeError(Path(str(argv[0])).name + ' failed:\n' + result.stdout + result.stderr)
+RuntimeError: d8 failed:
+Error in /root/.hermes/cache/scratch/xiaobai-build-snapshot-b9k0u_zx/core-build-_w9f3c0t/classes/com/xiaobai/core/WeatherClient$Link.class:
+java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+Compilation failed with an internal error.
+Exception in thread "main" java.lang.RuntimeException: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-build-snapshot-b9k0u_zx/core-build-_w9f3c0t/classes/com/xiaobai/core/WeatherClient$Link.class
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:126)
+	at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+Caused by: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-build-snapshot-b9k0u_zx/core-build-_w9f3c0t/classes/com/xiaobai/core/WeatherClient$Link.class
+	at Version.fakeStackEntry(Version_8.2.2-dev.java:0)
+	at com.android.tools.r8.M.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:81)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:32)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:31)
+	at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+	at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+	... 1 more
+Caused by: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+	at com.android.tools.r8.graph.u2.<init>(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.graph.p1.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:3)
+	at com.android.tools.r8.graph.Q3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:10)
+	at com.android.tools.r8.internal.Ga.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:873)
+	at com.android.tools.r8.graph.T3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:44)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:129)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:130)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+	at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+	at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Suppressed: java.lang.RuntimeException: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:60)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:9)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:8)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:29)
+		at com.android.tools.r8.D8.d(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:17)
+		at com.android.tools.r8.D8.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:1)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:28)
+		at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+		at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+		at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	Caused by: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at java.base/java.util.concurrent.ForkJoinTask.reportExecutionException(ForkJoinTask.java:581)
+		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:993)
+		at com.android.tools.r8.utils.d3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:64)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:41)
+		... 12 more
+	Caused by: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:149)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+		at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+		at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Caused by: [CIRCULAR REFERENCE: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null]
+
+
+======================================================================
+FAIL: test_build_produces_v1_signed_api19_apk_with_complete_assets (test_packaging.PackagingTests.test_build_produces_v1_signed_api19_apk_with_complete_assets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/tests/test_packaging.py", line 79, in test_build_produces_v1_signed_api19_apk_with_complete_assets
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {"assets": "/root/.hermes/cache/scratch/xiaobai-apk-z0q5s4o2/core-build-_6iu99pe/assets", "files": 26, "bytes": 27791832, "weather_date": "2026-11-09"}
+Traceback (most recent call last):
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 146, in <module>
+    build(parser.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 67, in build
+    run([tools / 'd8', '--min-api', '19', '--lib', jar, '--output', dex,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         *sorted(classes.rglob('*.class'))])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/xiaobai-ai/offline-core/build.py", line 27, in run
+    raise RuntimeError(Path(str(argv[0])).name + ' failed:\n' + result.stdout + result.stderr)
+RuntimeError: d8 failed:
+Error in /root/.hermes/cache/scratch/xiaobai-apk-z0q5s4o2/core-build-_6iu99pe/classes/com/xiaobai/core/WeatherClient$Link.class:
+java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+Compilation failed with an internal error.
+Exception in thread "main" java.lang.RuntimeException: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-apk-z0q5s4o2/core-build-_6iu99pe/classes/com/xiaobai/core/WeatherClient$Link.class
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:126)
+	at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+Caused by: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: /root/.hermes/cache/scratch/xiaobai-apk-z0q5s4o2/core-build-_6iu99pe/classes/com/xiaobai/core/WeatherClient$Link.class
+	at Version.fakeStackEntry(Version_8.2.2-dev.java:0)
+	at com.android.tools.r8.M.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:81)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:32)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:31)
+	at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+	at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+	at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+	... 1 more
+Caused by: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+	at com.android.tools.r8.graph.u2.<init>(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	at com.android.tools.r8.graph.p1.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:3)
+	at com.android.tools.r8.graph.Q3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:10)
+	at com.android.tools.r8.internal.Ga.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:873)
+	at com.android.tools.r8.graph.T3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:44)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:129)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:130)
+	at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+	at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+	at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+	at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Suppressed: java.lang.RuntimeException: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:60)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:9)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:8)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:29)
+		at com.android.tools.r8.D8.d(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:17)
+		at com.android.tools.r8.D8.c(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:1)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:28)
+		at com.android.tools.r8.utils.R0.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:26)
+		at com.android.tools.r8.D8.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:13)
+		at com.android.tools.r8.D8.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:24)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:113)
+		at com.android.tools.r8.D8.main(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:5)
+	Caused by: java.util.concurrent.ExecutionException: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at java.base/java.util.concurrent.ForkJoinTask.reportExecutionException(ForkJoinTask.java:581)
+		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:993)
+		at com.android.tools.r8.utils.d3.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:64)
+		at com.android.tools.r8.dex.c.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:41)
+		... 12 more
+	Caused by: com.android.tools.r8.utils.T0: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:149)
+		at com.android.tools.r8.utils.R0.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:128)
+		at com.android.tools.r8.graph.T3.b(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:2)
+		at com.android.tools.r8.dex.a.a(R8_8.2.2-dev_53a55043254cc5be8ef500331bba25d1b4ca4bc2cd66c555d4358bf672a1f10a:27)
+		at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1456)
+		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+	Caused by: [CIRCULAR REFERENCE: java.lang.NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null]
+
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 26.009s
+
+FAILED (failures=1, errors=2)
+PASS android19 compile source=8 target=8 bootclasspath=android-19
+PASS weather assertions=39
+PASS daily assertions=121
+PASS offline boundary bytecode allowlist and real prompt/story assets
+PASS decision assertions=16
+PASS decision_safety assertions=7
+PASS stories assertions=85
+PASS controls assertions=106
+PASS safety assertions=53
+PASS music assertions=53
+PASS utilities assertions=64
+PASS wake_standby assertions=57

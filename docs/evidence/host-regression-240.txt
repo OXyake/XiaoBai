@@ -1,0 +1,49 @@
+Evidence origin: process_manage(action=log, session_id=proc_f116fdbfd247, offset=0, limit=120)
+Original command: /opt/xiaobai-venv/bin/python -m unittest discover -s tests -p 'test*.py' -q
+Original working directory: /root/work/xiaobai-ai
+Original process status: exited
+Original exit_code: 0
+Scope: historical host regression, not a new execution in this documentation task. Android, networking, vendor SDK, microphone and playback boundaries are explicitly doubled by the tests. Do not interpret fixture logs as physical observations or real API results.
+
+--- Original retrieved process output ---
+bash: 无法设定终端进程组 (-1): 对设备不适当的 ioctl 操作
+bash: 此 shell 中无任务控制
+[Brain] Story search query: '白雪公主 故事'
+[Brain] Local phrase matched: [greeting] -> '嗨！随时待命，今天有什么吩咐尽管说！'
+[Brain] Local phrase matched: [identity] -> '我是公子小哥，家里最聪明、最帅气的智能陪伴机器人！'
+[Brain] Local phrase matched: [joke] -> '一块三分熟的牛排和一块五分熟的牛排在街上相遇，为什么没有打招呼？因为它们不熟呀！'
+[Brain] Local phrase matched: [ability] -> '小哥身怀绝技，可以为你播儿歌、放流行歌曲、讲童话故事、查实时天气，还能转头陪你畅聊呢！'
+[Brain] Local phrase matched: [praise] -> '听到你的夸奖，小哥心里乐开了花，以后一定好好为你服务！'
+[Brain] Robot is sleeping, ignored non-wake input: '下一首'
+[Brain] Local phrase matched: [turn_left] -> '好嘞，我向左边看看有什么好玩的！'
+[Brain] Local phrase matched: [turn_right] -> '收到，右边巡视完毕，一切正常！'
+[Brain] Local phrase matched: [turn_center] -> '头已经回正啦，正盯着你呢！'
+[Brain] Instant Wake for '公子小哥'! Replying '在呢！' and centering head.
+[Brain] Music search query: '经典儿歌' (from '放点儿歌听听看')
+[Brain] Music found: '测试曲目' -> http://192.0.2.8:8765/stream?url=https%3A%2F%2Fexample.com%2Faudio.mp3
+[Brain] Story search query: '小白兔 故事'
+[Brain] Instant Wake for '公子小哥'! Replying '在呢！' and centering head.
+[Brain] Instant Wake for '公子小哥！'! Replying '在呢！' and centering head.
+[Brain] Instant Wake for '喂，公子小哥'! Replying '在呢！' and centering head.
+[Brain] Instant Wake for '小哥小哥'! Replying '在呢！' and centering head.
+[Brain] Instant Wake for '兔子小哥'! Replying '在呢！' and centering head.
+[Brain] Instant Wake for '当时公子小哥'! Replying '在呢！' and centering head.
+[Brain] Story search query: '小白兔 故事'
+[Brain] Robot is sleeping, ignored non-wake input: '我想听小白兔的故事'
+[Brain] Story search query: '白雪公主 故事'
+XiaobaiEar: Microphone listening started...
+XiaobaiEar: EarManager started
+XiaobaiEar: Speech triggered! trueRms=1800 thr=1400 isPlaying=false
+XiaobaiEar: Sentence completed in 1.248s! Uploading immediately.
+XiaobaiEar: Uploading 39936 bytes (1.248s) to http://192.168.124.200:8765/api/voice_in
+CAPTURED_BYTES=39936
+XiaobaiEar: EarManager stopped
+XiaobaiEar: Upload response code: 200
+PASS: valid speech uploaded through real EarManager
+
+QA_ROWS=320 QA_ALIASES=679 FAILURES=0 REQUESTS=0
+
+----------------------------------------------------------------------
+Ran 240 tests in 139.885s
+
+OK

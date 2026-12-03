@@ -1,0 +1,10 @@
+{
+  "channels": 1,
+  "sample_width": 2,
+  "sample_rate": 16000,
+  "frames": 54970,
+  "duration_s": 3.435625,
+  "peak": 28800,
+  "rms": 3874.837638099173,
+  "sha256": "a775b6e8ddd238cbd3235c57dba04c63b3cc0989ac73ed2f3ce730260802e78d"
+}

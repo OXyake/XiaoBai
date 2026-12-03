@@ -1,0 +1,60 @@
+#!/system/bin/sh
+# Root-only daemon, bound to 127.0.0.1. No commands/paths come from HTTP input.
+# XB_* are trusted host-test injections, never request/query fields.
+BB=${XB_BUSYBOX:-/system/xbin/busybox}
+MIX=${XB_TINYMIX:-/system/bin/tinymix}
+LOCK=${XB_MIXER_LOCK:-/data/local/tmp/xiaobai-mixer.lock}
+respond() {
+    [ "$1" = 200 ] || "$BB" printf 'Status: %s\r\n' "$1"
+    "$BB" printf 'Content-Type: application/json\r\nCache-Control: no-store\r\n\r\n%s\n' "$2"
+    exit 0
+}
+fail() { respond '503 Service Unavailable' '{"ok":false,"error":"mixer_unavailable"}'; }
+[ "${REMOTE_ADDR:-}" = 127.0.0.1 ] || respond '403 Forbidden' '{"ok":false,"error":"forbidden"}'
+[ "${REQUEST_METHOD:-}" = GET ] || respond '405 Method Not Allowed' '{"ok":false,"error":"method_not_allowed"}'
+case "${QUERY_STRING:-}" in
+    '') step= ;;
+    step=3|step=4|step=5|step=6|step=7|step=8|step=9|step=10|step=11|step=12|step=13|step=14|step=15) step=${QUERY_STRING#step=} ;;
+    *) respond '400 Bad Request' '{"ok":false,"error":"invalid_step"}' ;;
+esac
+# Concurrent requests fail closed instead of racing ALSA set/readback.
+# Only the process which owns the atomic mkdir removes its lock.
+"$BB" mkdir "$LOCK" 2>/dev/null || respond '503 Service Unavailable' '{"ok":false,"error":"busy"}'
+trap '"$BB" rmdir "$LOCK" 2>/dev/null' 0
+trap 'exit 0' 1 2 15
+set_control() { "$BB" timeout 1 "$MIX" "$1" "$2" >/dev/null 2>&1 || fail; }
+read_control() {
+    output=$("$BB" timeout 1 "$MIX" "$1" 2>/dev/null) || return 1
+    # Expected tinyalsa output is "Master Playback Volume: 49", not just 49.
+    case "$output" in "$1: "*) value=${output#"$1: "} ;; *) return 1 ;; esac
+    value=${value%% *}
+    case "$value" in ''|*[!0-9]*) return 1 ;; esac
+    [ "${#value}" -le 2 ] || return 1
+    case "$value" in 0|[1-9]|[1-9][0-9]) ;; *) return 1 ;; esac
+    [ "$value" -le "$2" ] || return 1
+    echo "$value"
+}
+if [ -n "$step" ]; then
+    lineout=$((step * 31 / 15))
+    master=$((step * 63 / 15))
+    set_control 13 1
+    set_control 19 1
+    set_control 'Lineout volume control' "$lineout"
+    set_control 'Master Playback Volume' "$master"
+fi
+actual_lineout=$(read_control 'Lineout volume control' 31) || fail
+actual_master=$(read_control 'Master Playback Volume' 63) || fail
+read_switch() {
+    output=$("$BB" timeout 1 "$MIX" "$1" 2>/dev/null) || return 1
+    case "$output" in
+        "$2: On"|"$2: 1"|"$1: 1") return 0 ;;
+        *) return 1 ;;
+    esac
+}
+if [ -n "$step" ]; then
+    [ "$actual_lineout" = "$lineout" ] && [ "$actual_master" = "$master" ] || fail
+    read_switch 13 'Audio Spk Switch' || fail
+    read_switch 19 'Audio speaker out' || fail
+    respond 200 "{\"ok\":true,\"step\":$step,\"lineout\":$actual_lineout,\"master\":$actual_master}"
+fi
+respond 200 "{\"ok\":true,\"lineout\":$actual_lineout,\"master\":$actual_master}"

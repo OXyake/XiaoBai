@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.acceptance" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <application android:label="小哥设备验收" android:allowBackup="false" />
+    <instrumentation android:name="com.xiaobai.core.DeviceAcceptance"
+        android:targetPackage="com.xiaobai.core" android:label="设备真实接口验收" />
+    <instrumentation android:name="com.xiaobai.core.MicDiagnostic"
+        android:targetPackage="com.xiaobai.core" android:label="麦克风统计诊断" />
+</manifest>

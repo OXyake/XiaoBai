@@ -1,0 +1,42 @@
+{
+  "code": 0,
+  "message": "0",
+  "ttl": 1,
+  "data": {
+    "bvid": "BV1r7411p7R4",
+    "aid": 86670567,
+    "videos": 1,
+    "tid": 130,
+    "tname": "音乐",
+    "copyright": 1,
+    "pic": "http://i0.hdslb.com/bfs/archive/d6d5176730f19c23e03d3304c7bd30041024d5d8.jpg",
+    "title": "【4K修复】周杰伦 - 青花瓷MV 2160P修复版 经典中国风",
+    "pubdate": 1581000000,
+    "ctime": 1581000000,
+    "desc": "周杰伦经典歌曲《青花瓷》超清修复",
+    "state": 0,
+    "duration": 242,
+    "cid": 321818216,
+    "owner": {
+      "mid": 293793435,
+      "name": "zyl2012_音乐无限",
+      "face": "http://i0.hdslb.com/bfs/face/example.jpg"
+    },
+    "pages": [
+      {
+        "cid": 321818216,
+        "page": 1,
+        "from": "vupload",
+        "part": "青花瓷",
+        "duration": 242,
+        "vid": "",
+        "weblink": "",
+        "dimension": {
+          "width": 3840,
+          "height": 2160,
+          "rotate": 0
+        }
+      }
+    ]
+  }
+}

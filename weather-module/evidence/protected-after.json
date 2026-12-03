@@ -1,0 +1,12 @@
+{
+  "offline-core/src/com/xiaobai/core/CoreService.java": {
+    "before": "899c327b867df025bc36b714bc6771c3934942db04462dfe26ecb4b17d1ebe18",
+    "current": "9cc8195eed880becc2fd95ccd8b4fa7e3917d1e4909700526e343d79b8e4f46e",
+    "unchanged": false
+  },
+  "offline-core/src/com/xiaobai/core/LocalRouter.java": {
+    "before": "aa583243491a18a4ede213904b1c01312c70ea74e5499e67f670abbc62e59109",
+    "current": "13241d29cc17b5cbc1acd540c94763c03e21957b8101580571769c333e84515a",
+    "unchanged": false
+  }
+}

@@ -1,0 +1,6 @@
+test_jdk21_inner_constructor_metadata_is_accepted_by_api19_d8 (test_build_snapshot.BuildSnapshotTests.test_jdk21_inner_constructor_metadata_is_accepted_by_api19_d8) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.267s
+
+OK

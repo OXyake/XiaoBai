@@ -1,0 +1,1 @@
+Actual host main smoke checks: capture 21 rejected with exit2 before input/native access; validate1 missing fixed device library aborted with exit1; no native load attempted.

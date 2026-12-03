@@ -1,0 +1,34 @@
+{
+  "patch": "navi-random-original-stream.patch",
+  "sha256": "93b15c6409db3c1b70039ad0837a0002075f963fc40dbbad0fdda0a5f9e8d10d",
+  "baseline": "pre-change working tree snapshot (source directory has no Git metadata)",
+  "git_apply_check": true,
+  "git_apply_whitespace_error": true,
+  "git_diff_check": true,
+  "applied_files_identical_to_working_tree": true,
+  "changed_files": [
+    "bili-music/REPORT.md",
+    "bili-music/src/com/xiaobai/bilimusic/BiliMusicContract.java",
+    "bili-music/src/com/xiaobai/bilimusic/MusicSourceRouter.java",
+    "bili-music/src/com/xiaobai/bilimusic/NavidromeMusicSource.java",
+    "bili-music/src/com/xiaobai/bilimusic/RandomMusicSource.java",
+    "bili-music/tests/NaviRandomHarness.java",
+    "bili-music/tests/fixtures/navidrome_random_response.json",
+    "bili-music/tests/run_tests.sh",
+    "bili-music/tests/test_bili_music.py",
+    "bili-music/tests/test_navi_random.py"
+  ],
+  "tests": {
+    "command": "bash bili-music/tests/run_tests.sh --host-only",
+    "tested_tree": "clean baseline checkout after applying patch",
+    "discovered": 32,
+    "passed": 31,
+    "skipped": 1,
+    "skip_reason": "APK build explicitly opt-in",
+    "exit_code": 0
+  },
+  "device_access": false,
+  "external_network_requests": false,
+  "apk_built": false,
+  "audio_decoding_verified": false
+}

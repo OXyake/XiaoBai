@@ -1,0 +1,36 @@
+{
+  "repeated": {
+    "rounds": 10,
+    "cases_per_round": 16,
+    "passed": 160,
+    "seconds": 26.538
+  },
+  "mutations": {
+    "decode-gates-capture": {
+      "caught": true,
+      "case": "capture_during_decode",
+      "assertion": "active ASR keeps the real capture/VAD gate open"
+    },
+    "discard-while-busy": {
+      "caught": true,
+      "case": "capture_during_decode",
+      "assertion": "second utterance traversed production capture and VAD"
+    },
+    "old-result-invalidates-new": {
+      "caught": true,
+      "case": "latest_pending",
+      "assertion": "next segment reached native decode"
+    },
+    "destroy-leaves-posted-busy": {
+      "caught": true,
+      "case": "destroy_posted",
+      "assertion": "destroy with posted completion releases both slots"
+    }
+  },
+  "source_sha256": {
+    "offline-core/src/com/xiaobai/core/CoreService.java": "65ab068bec38182f5ace4e2afe3b215a03182ed49b53c43eb6de29a6ef2978f5",
+    "offline-core/src/com/xiaobai/core/PcmVad.java": "b0f252e61aba2362ea11a3dac672c58b24021e1ae81ace85781de295a06dc5f4",
+    "tests/test_asr_capture.py": "9dadbaf47279578efc4fe152ab6d36df857f09143741b1f377475b068d76aa28",
+    "tests/java/asr-capture/AsrCaptureHarness.java": "0a9479ebcf62284939dde6a56e66d7051d5cd88d1da55fcc40381c97f59a90f7"
+  }
+}

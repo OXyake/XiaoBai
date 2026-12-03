@@ -1,0 +1,125 @@
+{
+  "audit": "head-interaction-path-vs-factory-protection",
+  "mode": "host-only, read-only, no ADB, no production source modification",
+  "gate": {
+    "service": "com.xiaobai.module.HARDWARE_V1",
+    "file": "hardware-module/src/com/xiaobai/hardware/LocalHardwareService.java",
+    "cue_whitelist": [
+      "gentle_sway",
+      "hold",
+      "turn_center",
+      "turn_left",
+      "turn_right"
+    ],
+    "face_check": "LocalProtocol.face()",
+    "oem_face_whitelist_15": [
+      101,
+      102,
+      104,
+      106,
+      118,
+      119,
+      120,
+      121,
+      135,
+      136,
+      137,
+      139,
+      140,
+      141,
+      1003
+    ]
+  },
+  "scenes": [
+    {
+      "state": 1,
+      "face": 141,
+      "face_module_valid": true,
+      "motion_cue": "hold",
+      "turn_action": "",
+      "visualizer": false
+    },
+    {
+      "state": 3,
+      "face": 104,
+      "face_module_valid": true,
+      "motion_cue": "gentle_sway",
+      "turn_action": "",
+      "visualizer": true
+    },
+    {
+      "state": 3,
+      "face": 104,
+      "face_module_valid": true,
+      "motion_cue": "gentle_sway",
+      "turn_action": "",
+      "visualizer": true
+    },
+    {
+      "state": 4,
+      "face": 102,
+      "face_module_valid": true,
+      "motion_cue": "hold",
+      "turn_action": "",
+      "visualizer": false
+    },
+    {
+      "state": 5,
+      "face": 104,
+      "face_module_valid": true,
+      "motion_cue": "gentle_sway",
+      "turn_action": "",
+      "visualizer": true
+    },
+    {
+      "state": 6,
+      "face": 101,
+      "face_module_valid": true,
+      "motion_cue": "turn_center",
+      "turn_action": "turn_center",
+      "visualizer": false
+    },
+    {
+      "state": 1,
+      "face": 141,
+      "face_module_valid": true,
+      "motion_cue": "hold",
+      "turn_action": "",
+      "visualizer": false
+    },
+    {
+      "state": 3,
+      "face": 137,
+      "face_module_valid": true,
+      "motion_cue": "gentle_sway",
+      "turn_action": "",
+      "visualizer": true
+    },
+    {
+      "state": 7,
+      "face": 102,
+      "face_module_valid": true,
+      "motion_cue": "turn_center",
+      "turn_action": "turn_center",
+      "visualizer": false
+    },
+    {
+      "state": 1,
+      "face": 141,
+      "face_module_valid": true,
+      "motion_cue": "hold",
+      "turn_action": "",
+      "visualizer": false
+    },
+    {
+      "state": 8,
+      "face": 120,
+      "face_module_valid": true,
+      "motion_cue": "turn_center",
+      "turn_action": "turn_center",
+      "visualizer": false
+    }
+  ],
+  "findings": [],
+  "status": "clean: all emitted cues pass the hardware gate"
+}

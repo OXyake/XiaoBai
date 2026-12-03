@@ -1,0 +1,77 @@
+[
+  {
+    "java": "AudioProfile.java",
+    "source_sha256": "6a26bcddf1a162ed34cdb5adc8a63a70137b4be1342313088949ac97eaf4ed61",
+    "compiled_equal": true
+  },
+  {
+    "java": "BootReceiver.java",
+    "source_sha256": "a77d26bb5a10176f99d4a149a421d30143089c094aefc239ec50ed634497802a",
+    "compiled_equal": true
+  },
+  {
+    "java": "DeviceSteward.java",
+    "source_sha256": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+    "compiled_equal": true
+  },
+  {
+    "java": "EarManager.java",
+    "source_sha256": "7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189",
+    "compiled_equal": true
+  },
+  {
+    "java": "EmotionPolicy.java",
+    "source_sha256": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+    "compiled_equal": true
+  },
+  {
+    "java": "EmotionReplies.java",
+    "source_sha256": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+    "compiled_equal": true
+  },
+  {
+    "java": "FactoryMoodIcon.java",
+    "source_sha256": "c9aab6f6734ce9321b2737c88d92cd502a1c31b874996da1c614a6339bd4bcd9",
+    "compiled_equal": true
+  },
+  {
+    "java": "HardwareMixer.java",
+    "source_sha256": "9b7cf0e5cd55540368144b91a4510ec5e5167744f227dca61082cfd2260db3ba",
+    "compiled_equal": true
+  },
+  {
+    "java": "MusicActivity.java",
+    "source_sha256": "5b858b9e3af0c9cc3ffb266c431b2dc9bb177e4a97ead2732a3d9df77d61a597",
+    "compiled_equal": true
+  },
+  {
+    "java": "OfflineTts.java",
+    "source_sha256": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+    "compiled_equal": true
+  },
+  {
+    "java": "PlayerService.java",
+    "source_sha256": "07a6e7226e708ce317228334d187128b6a6ba7325270221669ce19b8f9488ca9",
+    "compiled_equal": true
+  },
+  {
+    "java": "StandaloneBrain.java",
+    "source_sha256": "752ab04d1f9f124d974a312251a788388f79c08c7631131fb1b0492907cae225",
+    "compiled_equal": true
+  },
+  {
+    "java": "TouchReceiver.java",
+    "source_sha256": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+    "compiled_equal": true
+  },
+  {
+    "java": "VerifiedTls.java",
+    "source_sha256": "0e397dc1a23cfdeaec63bf6f94cd4597575b5eac2f0c2fc7e55f8dd69d1ab171",
+    "compiled_equal": true
+  },
+  {
+    "java": "VisualizerView.java",
+    "source_sha256": "33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954",
+    "compiled_equal": true
+  }
+]

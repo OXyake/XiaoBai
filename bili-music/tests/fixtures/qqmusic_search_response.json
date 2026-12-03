@@ -1,0 +1,61 @@
+{
+  "code": 0,
+  "data": {
+    "keyword": "青花瓷",
+    "priority": 0,
+    "qc": [],
+    "semantic": {
+      "curnum": 0,
+      "curpage": 1,
+      "list": [],
+      "totalnum": 0
+    },
+    "song": {
+      "curnum": 2,
+      "curpage": 1,
+      "list": [
+        {
+          "albumid": 33021,
+          "albummid": "002eFUFm2XYZ7z",
+          "albumname": "我很忙",
+          "albumname_hilight": "我很忙",
+          "alertid": 41,
+          "interval": 239,
+          "media_mid": "0015zR8B3gjJLl",
+          "singer": [
+            {
+              "id": 4558,
+              "mid": "0025NhlN2yWrP4",
+              "name": "周杰伦"
+            }
+          ],
+          "songid": 410316,
+          "songmid": "002qU5aY3Qu24y",
+          "songname": "青花瓷",
+          "songname_hilight": "<em>青花瓷</em>"
+        },
+        {
+          "albumid": 33022,
+          "albummid": "001yZolS2Su0vG",
+          "albumname": "叶惠美",
+          "albumname_hilight": "叶惠美",
+          "alertid": 41,
+          "interval": 269,
+          "media_mid": "003bTgTi4Aiym2",
+          "singer": [
+            {
+              "id": 4558,
+              "mid": "0025NhlN2yWrP4",
+              "name": "周杰伦"
+            }
+          ],
+          "songid": 410317,
+          "songmid": "003bTgTi4Aiym2",
+          "songname": "晴天",
+          "songname_hilight": "晴天"
+        }
+      ],
+      "totalnum": 2
+    }
+  }
+}

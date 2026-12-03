@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.voice" android:versionCode="4" android:versionName="1.3-stream-reclaim">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <permission android:name="com.xiaobai.permission.LOCAL_MODULE" android:protectionLevel="signature" />
+    <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application android:label="小哥 · 语音服务" android:allowBackup="false">
+        <service android:name=".VoiceService" android:exported="true"
+            android:permission="com.xiaobai.permission.LOCAL_MODULE">
+            <intent-filter>
+                <action android:name="com.xiaobai.module.VOICE_V1" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

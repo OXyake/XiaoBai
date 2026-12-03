@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.bilimusic"
+    android:versionCode="1"
+    android:versionName="1.0-bilimusic">
+
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+
+    <permission
+        android:name="com.xiaobai.permission.LOCAL_MODULE"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:label="小哥 · BiliMusic曲源"
+        android:allowBackup="false">
+
+        <service
+            android:name=".BiliMusicService"
+            android:exported="true"
+            android:permission="com.xiaobai.permission.LOCAL_MODULE">
+            <meta-data android:name="com.xiaobai.module.protocol" android:value="1" />
+            <intent-filter>
+                <action android:name="com.xiaobai.module.BILI_MUSIC_V1" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

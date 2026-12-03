@@ -1,0 +1,382 @@
+{
+  "boundary": "仅本地主机 JVM 严格替身；未使用 ADB、真实网络、JNI、声音/电机/混音器或生产写入",
+  "real_classes": [
+    "PlayerService",
+    "StandaloneBrain",
+    "OfflineTts",
+    "DeviceSteward",
+    "EmotionPolicy",
+    "EmotionReplies",
+    "TouchReceiver"
+  ],
+  "doubled_boundaries": [
+    "Android",
+    "EarManager",
+    "MediaPlayer",
+    "JNI/合成器",
+    "音频档位",
+    "URL",
+    "WebSocket"
+  ],
+  "source_and_test_sha256": {
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/PlayerService.java": "979956d579aa43cea77034b807725e5e2cd8103b9676929ec9498f9d9468a8c8",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/StandaloneBrain.java": "45d58d7408632c3d053a31d9f1631542c85fc8951b5364729436c83d16816c1b",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/OfflineTts.java": "c8305ec63d8e33be1e6b6c24788f81f9c56b76d5bfed395d696176b941d26ce8",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/DeviceSteward.java": "51f81407b98e791636bd0b633f8f971c9040f7c9688c141a145c331eba631cee",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionPolicy.java": "590b6aea5b29c9ef26bafd3177fe3686cd9287d95d1bb540165784a4700c830f",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EmotionReplies.java": "8a24fc8b985f8fb9135beb2b9eb454d1502c3d6846546f5779d8bbf654d5e3e1",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/TouchReceiver.java": "f20261957ece4305f8aa93422cdff1a485654d5976cd504a1dee81e8a7f17873",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/EarManager.java": "7748226b6ab7b6bc4af29ad531740f43979112867599621893d142fb5f9e1189",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/MusicActivity.java": "5b858b9e3af0c9cc3ffb266c431b2dc9bb177e4a97ead2732a3d9df77d61a597",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/VisualizerView.java": "33fd2dac02101f584767aa02d31675338defe1a58c16950494918983e8c46954",
+    "/root/work/xiaobai-ai/player/src/com/xiaobai/player/FactoryMoodIcon.java": "c9aab6f6734ce9321b2737c88d92cd502a1c31b874996da1c614a6339bd4bcd9",
+    "/root/work/xiaobai-ai/tests/test_companion_priority.py": "9b4037cf5df729defbe012519b807a1a72bb66505b3d59a878d476aec43589d2",
+    "/root/work/xiaobai-ai/tests/test_standalone_regressions.py": "d86490e22632a82a345fee3ce2fe4b4ef4293999881e31de21bd6e3671b22148",
+    "/root/work/xiaobai-ai/tests/test_manual_head_boundary.py": "2bfb88c4d868767ce64585e3ec977ac51cdbbd796789095dc30993abd6fdc48f",
+    "/root/work/xiaobai-ai/tests/test_offline_tts_regressions.py": "338c2d4678586fe18afbfa531b4fb23ff50938ba02ae3bcdad5479605cf3de3e",
+    "/root/work/xiaobai-ai/tests/test_qa_corpus.py": "b8bb8ea457b978a751a4a420b5a7f38dc8975c3be55598be880df993f6446d4b",
+    "/root/work/xiaobai-ai/tests/test_qa_routing.py": "71958e923c34ff1ade79474939f1a39488ce2840a4d5c7cb9b250c369c5ea9a0",
+    "/root/work/xiaobai-ai/tests/test_emotion_routing.py": "c259d2894789001fb7f8f7c1a42cd1e8275a6975e48f804e2aa0524e72f7ca3a",
+    "/root/work/xiaobai-ai/tests/test_player_companion.py": "d7bdd85fc967da82788d64aa99e3059675b056e7004648d47fdd2b2a1b0ee716",
+    "/root/work/xiaobai-ai/tests/test_music_emotion_ui.py": "dee457ea8380fe6c64c6df55cc82d3c9c53b7569f383d6905eeabf2af45d3baa",
+    "/root/work/xiaobai-ai/tests/test_emotion_policy.py": "a237b919c97d14bdcf58a94de7dd40a3b934290e3f1674ba722f8f23306ef6ad",
+    "/root/work/xiaobai-ai/tests/test_companion_boundaries.py": "6eebcd676edd9578d0d3e888cfb25ea1bd76d372c745934ff13c84f6277fff79",
+    "/root/work/xiaobai-ai/device/data/xiaobai-qa.json": "19bae1c9f8322ea238843ac6a00db8e29c36375d58f136f6d43fccb69621f872"
+  },
+  "production_changed_during_run": [
+    "/root/work/xiaobai-ai/tests/test_companion_boundaries.py"
+  ],
+  "corpus_rows": 320,
+  "corpus_aliases": 679,
+  "cases": [
+    {
+      "case": "old-llm-new-story",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "old-llm-new-story",
+          "passed": true,
+          "generation_before": 1,
+          "generation_after": 2,
+          "story_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+          "story_still_playing": true,
+          "late_native_text": "",
+          "request_count": 1
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/old-llm-new-story.log"
+    },
+    {
+      "case": "voice-conversation-hourly",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "voice-conversation-hourly",
+          "passed": true,
+          "brain_awake": true,
+          "wake_window_valid": true,
+          "service_conversation_active": true,
+          "hourly_inserted": false,
+          "actual_source": "file:///data/local/tmp/prompts/zaine.mp3"
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/voice-conversation-hourly.log"
+    },
+    {
+      "case": "explicit-conversation-control",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "explicit-conversation-control",
+          "passed": true,
+          "service_conversation_active": true,
+          "actual_source": ""
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/explicit-conversation-control.log"
+    },
+    {
+      "case": "known-story-title",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "known-story-title",
+          "passed": true,
+          "input": "公子小哥，我想听三只小猪",
+          "actual_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+          "actual_native_text": "",
+          "music_played": false,
+          "request_count": 0,
+          "request_urls": []
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/known-story-title.log"
+    },
+    {
+      "case": "unknown-qa-listen",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "unknown-qa-listen",
+          "passed": true,
+          "input": "公子小哥，听说树懒很慢，为什么树懒动作那么慢",
+          "actual_source": "",
+          "actual_native_text": "夹具：百科后备结果",
+          "music_played": false,
+          "request_count": 1,
+          "request_urls": [
+            "https://ai.newbee.bond/v1/chat/completions"
+          ]
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/unknown-qa-listen.log"
+    },
+    {
+      "case": "explicit-story-control",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "explicit-story-control",
+          "passed": true,
+          "actual_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+          "request_count": 0,
+          "motor_count": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/explicit-story-control.log"
+    },
+    {
+      "case": "explicit-music-over-mood",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "explicit-music-over-mood",
+          "passed": false,
+          "input": "公子小哥，我很难过，放首悲伤的歌",
+          "media_played": true,
+          "visible_activity_face": 0,
+          "request_count": 1,
+          "actual_source": "http://music.163.com/song/media/outer/url?id=11.mp3",
+          "motor_count": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/explicit-music-over-mood.log"
+    },
+    {
+      "case": "all-corpus-aliases",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "all-corpus-aliases",
+          "passed": true,
+          "rows": 320,
+          "aliases": 679,
+          "failures": 0,
+          "requests": 0,
+          "asr_connects": 0,
+          "motor_count": 0,
+          "misses": []
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/all-corpus-aliases.log"
+    },
+    {
+      "case": "daily-no-motor",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "daily-no-motor",
+          "passed": true,
+          "inputs": 17,
+          "motor_count": 0,
+          "requests": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/daily-no-motor.log"
+    },
+    {
+      "case": "tts-start-error",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "tts-start-error",
+          "passed": true,
+          "injected_error": 24006,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": true,
+          "actual_media_source": "file:///data/local/tmp/prompts/voice_unavailable.mp3",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/tts-start-error.log"
+    },
+    {
+      "case": "tts-completion-error",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "tts-completion-error",
+          "passed": false,
+          "injected_error": 24006,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": false,
+          "actual_media_source": "",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/tts-completion-error.log"
+    },
+    {
+      "case": "tts-timeout",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "tts-timeout",
+          "passed": false,
+          "injected_error": -2,
+          "state_released": true,
+          "is_tts": false,
+          "ear_playing": false,
+          "native_token": 0,
+          "failure_notice_dispatched": false,
+          "actual_media_source": "",
+          "restored_face": 136,
+          "native_text": "阳光里有许多颜色，空气分子更容易把较短波长的蓝光散射开，所以我们从各个方向看到蓝天。",
+          "echo_cooldown": true
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/tts-timeout.log"
+    },
+    {
+      "case": "unknown-qa-expression",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "unknown-qa-expression",
+          "passed": false,
+          "input": "公子小哥，为什么测试夹具甲乙丙不存在",
+          "policy_face": 136,
+          "restored_face": 104,
+          "request_count": 1
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/unknown-qa-expression.log"
+    },
+    {
+      "case": "legacy-audio-expression",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "legacy-audio-expression",
+          "passed": false,
+          "expected_completion_face": 135,
+          "actual_completion_face": 104,
+          "actual_source": "file:///data/local/tmp/prompts/test.mp3",
+          "motor_count": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/legacy-audio-expression.log"
+    },
+    {
+      "case": "doubletouch",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "doubletouch",
+          "passed": false,
+          "actual_source": "file:///data/local/tmp/prompts/zaine.mp3",
+          "expected_source": "file:///data/local/tmp/prompts/touch_double.mp3",
+          "touch_poster_fixture_requests": 2,
+          "motor_count": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/doubletouch.log"
+    },
+    {
+      "case": "voice-resume-preserves-player",
+      "returncode": 0,
+      "observations": [
+        {
+          "case": "voice-resume-preserves-player",
+          "passed": true,
+          "was_paused": true,
+          "story_resumed": true,
+          "media_busy": true,
+          "current_source": "file:///data/local/tmp/stories/story_sanzhixiaozhu.mp3",
+          "native_speaking": false
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/voice-resume-preserves-player.log"
+    },
+    {
+      "case": "legacy-presentation-boundary",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "legacy-presentation-boundary",
+          "passed": false,
+          "policy_accepts_100000": false,
+          "non_emotion_broadcast": false,
+          "motor_count": 1,
+          "emitted": [
+            "com.gowild.action.turn_center|-1"
+          ]
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/legacy-presentation-boundary.log"
+    },
+    {
+      "case": "tls-authentication",
+      "returncode": 1,
+      "observations": [
+        {
+          "case": "tls-authentication",
+          "passed": false,
+          "wrong_hostname_accepted": true,
+          "null_certificate_chain_accepted": true,
+          "trust_all_class_present": true,
+          "requests": 0
+        }
+      ],
+      "execution_error": "",
+      "log": "/root/.hermes/cache/scratch/xiaobai-intent-audit-current/tls-authentication.log"
+    }
+  ],
+  "failed_contracts": [
+    "explicit-music-over-mood",
+    "tts-completion-error",
+    "tts-timeout",
+    "unknown-qa-expression",
+    "legacy-audio-expression",
+    "doubletouch",
+    "legacy-presentation-boundary",
+    "tls-authentication"
+  ]
+}

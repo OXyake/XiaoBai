@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaobai.hardware" android:versionCode="23" android:versionName="0.18-stream-sync">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <permission android:name="com.xiaobai.permission.SHOW_PANEL" android:protectionLevel="signature" />
+    <application android:label="小哥 · 本地硬件接口" android:allowBackup="false">
+        <activity android:name=".SceneActivity" android:exported="true"
+            android:permission="com.xiaobai.permission.SHOW_PANEL" android:launchMode="singleTop"
+            android:screenOrientation="landscape" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+        <service android:name=".LocalHardwareService" android:exported="true"
+            android:permission="com.xiaobai.permission.LOCAL_MODULE">
+            <meta-data android:name="com.xiaobai.module.protocol" android:value="1" />
+            <intent-filter><action android:name="com.xiaobai.module.HARDWARE_V1" /></intent-filter>
+        </service>
+    </application>
+</manifest>

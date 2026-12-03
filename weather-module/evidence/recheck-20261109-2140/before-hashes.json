@@ -1,0 +1,15 @@
+{
+  "weather-module/HANDOFF.md": "b6f704ce86bc90e3be3212a581de9f85b21c88307618db8a19b29d7742946455",
+  "weather-module/build.py": "a6af39982ed0f81ac2f39506e5f290947b07ef127ffbf33c90ebd8cb81565fb8",
+  "weather-module/src/com/xiaobai/weather/WeatherCache.java": "42fee7fee024a9baf0ef1ecb23b6899dfedb47ad5f2baf204592c77e82054800",
+  "weather-module/src/com/xiaobai/weather/WeatherEngine.java": "a9759d260fc414510f5c064274147fe0628d73e75f20d054cfd97dde99ff2fc6",
+  "weather-module/src/com/xiaobai/weather/WeatherHttp.java": "836a4ab3b6f068d05a7ba08ffdc0660f034cc47c3854f16ebbce9f797a236abe",
+  "weather-module/src/com/xiaobai/weather/WeatherService.java": "012d0718c0c3a454344c0690fc6a771bafd1592f83e97e333d922416b3afef8d",
+  "weather-module/src/com/xiaobai/weather/WeatherTls.java": "22ec6275138a05c1927bdf8ccadc358484dcbfe7108f15c3d07cff61db091c03",
+  "weather-module/tests/BoundaryHarness.java": "7a79432d7596c9eb3f7e2219fcc3447ad3c692e52517a7b12202dd45561bf4cd",
+  "weather-module/tests/WeatherHarness.java": "190f054a92684d1af52bbf6abb4af51cddbde130f4bf80b0a2d1f21f4f8a3565",
+  "weather-module/tests/live_host.py": "39decfaaa36d2ee89ed443438bc2e33a136d1365751cf0531eafee0adbccfee6",
+  "weather-module/tests/test_weather_boundary.py": "83474cb1cb95128a620b28a918d52b30196ee9b6ea41cdacab8293531faaab7e",
+  "weather-module/tests/test_weather_engine.py": "e7027b7b2363c84dcfe2bc85340b88d768b888628811c20bda095194bca655e1",
+  "weather-module/tests/test_weather_tls.py": "14ae8ab79448140e25f64e1ad94fda2853682508f62833854b7847d5849f1e4a"
+}

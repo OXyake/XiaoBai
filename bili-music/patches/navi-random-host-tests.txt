@@ -1,0 +1,58 @@
+test_01_search_parsing (test_bili_music.BiliMusicUnitTests.test_01_search_parsing)
+Verify Bilibili search JSON parsing, HTML tag stripping, and duration conversion. ... ok
+test_02_dash_stream_extraction (test_bili_music.BiliMusicUnitTests.test_02_dash_stream_extraction)
+Verify DASH audio stream selection prefers the lowest-bandwidth AAC (decodable-first). ... ok
+test_03_audio_zone_resolution (test_bili_music.BiliMusicUnitTests.test_03_audio_zone_resolution)
+Verify audio zone sid resolution and CDN audio URL extraction. ... ok
+test_04_anti_hotlinking_headers (test_bili_music.BiliMusicUnitTests.test_04_anti_hotlinking_headers)
+Verify User-Agent and Referer (https://www.bilibili.com) are constructed correctly. ... ok
+test_05_interaction_lifecycle (test_bili_music.BiliMusicUnitTests.test_05_interaction_lifecycle)
+Verify facial expressions (104, 137, 102, 101, 120) and motion cues (gentle_sway, turn_center). ... ok
+test_06_stream_proxy_url (test_bili_music.BiliMusicUnitTests.test_06_stream_proxy_url)
+Verify local streaming proxy binds to 127.0.0.1 and generates proxy URLs. ... ok
+test_07_error_degradation (test_bili_music.BiliMusicUnitTests.test_07_error_degradation)
+Verify robust error degradation for empty, malformed, or error responses. ... ok
+test_08_tls_factory (test_bili_music.BiliMusicUnitTests.test_08_tls_factory)
+Verify BiliTls initializes modern SSLSocketFactory and trust manager with CA roots. ... ok
+test_09_apk_build_and_dex_verification (test_bili_music.BiliMusicUnitTests.test_09_apk_build_and_dex_verification)
+Verify build script, DEX 035 header, and v1/v2 signature verification. ... skipped 'APK build is opt-in; run tests/run_tests.sh --with-apk'
+test_10_navidrome_source_parsing (test_bili_music.BiliMusicUnitTests.test_10_navidrome_source_parsing)
+Verify Navidrome Subsonic 1.16.1 search response parsing, cover art and stream URLs. ... ok
+test_11_navidrome_auth_token (test_bili_music.BiliMusicUnitTests.test_11_navidrome_auth_token)
+Verify Subsonic token = md5(password + salt) and URL parameter construction. ... ok
+test_12_netease_source_parsing (test_bili_music.BiliMusicUnitTests.test_12_netease_source_parsing)
+Verify NetEase Cloud Music search parsing, artist join, and outer media stream URL. ... ok
+test_13_qqmusic_source_parsing (test_bili_music.BiliMusicUnitTests.test_13_qqmusic_source_parsing)
+Verify QQ Music search parsing, JSONP stripping, and C400 stream URL. ... ok
+test_14_local_source_cache (test_bili_music.BiliMusicUnitTests.test_14_local_source_cache)
+Verify Priority 1 local music file scanning and LRU memory cache lookup. ... ok
+test_15_waterfall_priority_fallback (test_bili_music.BiliMusicUnitTests.test_15_waterfall_priority_fallback)
+Verify strict priority waterfall: Local -> Bili -> Navidrome -> NetEase -> QQ Music. ... ok
+test_16_credential_security (test_bili_music.BiliMusicUnitTests.test_16_credential_security)
+Verify Navidrome credentials are never hardcoded and loaded dynamically from config. ... ok
+test_17_proxy_routing_policy (test_bili_music.BiliMusicUnitTests.test_17_proxy_routing_policy)
+Verify only Bilibili streams require loopback proxy, other sources direct play. ... ok
+test_18_navidrome_candidate_ranking (test_bili_music.BiliMusicUnitTests.test_18_navidrome_candidate_ranking)
+Verify Navidrome candidate ranking: exact title match beats fuzzy server ... ok
+test_19_decodable_audio_selection (test_bili_music.BiliMusicUnitTests.test_19_decodable_audio_selection)
+The extractor must pick a decodable stream: lowest-bandwidth AAC, ... ok
+test_hardware_gate_cue_whitelist_pinned (test_head_path_gate.HeadPathGateAudit.test_hardware_gate_cue_whitelist_pinned)
+The gate is the factory-protection boundary: any widening must be noticed here. ... ok
+test_module_emitted_faces_within_oem_whitelist (test_head_path_gate.HeadPathGateAudit.test_module_emitted_faces_within_oem_whitelist) ... ok
+test_safety_critical_cues_pass_gate (test_head_path_gate.HeadPathGateAudit.test_safety_critical_cues_pass_gate)
+Complete/stop/error must always be able to return the head to center; ... ok
+test_write_audit_evidence (test_head_path_gate.HeadPathGateAudit.test_write_audit_evidence) ... ok
+test_binder_random_success_and_failure (test_navi_random.NaviRandomTests.test_binder_random_success_and_failure) ... ok
+test_immutable_and_invalid_provider_results (test_navi_random.NaviRandomTests.test_immutable_and_invalid_provider_results) ... ok
+test_intent_random_path (test_navi_random.NaviRandomTests.test_intent_random_path) ... ok
+test_original_streams_for_search_and_random (test_navi_random.NaviRandomTests.test_original_streams_for_search_and_random) ... ok
+test_random_endpoint_auth_and_limits (test_navi_random.NaviRandomTests.test_random_endpoint_auth_and_limits) ... ok
+test_random_response_shapes_and_invalid_rows (test_navi_random.NaviRandomTests.test_random_response_shapes_and_invalid_rows) ... ok
+test_source_isolation_and_existing_title_routing (test_navi_random.NaviRandomTests.test_source_isolation_and_existing_title_routing) ... ok
+test_binder_source_story_and_stream_routing (test_service_routing.ServiceRoutingTests.test_binder_source_story_and_stream_routing) ... ok
+test_source_specified_intent_is_handled (test_service_routing.ServiceRoutingTests.test_source_specified_intent_is_handled) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 11.912s
+
+OK (skipped=1)

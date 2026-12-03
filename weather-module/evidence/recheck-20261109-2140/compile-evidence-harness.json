@@ -1,0 +1,20 @@
+{
+  "command": [
+    "javac",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/root/work/xiaobai-ai/weather-module/evidence/recheck-20261109-2140/final-classes:/root/work/xiaobai-ai/weather-module/tests/lib/android-json-0.0.20131108.vaadin1.jar",
+    "-d",
+    "/root/work/xiaobai-ai/weather-module/evidence/recheck-20261109-2140/final-classes",
+    "/root/work/xiaobai-ai/weather-module/tests/LiveEvidenceHarness.java",
+    "/root/work/xiaobai-ai/weather-module/tests/WeatherDatesProbe.java"
+  ],
+  "cwd": "/root/work/xiaobai-ai",
+  "began": "2026-11-09T13:46:54.372843+00:00",
+  "ended": "2026-11-09T13:46:56.160783+00:00",
+  "elapsed_seconds": 1.788,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}

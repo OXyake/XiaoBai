@@ -1,0 +1,15 @@
+{
+  "command": [
+    "java",
+    "-cp",
+    "/root/work/xiaobai-ai/weather-module/evidence/recheck-20261109-2140/final-classes:/root/work/xiaobai-ai/weather-module/tests/lib/android-json-0.0.20131108.vaadin1.jar",
+    "WeatherDatesProbe"
+  ],
+  "cwd": "/root/work/xiaobai-ai",
+  "began": "2026-11-09T13:46:56.161124+00:00",
+  "ended": "2026-11-09T13:46:56.416174+00:00",
+  "elapsed_seconds": 0.255,
+  "returncode": 0,
+  "stdout": "{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"offset=7,days=7\",\"text\":\"下周天气\",\"observed\":\"offset=13,days=1\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"offset=0,days=7\",\"text\":\"未来一周天气\",\"observed\":\"offset=6,days=7\"}\n{\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"range_error\",\"text\":\"未来17天天气\",\"observed\":\"error:date_out_of_range\"}\n{\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"range_error\",\"text\":\"未来100天天气\",\"observed\":\"error:date_out_of_range\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"range_error\",\"text\":\"未来二十一天天气\",\"observed\":\"offset=0,days=1\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"offset=1,days=2\",\"text\":\"明天到后天天气\",\"observed\":\"offset=2,days=1\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"unsupported_date\",\"text\":\"下个月天气\",\"observed\":\"offset=0,days=1\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"offset=13,days=1\",\"text\":\"下周日天气\",\"observed\":\"offset=13,days=1\"}\n{\"date\":null,\"timezone\":\"Asia\\/Shanghai\",\"now_ms\":1794182400000,\"expected_contract\":\"offset=12,days=2\",\"text\":\"下周末天气\",\"observed\":\"offset=12,days=2\"}\n",
+  "stderr": ""
+}

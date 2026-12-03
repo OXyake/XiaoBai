@@ -1,0 +1,21 @@
+{
+  "weather-module/HANDOFF.md": "c4b0284ee573634031db6da1dd2573182346cb0de4b640f786fcb0bba2bf5eb1",
+  "weather-module/RECHECK.md": "a41e6a76a12e10ed61097e333a12ba95a2390f739ff678edae0e1f1cf807ff43",
+  "weather-module/build.py": "a6af39982ed0f81ac2f39506e5f290947b07ef127ffbf33c90ebd8cb81565fb8",
+  "weather-module/src/com/xiaobai/weather/WeatherCache.java": "42fee7fee024a9baf0ef1ecb23b6899dfedb47ad5f2baf204592c77e82054800",
+  "weather-module/src/com/xiaobai/weather/WeatherEngine.java": "6017c74430062640c4b3c2637b59b91b5920d611ebe635abc3a29e058337dba5",
+  "weather-module/src/com/xiaobai/weather/WeatherHttp.java": "836a4ab3b6f068d05a7ba08ffdc0660f034cc47c3854f16ebbce9f797a236abe",
+  "weather-module/src/com/xiaobai/weather/WeatherService.java": "012d0718c0c3a454344c0690fc6a771bafd1592f83e97e333d922416b3afef8d",
+  "weather-module/src/com/xiaobai/weather/WeatherTls.java": "22ec6275138a05c1927bdf8ccadc358484dcbfe7108f15c3d07cff61db091c03",
+  "weather-module/tests/BoundaryHarness.java": "7a79432d7596c9eb3f7e2219fcc3447ad3c692e52517a7b12202dd45561bf4cd",
+  "weather-module/tests/LiveEvidenceHarness.java": "dae7871817ac193e51c31ed92b79538aec604dc35ebfe0f5dac67702604dab71",
+  "weather-module/tests/WeatherDatesProbe.java": "9770aae6d680681f10fd9d85166fa0f87478ccf11cce77a9500b5e30723e9531",
+  "weather-module/tests/WeatherEdgeHarness.java": "33f7d287ea2048c5f57a6e6939ed03acffe899fb3b317b85866a0e4045e9f160",
+  "weather-module/tests/WeatherHarness.java": "190f054a92684d1af52bbf6abb4af51cddbde130f4bf80b0a2d1f21f4f8a3565",
+  "weather-module/tests/live_evidence.py": "0f4cceb8ff45986383e42f9ac081864bc6aa6d719766f0b74a42858958884829",
+  "weather-module/tests/live_host.py": "39decfaaa36d2ee89ed443438bc2e33a136d1365751cf0531eafee0adbccfee6",
+  "weather-module/tests/test_weather_boundary.py": "83474cb1cb95128a620b28a918d52b30196ee9b6ea41cdacab8293531faaab7e",
+  "weather-module/tests/test_weather_edges.py": "2ac2b1651708ae059e232ff2eaaf9cef2272adbd4a793e610ee382873c07c721",
+  "weather-module/tests/test_weather_engine.py": "e7027b7b2363c84dcfe2bc85340b88d768b888628811c20bda095194bca655e1",
+  "weather-module/tests/test_weather_tls.py": "14ae8ab79448140e25f64e1ad94fda2853682508f62833854b7847d5849f1e4a"
+}

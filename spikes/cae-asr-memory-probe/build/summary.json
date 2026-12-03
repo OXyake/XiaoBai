@@ -1,0 +1,9 @@
+{
+  "host_tests": "PASS",
+  "forbidden_interfaces": "PASS (new executable DEX only)",
+  "min_api": 19,
+  "dex_version": "035",
+  "artifact_sha256": "c156eaa234e3f3e4b9c117869121f4decce3ec734bf02d9dc49a8e2957190579",
+  "artifact_bytes": 22660,
+  "device_tested": false
+}

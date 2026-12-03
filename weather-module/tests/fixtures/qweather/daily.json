@@ -1,0 +1,822 @@
+{
+  "metadata": {
+    "tag": "d3b322c0bcd3a007d8177956b58532fc0729efb10f2e7b8322579bab24226eb7",
+    "attributions": [
+      "https://developer.qweather.com/attribution.html"
+    ]
+  },
+  "days": [
+    {
+      "forecastStartTime": "2026-11-10T00:00+08:00",
+      "forecastEndTime": "2026-11-11T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-10T06:16+08:00",
+        "sunset": "2026-11-10T16:58+08:00",
+        "astronomicalDawn": "2026-11-10T04:53+08:00",
+        "nauticalDawn": "2026-11-10T05:22+08:00",
+        "civilDawn": "2026-11-10T05:51+08:00",
+        "astronomicalDusk": "2026-11-10T18:21+08:00",
+        "nauticalDusk": "2026-11-10T17:53+08:00",
+        "civilDusk": "2026-11-10T17:24+08:00",
+        "solarNoon": "2026-11-10T11:38+08:00",
+        "solarMidnight": "2026-11-10T23:38+08:00",
+        "moonrise": "2026-11-10T07:06+08:00",
+        "moonset": "2026-11-10T17:17+08:00",
+        "moonTransit": "2026-11-10T12:13+08:00",
+        "moonUnderfoot": null,
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 13.86,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 6.69,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 10.12,
+        "unit": "°C"
+      },
+      "uvIndexMax": 4,
+      "daytime": {
+        "forecastStartTime": "2026-11-10T07:00+08:00",
+        "forecastEndTime": "2026-11-10T19:00+08:00",
+        "condition": {
+          "text": "晴间多云",
+          "code": "103"
+        },
+        "temperatureMax": {
+          "value": 13.86,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 6.7,
+          "unit": "°C"
+        },
+        "humidity": 0.6,
+        "wind": {
+          "direction": {
+            "degree": 338,
+            "compass": "nnw"
+          },
+          "speed": {
+            "value": 2.24,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 8.73,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0,
+          "type": "none"
+        },
+        "cloudCover": 0.49
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-10T19:00+08:00",
+        "forecastEndTime": "2026-11-11T07:00+08:00",
+        "condition": {
+          "text": "多云",
+          "code": "101"
+        },
+        "temperatureMax": {
+          "value": 12,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 8.9,
+          "unit": "°C"
+        },
+        "humidity": 0.68,
+        "wind": {
+          "direction": {
+            "degree": 318,
+            "compass": "nw"
+          },
+          "speed": {
+            "value": 2.1,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 4.17,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0,
+          "type": "none"
+        },
+        "cloudCover": 0.72
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-11T00:00+08:00",
+      "forecastEndTime": "2026-11-12T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-11T06:17+08:00",
+        "sunset": "2026-11-11T16:58+08:00",
+        "astronomicalDawn": "2026-11-11T04:54+08:00",
+        "nauticalDawn": "2026-11-11T05:23+08:00",
+        "civilDawn": "2026-11-11T05:52+08:00",
+        "astronomicalDusk": "2026-11-11T18:21+08:00",
+        "nauticalDusk": "2026-11-11T17:52+08:00",
+        "civilDusk": "2026-11-11T17:23+08:00",
+        "solarNoon": "2026-11-11T11:38+08:00",
+        "solarMidnight": "2026-11-11T23:38+08:00",
+        "moonrise": "2026-11-11T08:04+08:00",
+        "moonset": "2026-11-11T18:02+08:00",
+        "moonTransit": "2026-11-11T13:04+08:00",
+        "moonUnderfoot": "2026-11-11T00:39+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 17.97,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 8.9,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 13.73,
+        "unit": "°C"
+      },
+      "uvIndexMax": 4,
+      "daytime": {
+        "forecastStartTime": "2026-11-11T07:00+08:00",
+        "forecastEndTime": "2026-11-11T19:00+08:00",
+        "condition": {
+          "text": "晴间多云",
+          "code": "103"
+        },
+        "temperatureMax": {
+          "value": 17.97,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 9.95,
+          "unit": "°C"
+        },
+        "humidity": 0.63,
+        "wind": {
+          "direction": {
+            "degree": 87,
+            "compass": "e"
+          },
+          "speed": {
+            "value": 1.55,
+            "unit": "m/s"
+          },
+          "scale": 1
+        },
+        "windGustMax": {
+          "value": 6.28,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0,
+          "type": "none"
+        },
+        "cloudCover": 0.38
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-11T19:00+08:00",
+        "forecastEndTime": "2026-11-12T07:00+08:00",
+        "condition": {
+          "text": "少云",
+          "code": "102"
+        },
+        "temperatureMax": {
+          "value": 15.46,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 13.41,
+          "unit": "°C"
+        },
+        "humidity": 0.78,
+        "wind": {
+          "direction": {
+            "degree": 115,
+            "compass": "ese"
+          },
+          "speed": {
+            "value": 2.14,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 4.08,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0,
+          "type": "none"
+        },
+        "cloudCover": 0.15
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-12T00:00+08:00",
+      "forecastEndTime": "2026-11-13T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-12T06:18+08:00",
+        "sunset": "2026-11-12T16:57+08:00",
+        "astronomicalDawn": "2026-11-12T04:55+08:00",
+        "nauticalDawn": "2026-11-12T05:23+08:00",
+        "civilDawn": "2026-11-12T05:52+08:00",
+        "astronomicalDusk": "2026-11-12T18:20+08:00",
+        "nauticalDusk": "2026-11-12T17:52+08:00",
+        "civilDusk": "2026-11-12T17:23+08:00",
+        "solarNoon": "2026-11-12T11:38+08:00",
+        "solarMidnight": "2026-11-12T23:38+08:00",
+        "moonrise": "2026-11-12T09:00+08:00",
+        "moonset": "2026-11-12T18:51+08:00",
+        "moonTransit": "2026-11-12T13:56+08:00",
+        "moonUnderfoot": "2026-11-12T01:30+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 20.78,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 13.41,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 17.03,
+        "unit": "°C"
+      },
+      "uvIndexMax": 4,
+      "daytime": {
+        "forecastStartTime": "2026-11-12T07:00+08:00",
+        "forecastEndTime": "2026-11-12T19:00+08:00",
+        "condition": {
+          "text": "多云",
+          "code": "101"
+        },
+        "temperatureMax": {
+          "value": 20.78,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 15.14,
+          "unit": "°C"
+        },
+        "humidity": 0.68,
+        "wind": {
+          "direction": {
+            "degree": 176,
+            "compass": "s"
+          },
+          "speed": {
+            "value": 2.12,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 7.55,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.4,
+          "type": "none"
+        },
+        "cloudCover": 0.8
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-12T19:00+08:00",
+        "forecastEndTime": "2026-11-13T07:00+08:00",
+        "condition": {
+          "text": "小雨",
+          "code": "305"
+        },
+        "temperatureMax": {
+          "value": 18.53,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 15.54,
+          "unit": "°C"
+        },
+        "humidity": 0.8,
+        "wind": {
+          "direction": {
+            "degree": 308,
+            "compass": "nw"
+          },
+          "speed": {
+            "value": 0.65,
+            "unit": "m/s"
+          },
+          "scale": 1
+        },
+        "windGustMax": {
+          "value": 4.14,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 4.14,
+            "unit": "mm"
+          },
+          "probability": 0.42,
+          "type": "rain"
+        },
+        "cloudCover": 0.88
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-13T00:00+08:00",
+      "forecastEndTime": "2026-11-14T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-13T06:19+08:00",
+        "sunset": "2026-11-13T16:57+08:00",
+        "astronomicalDawn": "2026-11-13T04:55+08:00",
+        "nauticalDawn": "2026-11-13T05:24+08:00",
+        "civilDawn": "2026-11-13T05:53+08:00",
+        "astronomicalDusk": "2026-11-13T18:20+08:00",
+        "nauticalDusk": "2026-11-13T17:51+08:00",
+        "civilDusk": "2026-11-13T17:22+08:00",
+        "solarNoon": "2026-11-13T11:38+08:00",
+        "solarMidnight": "2026-11-13T23:38+08:00",
+        "moonrise": "2026-11-13T09:50+08:00",
+        "moonset": "2026-11-13T19:45+08:00",
+        "moonTransit": "2026-11-13T14:47+08:00",
+        "moonUnderfoot": "2026-11-13T02:21+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 19.6,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 14.79,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 16.87,
+        "unit": "°C"
+      },
+      "uvIndexMax": 1,
+      "daytime": {
+        "forecastStartTime": "2026-11-13T07:00+08:00",
+        "forecastEndTime": "2026-11-13T19:00+08:00",
+        "condition": {
+          "text": "小雨",
+          "code": "305"
+        },
+        "temperatureMax": {
+          "value": 19.6,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 14.79,
+          "unit": "°C"
+        },
+        "humidity": 0.88,
+        "wind": {
+          "direction": {
+            "degree": 72,
+            "compass": "ene"
+          },
+          "speed": {
+            "value": 1.16,
+            "unit": "m/s"
+          },
+          "scale": 1
+        },
+        "windGustMax": {
+          "value": 4.01,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0.37,
+            "unit": "mm"
+          },
+          "probability": 0.7,
+          "type": "rain"
+        },
+        "cloudCover": 0.94
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-13T19:00+08:00",
+        "forecastEndTime": "2026-11-14T07:00+08:00",
+        "condition": {
+          "text": "多云",
+          "code": "101"
+        },
+        "temperatureMax": {
+          "value": 17.29,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 16.69,
+          "unit": "°C"
+        },
+        "humidity": 0.96,
+        "wind": {
+          "direction": {
+            "degree": 89,
+            "compass": "e"
+          },
+          "speed": {
+            "value": 1.22,
+            "unit": "m/s"
+          },
+          "scale": 1
+        },
+        "windGustMax": {
+          "value": 3.15,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0.07,
+            "unit": "mm"
+          },
+          "probability": 0.8,
+          "type": "rain"
+        },
+        "cloudCover": 0.74
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-14T00:00+08:00",
+      "forecastEndTime": "2026-11-15T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-14T06:20+08:00",
+        "sunset": "2026-11-14T16:56+08:00",
+        "astronomicalDawn": "2026-11-14T04:56+08:00",
+        "nauticalDawn": "2026-11-14T05:25+08:00",
+        "civilDawn": "2026-11-14T05:54+08:00",
+        "astronomicalDusk": "2026-11-14T18:20+08:00",
+        "nauticalDusk": "2026-11-14T17:51+08:00",
+        "civilDusk": "2026-11-14T17:22+08:00",
+        "solarNoon": "2026-11-14T11:38+08:00",
+        "solarMidnight": "2026-11-14T23:38+08:00",
+        "moonrise": "2026-11-14T10:36+08:00",
+        "moonset": "2026-11-14T20:41+08:00",
+        "moonTransit": "2026-11-14T15:37+08:00",
+        "moonUnderfoot": "2026-11-14T03:12+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 20.9,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 16.51,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 18.36,
+        "unit": "°C"
+      },
+      "uvIndexMax": 0,
+      "daytime": {
+        "forecastStartTime": "2026-11-14T07:00+08:00",
+        "forecastEndTime": "2026-11-14T19:00+08:00",
+        "condition": {
+          "text": "小雨",
+          "code": "305"
+        },
+        "temperatureMax": {
+          "value": 20.9,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 17.35,
+          "unit": "°C"
+        },
+        "humidity": 0.9,
+        "wind": {
+          "direction": {
+            "degree": null,
+            "compass": "vrb"
+          },
+          "speed": {
+            "value": 0.74,
+            "unit": "m/s"
+          },
+          "scale": 1
+        },
+        "windGustMax": {
+          "value": 5.31,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 3.56,
+            "unit": "mm"
+          },
+          "probability": 0.87,
+          "type": "rain"
+        },
+        "cloudCover": 0.92
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-14T19:00+08:00",
+        "forecastEndTime": "2026-11-15T07:00+08:00",
+        "condition": {
+          "text": "晴间多云",
+          "code": "103"
+        },
+        "temperatureMax": {
+          "value": 17.94,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 14.47,
+          "unit": "°C"
+        },
+        "humidity": 0.95,
+        "wind": {
+          "direction": {
+            "degree": 5,
+            "compass": "n"
+          },
+          "speed": {
+            "value": 2.08,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 5.51,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.5,
+          "type": "none"
+        },
+        "cloudCover": 0.38
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-15T00:00+08:00",
+      "forecastEndTime": "2026-11-16T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-15T06:21+08:00",
+        "sunset": "2026-11-15T16:56+08:00",
+        "astronomicalDawn": "2026-11-15T04:57+08:00",
+        "nauticalDawn": "2026-11-15T05:26+08:00",
+        "civilDawn": "2026-11-15T05:55+08:00",
+        "astronomicalDusk": "2026-11-15T18:19+08:00",
+        "nauticalDusk": "2026-11-15T17:50+08:00",
+        "civilDusk": "2026-11-15T17:21+08:00",
+        "solarNoon": "2026-11-15T11:38+08:00",
+        "solarMidnight": "2026-11-15T23:38+08:00",
+        "moonrise": "2026-11-15T11:15+08:00",
+        "moonset": "2026-11-15T21:38+08:00",
+        "moonTransit": "2026-11-15T16:25+08:00",
+        "moonUnderfoot": "2026-11-15T04:01+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 19.88,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 13.92,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 16.62,
+        "unit": "°C"
+      },
+      "uvIndexMax": 4,
+      "daytime": {
+        "forecastStartTime": "2026-11-15T07:00+08:00",
+        "forecastEndTime": "2026-11-15T19:00+08:00",
+        "condition": {
+          "text": "多云",
+          "code": "101"
+        },
+        "temperatureMax": {
+          "value": 19.88,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 14.96,
+          "unit": "°C"
+        },
+        "humidity": 0.77,
+        "wind": {
+          "direction": {
+            "degree": 0,
+            "compass": "n"
+          },
+          "speed": {
+            "value": 2.34,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 7.26,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.23,
+          "type": "none"
+        },
+        "cloudCover": 0.64
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-15T19:00+08:00",
+        "forecastEndTime": "2026-11-16T07:00+08:00",
+        "condition": {
+          "text": "晴间多云",
+          "code": "103"
+        },
+        "temperatureMax": {
+          "value": 16.64,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 13.66,
+          "unit": "°C"
+        },
+        "humidity": 0.78,
+        "wind": {
+          "direction": {
+            "degree": 22,
+            "compass": "nne"
+          },
+          "speed": {
+            "value": 2.17,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 5.64,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.27,
+          "type": "none"
+        },
+        "cloudCover": 0.43
+      }
+    },
+    {
+      "forecastStartTime": "2026-11-16T00:00+08:00",
+      "forecastEndTime": "2026-11-17T00:00+08:00",
+      "astro": {
+        "sunrise": "2026-11-16T06:21+08:00",
+        "sunset": "2026-11-16T16:55+08:00",
+        "astronomicalDawn": "2026-11-16T04:58+08:00",
+        "nauticalDawn": "2026-11-16T05:26+08:00",
+        "civilDawn": "2026-11-16T05:56+08:00",
+        "astronomicalDusk": "2026-11-16T18:19+08:00",
+        "nauticalDusk": "2026-11-16T17:50+08:00",
+        "civilDusk": "2026-11-16T17:21+08:00",
+        "solarNoon": "2026-11-16T11:38+08:00",
+        "solarMidnight": "2026-11-16T23:38+08:00",
+        "moonrise": "2026-11-16T11:50+08:00",
+        "moonset": "2026-11-16T22:36+08:00",
+        "moonTransit": "2026-11-16T17:10+08:00",
+        "moonUnderfoot": "2026-11-16T04:48+08:00",
+        "moonPhase": "waxing-crescent"
+      },
+      "temperatureMax": {
+        "value": 18.67,
+        "unit": "°C"
+      },
+      "temperatureMin": {
+        "value": 13.66,
+        "unit": "°C"
+      },
+      "temperatureAvg": {
+        "value": 16.5,
+        "unit": "°C"
+      },
+      "uvIndexMax": 2,
+      "daytime": {
+        "forecastStartTime": "2026-11-16T07:00+08:00",
+        "forecastEndTime": "2026-11-16T19:00+08:00",
+        "condition": {
+          "text": "阴",
+          "code": "104"
+        },
+        "temperatureMax": {
+          "value": 18.67,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 16.54,
+          "unit": "°C"
+        },
+        "humidity": 0.59,
+        "wind": {
+          "direction": {
+            "degree": 36,
+            "compass": "ne"
+          },
+          "speed": {
+            "value": 2.45,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 3.8,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.33,
+          "type": "none"
+        },
+        "cloudCover": 0.98
+      },
+      "nighttime": {
+        "forecastStartTime": "2026-11-16T19:00+08:00",
+        "forecastEndTime": "2026-11-17T07:00+08:00",
+        "condition": {
+          "text": "多云",
+          "code": "101"
+        },
+        "temperatureMax": {
+          "value": 17.17,
+          "unit": "°C"
+        },
+        "temperatureMin": {
+          "value": 15.02,
+          "unit": "°C"
+        },
+        "humidity": 0.74,
+        "wind": {
+          "direction": {
+            "degree": 342,
+            "compass": "nnw"
+          },
+          "speed": {
+            "value": 2.57,
+            "unit": "m/s"
+          },
+          "scale": 2
+        },
+        "windGustMax": {
+          "value": 5.37,
+          "unit": "m/s"
+        },
+        "precipitation": {
+          "amount": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "probability": 0.53,
+          "type": "none"
+        },
+        "cloudCover": 0.74
+      }
+    }
+  ]
+}

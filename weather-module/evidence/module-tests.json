@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "module-api/tests",
+    "-v"
+  ],
+  "returncode": 0,
+  "timestamp": "2026-11-09T13:02:11.997231+00:00",
+  "stdout": "",
+  "stderr": "test_discovered_signature_protected_audio_provider_compiles_api19_dex035 (test_android_modules.AndroidModuleTests.test_discovered_signature_protected_audio_provider_compiles_api19_dex035) ... ok\ntest_hardware_provider_compiles_api19_dex035 (test_android_modules.AndroidModuleTests.test_hardware_provider_compiles_api19_dex035) ... ok\ntest_cancel_queue_death_cleanup_and_fd_ownership (test_binder_boundary.BinderBoundaryTests.test_cancel_queue_death_cleanup_and_fd_ownership) ... ok\ntest_core_delegates_playback_and_hardware_without_implementation_binding (test_core_modules.CoreModuleTests.test_core_delegates_playback_and_hardware_without_implementation_binding) ... ok\ntest_hardware_provider_has_internal_display_and_no_motor_or_network_entry (test_core_modules.CoreModuleTests.test_hardware_provider_has_internal_display_and_no_motor_or_network_entry) ... ok\ntest_session_ordering_and_shared_scene_lifecycle (test_local_contract.LocalContractTests.test_session_ordering_and_shared_scene_lifecycle) ... ok\ntest_real_playback_events_controls_errors_and_stale_callbacks (test_playback_adapter.PlaybackAdapterTests.test_real_playback_events_controls_errors_and_stale_callbacks) ... ok\ntest_provider_source_change_after_compile_keeps_snapshot_digest (test_provider_packaging.ProviderPackagingTests.test_provider_source_change_after_compile_keeps_snapshot_digest) ... skipped 'opt-in real APK build'\ntest_two_providers_are_separate_v1_api19_apks_with_shared_signer (test_provider_packaging.ProviderPackagingTests.test_two_providers_are_separate_v1_api19_apks_with_shared_signer) ... skipped 'opt-in real APK build'\n\n----------------------------------------------------------------------\nRan 9 tests in 26.378s\n\nOK (skipped=2)\n"
+}

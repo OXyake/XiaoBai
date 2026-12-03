@@ -1,0 +1,24 @@
+{
+  "handle": "deleg_b5d05646",
+  "completed_at": "2026-11-09 12:24:30 CST",
+  "transcript": "/root/.hermes/cache/delegation/live/deleg_b5d05646/task-0.log",
+  "verdict": {
+    "passed": true,
+    "issues": [],
+    "suggestions": [],
+    "summary": "文档交付通过，未发现必须修改的问题。M0–M15覆盖完整，现有Android路径与拟新增模块明确区分；本地优先、脱离电脑、自然男孩角色及空闲居中/互动转动/结束安全回中目标均保留。实现、主机、真实API、资源部署、常驻版本和现场效果分层清楚，缓存时效/容量、ASR隐私和运动保护缺口明确。旧快照失败、当前hash与12项/6项定向复验未混淆，未重复累计历史240项，完成声明未越过证据边界。",
+    "scope": "只读检查README.md、docs/development-goals.md、docs/progress.md、docs/android-milestones.md、docs/acceptance.md、docs/device-profile.md、docs/hardware-map.md、docs/local-first-reconciliation.md，并核对必要原计划及既有脱敏证据。未创建或修改文件，未重跑测试，未构建、安装、联系设备或联网。passed仅代表文档交付验收，不代表代码安全批准、部署批准、实机通过或候选APK发布许可；当前独立代码批准仍pending。"
+  },
+  "reviewed_document_sha256": {
+    "README.md": "3784a0b0a9e1ae561773f126a7b5db32cb377433e768081759a73c2aa61d442b",
+    "docs/development-goals.md": "3cfb6f3957b6c714d0ad77db88ef5fdc7c76e0102d89bbc9c9b8381d033621a0",
+    "docs/progress.md": "86669d5f9aebb7e370f56aa9c77a7e2141f36db2db477b87639c122dcfe5c0e1",
+    "docs/android-milestones.md": "4d8ef36eb0dd60161ab60fb673ce9c74472eca17dbad658b21bb7eb2f03ddb4c",
+    "docs/acceptance.md": "f7e421b02297c2d1d0bea1eeec297c4ee3854dc3b49364d217bb74b9b9695276",
+    "docs/device-profile.md": "301238bb6a26fc5a81ae534afcae51efd99bb1f6116e92f42804be9386fe08f7",
+    "docs/hardware-map.md": "53afc2f9441e12c7ac74b1fd1adfbdb4a714592b914d3c77641b55b05b8018e7",
+    "docs/local-first-reconciliation.md": "eae269637227cc88ec7c8619a18d8b35617df0b52b188fe766cf082cf9640f9d"
+  },
+  "deployment_clearance": false,
+  "scope": "Independent acceptance of the eight documentation entry points before the follow-up defect addendum; no code or deployment approval."
+}

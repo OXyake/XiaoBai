@@ -1,0 +1,28 @@
+{
+  "code": "200",
+  "location": [
+    {
+      "name": "上海",
+      "id": "101020100",
+      "lat": "31.23171",
+      "lon": "121.47264",
+      "adm2": "上海",
+      "adm1": "上海市",
+      "country": "中国",
+      "tz": "Asia/Shanghai",
+      "utcOffset": "+08:00",
+      "isDst": "0",
+      "type": "city",
+      "rank": "11",
+      "fxLink": "https://www.qweather.com/weather/shanghai-101020100.html"
+    }
+  ],
+  "refer": {
+    "sources": [
+      "QWeather"
+    ],
+    "license": [
+      "QWeather Developers License"
+    ]
+  }
+}

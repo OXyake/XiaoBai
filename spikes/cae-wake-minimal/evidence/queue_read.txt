@@ -1,0 +1,66 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000214a <queue_read>:
+    214a:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+    214e:	460e      	mov	r6, r1
+    2150:	4615      	mov	r5, r2
+    2152:	4604      	mov	r4, r0
+    2154:	2800      	cmp	r0, #0
+    2156:	d038      	beq.n	21ca <queue_read+0x80>
+    2158:	2900      	cmp	r1, #0
+    215a:	d038      	beq.n	21ce <queue_read+0x84>
+    215c:	2a00      	cmp	r2, #0
+    215e:	dd39      	ble.n	21d4 <queue_read+0x8a>
+    2160:	f7ff ebc0 	blx	18e4 <pthread_mutex_lock@plt>
+    2164:	68e3      	ldr	r3, [r4, #12]
+    2166:	f104 0818 	add.w	r8, r4, #24
+    216a:	4620      	mov	r0, r4
+    216c:	eb08 0903 	add.w	r9, r8, r3
+    2170:	f7ff ff6e 	bl	2050 <queue_len_unlock>
+    2174:	1d27      	adds	r7, r4, #4
+    2176:	42a8      	cmp	r0, r5
+    2178:	da07      	bge.n	218a <queue_read+0x40>
+    217a:	4638      	mov	r0, r7
+    217c:	4621      	mov	r1, r4
+    217e:	f7ff ec72 	blx	1a64 <pthread_cond_wait@plt>
+    2182:	4620      	mov	r0, r4
+    2184:	f7ff ff64 	bl	2050 <queue_len_unlock>
+    2188:	e7f5      	b.n	2176 <queue_read+0x2c>
+    218a:	68e3      	ldr	r3, [r4, #12]
+    218c:	68a7      	ldr	r7, [r4, #8]
+    218e:	195a      	adds	r2, r3, r5
+    2190:	4297      	cmp	r7, r2
+    2192:	dd03      	ble.n	219c <queue_read+0x52>
+    2194:	4630      	mov	r0, r6
+    2196:	4649      	mov	r1, r9
+    2198:	462a      	mov	r2, r5
+    219a:	e008      	b.n	21ae <queue_read+0x64>
+    219c:	1aff      	subs	r7, r7, r3
+    219e:	4649      	mov	r1, r9
+    21a0:	4630      	mov	r0, r6
+    21a2:	463a      	mov	r2, r7
+    21a4:	f7ff ec52 	blx	1a4c <memcpy@plt>
+    21a8:	19f0      	adds	r0, r6, r7
+    21aa:	1bea      	subs	r2, r5, r7
+    21ac:	4641      	mov	r1, r8
+    21ae:	f7ff ec4e 	blx	1a4c <memcpy@plt>
+    21b2:	68e0      	ldr	r0, [r4, #12]
+    21b4:	68a1      	ldr	r1, [r4, #8]
+    21b6:	4428      	add	r0, r5
+    21b8:	f000 f886 	bl	22c8 <__aeabi_idivmod>
+    21bc:	4620      	mov	r0, r4
+    21be:	60e1      	str	r1, [r4, #12]
+    21c0:	f7ff eb9c 	blx	18fc <pthread_mutex_unlock@plt>
+    21c4:	4628      	mov	r0, r5
+    21c6:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    21ca:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    21ce:	4608      	mov	r0, r1
+    21d0:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    21d4:	2000      	movs	r0, #0
+    21d6:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}

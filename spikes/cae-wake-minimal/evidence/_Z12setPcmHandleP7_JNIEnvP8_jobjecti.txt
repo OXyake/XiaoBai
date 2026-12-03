@@ -1,0 +1,37 @@
+
+/root/work/decompiled_voice/app/src/main/lib/armeabi-v7a/libalsa-jni.so：     文件格式 elf32-littlearm
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00001bbc <_Z12setPcmHandleP7_JNIEnvP8_jobjecti>:
+    1bbc:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+    1bbe:	4604      	mov	r4, r0
+    1bc0:	6805      	ldr	r5, [r0, #0]
+    1bc2:	4617      	mov	r7, r2
+    1bc4:	6feb      	ldr	r3, [r5, #124]	@ 0x7c
+    1bc6:	4798      	blx	r3
+    1bc8:	6821      	ldr	r1, [r4, #0]
+    1bca:	4a09      	ldr	r2, [pc, #36]	@ (1bf0 <_Z12setPcmHandleP7_JNIEnvP8_jobjecti+0x34>)
+    1bcc:	4b09      	ldr	r3, [pc, #36]	@ (1bf4 <_Z12setPcmHandleP7_JNIEnvP8_jobjecti+0x38>)
+    1bce:	f8d1 6240 	ldr.w	r6, [r1, #576]	@ 0x240
+    1bd2:	447a      	add	r2, pc
+    1bd4:	447b      	add	r3, pc
+    1bd6:	4605      	mov	r5, r0
+    1bd8:	4620      	mov	r0, r4
+    1bda:	4629      	mov	r1, r5
+    1bdc:	47b0      	blx	r6
+    1bde:	6821      	ldr	r1, [r4, #0]
+    1be0:	463b      	mov	r3, r7
+    1be2:	f8d1 627c 	ldr.w	r6, [r1, #636]	@ 0x27c
+    1be6:	4629      	mov	r1, r5
+    1be8:	4602      	mov	r2, r0
+    1bea:	4620      	mov	r0, r4
+    1bec:	47b0      	blx	r6
+    1bee:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+    1bf0:	178c      	asrs	r4, r1, #30
+    1bf2:	0000      	movs	r0, r0
+    1bf4:	1794      	asrs	r4, r2, #30
+	...

@@ -1,0 +1,439 @@
+--- a/module-api/src/com/xiaobai/module/WeatherDates.java
++++ b/module-api/src/com/xiaobai/module/WeatherDates.java
+@@ -2,6 +2,7 @@
+ 
+ import java.text.ParsePosition;
+ import java.text.SimpleDateFormat;
++import java.util.ArrayList;
+ import java.util.Calendar;
+ import java.util.Date;
+ import java.util.Locale;
+@@ -36,47 +37,142 @@
+         public final String date;
+         public Range(int offset, int days, String date) {
+             if (offset < 0 || days < 1 || days > WeatherContract.MAX_DAYS
+-                    || offset + days > WeatherContract.HORIZON) throw new IllegalArgumentException("date_out_of_range");
++                    || offset > WeatherContract.HORIZON - days) throw new IllegalArgumentException("date_out_of_range");
+             this.offset = offset; this.days = days; this.date = date;
+         }
+     }
++    private static final String NUMERAL = "[0-9零〇一二两三四五六七八九十百千万亿]+";
++    private static final String ISO = "(?<![0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}(?![0-9])";
++    private static final Pattern WEEKDAY = Pattern.compile("(下)?(?:周|星期)([一二三四五六日天])");
++    private static final Pattern COUNT = Pattern.compile(
++            "(?:未来|最近|接下来|今后)?(" + NUMERAL + ")(天|周|个?星期)");
++    // Longest/specific forms precede whole-week and count forms. Matched spans are
++    // consumed once, so a day name/ISO date never becomes a trailing day count.
++    private static final Pattern TOKEN = Pattern.compile(ISO + "|大后天|后天|明天|今天|"
++            + WEEKDAY.pattern() + "|(?:下)?周末|下(?:周|星期)|" + COUNT.pattern());
++    private static final Pattern PAST = Pattern.compile("昨天|前天|上(?:周|星期)");
++    private static final Pattern UNSUPPORTED = Pattern.compile(
++            "[0-9]|[零〇一二两三四五六七八九十百千万亿几多数]+(?:天|周|星期|月|号|日|年)"
++            + "|(?:下|上|本|这|每|隔)(?:个)?(?:月|周|星期)|(?:明|今|去|后|前)年"
++            + "|未来|最近|接下来|今后|[到至~～]|[+\\-./]");
++
+     private static int number(String value) {
+-        if (value.matches("[0-9]+")) return Integer.parseInt(value);
++        // Only 1..7 is useful to this contract. Saturation avoids integer overflow
++        // while consuming the entire numeral, including long Arabic/Chinese counts.
++        if (value.matches("[0-9]+")) {
++            int n = 0;
++            for (int i = 0; i < value.length(); i++) {
++                n = n * 10 + value.charAt(i) - '0';
++                if (n > WeatherContract.MAX_DAYS) return WeatherContract.MAX_DAYS + 1;
++            }
++            return n;
++        }
++        if (value.length() > 1) return WeatherContract.MAX_DAYS + 1;
+         if ("两".equals(value)) return 2;
+-        return "零一二三四五六七八九十".indexOf(value);
++        if ("〇".equals(value)) return 0;
++        int n = "零一二三四五六七八九十".indexOf(value);
++        return n < 0 ? WeatherContract.MAX_DAYS + 1 : n;
+     }
+-    /** Relative ranges are evaluated again by the provider in the destination timezone. */
++
++    private static final class Part {
++        final int start, end, offset, days;
++        final String date;
++        final boolean count;
++        Part(int start, int end, int offset, int days, String date, boolean count) {
++            this.start = start; this.end = end; this.offset = offset;
++            this.days = days; this.date = date; this.count = count;
++        }
++        Range range() { return new Range(offset, days, date); }
++    }
++
++    private static Part part(Matcher token, String today, int mondayDay) {
++        String value = token.group();
++        int offset = 0, days = 1;
++        String date = null;
++        boolean isCount = false;
++        Matcher weekday = WEEKDAY.matcher(value), count = COUNT.matcher(value);
++        if (value.matches(ISO)) {
++            date = plus(value, 0);
++            offset = -1;
++            for (int i = 0; i < WeatherContract.HORIZON; i++) {
++                if (plus(today, i).equals(date)) { offset = i; break; }
++            }
++            if (offset < 0) throw new IllegalArgumentException("date_out_of_range");
++        } else if ("大后天".equals(value)) offset = 3;
++        else if ("后天".equals(value)) offset = 2;
++        else if ("明天".equals(value)) offset = 1;
++        else if ("今天".equals(value)) offset = 0;
++        else if (weekday.matches()) {
++            int target = "一二三四五六".indexOf(weekday.group(2));
++            if (target < 0) target = 6;
++            offset = weekday.group(1) != null ? 7 - mondayDay + target
++                    : (target - mondayDay + 7) % 7;
++        } else if (value.endsWith("周末")) {
++            if (value.startsWith("下")) { offset = 12 - mondayDay; days = 2; }
++            else if (mondayDay == 6) { offset = 0; days = 1; }
++            else { offset = 5 - mondayDay; days = 2; }
++        } else if ("下周".equals(value) || "下星期".equals(value)) {
++            offset = 7 - mondayDay; days = 7;
++        } else if (count.matches()) {
++            days = number(count.group(1)) * ("天".equals(count.group(2)) ? 1 : 7);
++            isCount = true;
++        }
++        return new Part(token.start(), token.end(), offset, days, date, isCount);
++    }
++
++    private static void mask(StringBuilder text, int start, int end) {
++        for (int i = start; i < end; i++) text.setCharAt(i, ' ');
++    }
++
++    /**
++     * Relative ranges retain date=null for provider-side destination-date evaluation.
++     * 下周 is next Monday..Sunday; 一周 is seven days from today; 到/至 ranges
++     * include both endpoints. Multiple dates without one interval are ambiguous.
++     * Unsupported date syntax is an error, not an implicit request for today.
++     */
+     public static Range parse(String text, String timezone, long now) {
+         if (text == null || text.length() > 512) throw new IllegalArgumentException("invalid_text");
+         String t = text.replaceAll("\\s+", "");
+-        if (t.contains("昨天") || t.contains("前天") || t.contains("上周"))
+-            throw new IllegalArgumentException("past_date");
+-        int offset = t.contains("大后天") ? 3 : t.contains("后天") ? 2 : t.contains("明天") ? 1 : 0;
+-        int days = 1;
+-        Matcher count = Pattern.compile("(?:未来|最近|接下来|今后)?([0-9]{1,2}|[一二两三四五六七八九十])天").matcher(t);
+-        if (count.find()) days = number(count.group(1));
+-        if (t.contains("一周") || t.contains("七天")) days = 7;
++        if (t.length() == 0) throw new IllegalArgumentException("invalid_text");
++        if (PAST.matcher(t).find()) throw new IllegalArgumentException("past_date");
++        if (t.contains("下下周") || t.contains("下下星期"))
++            throw new IllegalArgumentException("unsupported_date");
++        // Keep span positions but exclude the noun 天气 from the date grammar:
++        // 下周天气 => 下周, while 周天天气 => 周天 (Sunday).
++        t = t.replace("天气", "  ");
+         Calendar c = Calendar.getInstance(zone(timezone), Locale.US); c.setTimeInMillis(now);
+-        int weekday = c.get(Calendar.DAY_OF_WEEK);
+-        Matcher week = Pattern.compile("(下)?(?:周|星期)([一二三四五六日天])").matcher(t);
+-        if (week.find()) {
+-            int target = "日一二三四五六".indexOf(week.group(2));
+-            if ("天".equals(week.group(2))) target = 0;
+-            int currentMonday = (weekday + 5) % 7, targetMonday = (target + 6) % 7;
+-            offset = week.group(1) != null ? 7 - currentMonday + targetMonday
+-                    : (targetMonday - currentMonday + 7) % 7;
+-        } else if (t.contains("周末")) {
+-            offset = (Calendar.SATURDAY - weekday + 7) % 7;
+-            if (weekday == Calendar.SUNDAY && !t.contains("下周末")) { offset = 0; days = 1; }
+-            else { if (t.contains("下周末") && weekday <= Calendar.SATURDAY && weekday != Calendar.SUNDAY) offset += 7; days = 2; }
++        int mondayDay = (c.get(Calendar.DAY_OF_WEEK) + 5) % 7;
++        String today = today(now, timezone);
++        StringBuilder rest = new StringBuilder(t);
++        ArrayList<Part> parts = new ArrayList<Part>();
++        Matcher token = TOKEN.matcher(t);
++        while (token.find()) {
++            parts.add(part(token, today, mondayDay));
++            mask(rest, token.start(), token.end());
+         }
+-        String explicit = null;
+-        Matcher date = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}").matcher(t);
+-        if (date.find()) {
+-            explicit = plus(date.group(), 0);
+-            String today = today(now, timezone); offset = -1;
+-            for (int i = 0; i < WeatherContract.HORIZON; i++) if (plus(today, i).equals(explicit)) offset = i;
++        boolean interval = parts.size() == 2 && t.substring(parts.get(0).end, parts.get(1).start)
++                .trim().matches("到|至|~|～");
++        if (interval) mask(rest, parts.get(0).end, parts.get(1).start);
++        // Known connectors between extra date parts describe a conflicting range,
++        // rather than an unknown date word. A dangling connector remains unmasked.
++        for (int i = 1; i < parts.size(); i++) {
++            int start = parts.get(i - 1).end, end = parts.get(i).start;
++            if (t.substring(start, end).trim().matches("到|至|~|～")) mask(rest, start, end);
+         }
+-        return new Range(offset, days, explicit);
++        if (UNSUPPORTED.matcher(rest).find()) throw new IllegalArgumentException("unsupported_date");
++        if (parts.isEmpty()) return new Range(0, 1, null);
++        if (parts.size() == 1) return parts.get(0).range();
++        if (parts.size() == 2) {
++            Part first = parts.get(0), last = parts.get(1);
++            if (interval && !first.count && !last.count && first.days == 1 && last.days == 1) {
++                // Any absolute endpoint anchors the whole interval to calendar dates.
++                String explicit = first.date != null || last.date != null ? plus(today, first.offset) : null;
++                return new Range(first.offset, last.offset - first.offset + 1, explicit);
++            }
++            if (!interval && !first.count && first.days == 1 && last.count
++                    && t.substring(first.end, last.start).trim().matches("(?:起|开始|起的|开始的)?"))
++                return new Range(first.offset, last.days, first.date);
++        }
++        throw new IllegalArgumentException("ambiguous_date");
+     }
+ }
+--- a/offline-core/src/com/xiaobai/core/LocalRouter.java
++++ b/offline-core/src/com/xiaobai/core/LocalRouter.java
+@@ -48,7 +48,7 @@
+     private static final String WEATHER_WHEN = "(?:" + WEATHER_DAY + "(?:起)?(?:" + WEATHER_RANGE + ")?|" + WEATHER_RANGE + ")";
+     private static final Pattern WEATHER_QUERY = Pattern.compile(
+             "^(?:请你|请|麻烦你)?(?:(?:帮我|给我)?(?:查一下|查查|查询|查|播报一下|播报|报一下|看看))?"
+-            + "(" + WEATHER_WHEN + ")?([\\p{IsHan}]{2,20}?)?(" + WEATHER_WHEN + ")?(?:的)?"
++            + "(" + WEATHER_WHEN + ")?([一-鿿]{2,20}?)?(" + WEATHER_WHEN + ")?(?:的)?"
+             + "(?:天气(?:预报)?(?:怎么样|如何|多少度)?|气温(?:多少度)?|冷不冷|热不热|会下雨吗|下雨吗)[呀啊吧啦哦呢吗了]*$");
+     private boolean weatherModuleEnabled;
+ 
+--- a/weather-module/tests/BoundaryHarness.java
++++ b/weather-module/tests/BoundaryHarness.java
+@@ -91,8 +91,29 @@
+             check(event.calls==(mode.equals("service_timeout")?1:0),"late completion ignored");
+         } finally {transport.release.countDown();Binder.uid=100;service.onDestroy();}
+     }
++    static void dateRequest(String mode)throws Exception {
++        String text; int offset=0, days=1; String date=null, error=null;
++        if(mode.equals("date_next_week")){text="下周天气";offset=7;days=7;}
++        else if(mode.equals("date_rolling_week")){text="未来一周天气";days=7;}
++        else if(mode.equals("date_interval")){text="明天到后天天气";offset=1;days=2;}
++        else if(mode.equals("date_absolute_interval")){text="2026-11-10至2026-11-12天气";offset=1;days=3;date="2026-11-10";}
++        else if(mode.equals("date_range_error")){text="未来二十一天天气";error="date_out_of_range";}
++        else if(mode.equals("date_unsupported")){text="下个月天气";error="unsupported_date";}
++        else if(mode.equals("date_ambiguous")){text="明天和后天天气";error="ambiguous_date";}
++        else throw new AssertionError("unknown date scenario "+mode);
++        try {
++            JSONObject q=WeatherClient.request("上海",31.23,121.47,"Asia/Shanghai",text,1794182400000L,false);
++            check(error==null,"invalid date produced request: "+text);
++            check(q.getInt("offset")==offset&&q.getInt("days")==days,"request date range: "+q);
++            check(date==null?!q.has("date"):date.equals(q.getString("date")),"absolute/relative date contract");
++            check(q.getString("city").equals("上海")&&q.getString("timezone").equals("Asia/Shanghai"),"location preserved");
++        } catch(IllegalArgumentException e) {
++            check(error!=null&&error.equals(e.getMessage()),"date error: "+e.getMessage());
++        }
++    }
+     public static void main(String[] args)throws Exception {
+-        if(args[0].startsWith("service_"))service(args[0],args[1]);else client(args[0]);
++        if(args[0].startsWith("date_"))dateRequest(args[0]);
++        else if(args[0].startsWith("service_"))service(args[0],args[1]);else client(args[0]);
+         System.out.println("PASS "+args[0]);
+     }
+ }
+--- a/weather-module/tests/test_weather_boundary.py
++++ b/weather-module/tests/test_weather_boundary.py
+@@ -81,5 +81,7 @@
+             self.assertIn('PASS ' + name, p.stdout)
+ 
+ 
+-for name in ('discovery', 'replace', 'disconnect', 'timeouts', 'thread', 'malformed', 'service_security', 'service_cancel', 'service_death', 'service_bound', 'service_timeout'):
++for name in ('discovery', 'replace', 'disconnect', 'timeouts', 'thread', 'malformed', 'service_security', 'service_cancel', 'service_death', 'service_bound', 'service_timeout',
++             'date_next_week', 'date_rolling_week', 'date_interval', 'date_absolute_interval',
++             'date_range_error', 'date_unsupported', 'date_ambiguous'):
+     setattr(BoundaryTests, 'test_' + name, lambda self, name=name: self.scenario(name))
+--- /dev/null
++++ b/weather-module/tests/WeatherDatesHarness.java
+@@ -0,0 +1,19 @@
++import com.xiaobai.module.WeatherDates;
++
++/** Host-only entry point: executes the real parser, with no Android or I/O doubles. */
++public final class WeatherDatesHarness {
++    public static void main(String[] args) {
++        try {
++            WeatherDates.Range range;
++            if ("range".equals(args[0])) {
++                range = new WeatherDates.Range(Integer.parseInt(args[1]), Integer.parseInt(args[2]), null);
++            } else {
++                String text = "null".equals(args[0]) ? null : args[3];
++                range = WeatherDates.parse(text, args[1], Long.parseLong(args[2]));
++            }
++            System.out.println("range|" + range.offset + "|" + range.days + "|" + range.date);
++        } catch (IllegalArgumentException e) {
++            System.out.println("error|" + e.getMessage());
++        }
++    }
++}
+--- /dev/null
++++ b/weather-module/tests/test_weather_dates.py
+@@ -0,0 +1,155 @@
++"""Deterministic date-contract regressions; javac/java only, no device/network.
++
++Each row is an independently counted test against the production WeatherDates.
++The first nine rows preserve the original WeatherDatesProbe contract.
++"""
++from datetime import datetime, timezone
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++MONDAY = 1794182400000
++SHANGHAI = 'Asia/Shanghai'
++
++
++def instant(iso):
++    return int(datetime.fromisoformat(iso).replace(tzinfo=timezone.utc).timestamp() * 1000)
++
++
++def result(offset, days=1, date=None):
++    return f'range|{offset}|{days}|{date or "null"}'
++
++
++# name, input, expected output, optional timezone / clock
++CASES = [
++    ('reported_next_week', '下周天气', result(7, 7)),
++    ('reported_rolling_week', '未来一周天气', result(0, 7)),
++    ('reported_seventeen_days', '未来17天天气', 'error|date_out_of_range'),
++    ('reported_hundred_days', '未来100天天气', 'error|date_out_of_range'),
++    ('reported_chinese_twenty_one', '未来二十一天天气', 'error|date_out_of_range'),
++    ('reported_relative_interval', '明天到后天天气', result(1, 2)),
++    ('reported_next_month', '下个月天气', 'error|unsupported_date'),
++    ('reported_next_sunday', '下周日天气', result(13)),
++    ('reported_next_weekend', '下周末天气', result(12, 2)),
++    ('default_today', '上海天气怎么样', result(0)),
++    ('relative_today', '今天天气', result(0)),
++    ('relative_tomorrow', '明天天气', result(1)),
++    ('relative_after_tomorrow', '后天天气', result(2)),
++    ('relative_three_days', '大后天天气', result(3)),
++    ('relative_start_count', '明天起未来三天', result(1, 3)),
++    ('week_start_count', '下周一起两天', result(7, 2)),
++    ('chinese_two', '接下来两天天气', result(0, 2)),
++    ('arabic_seven', '未来7天天气', result(0, 7)),
++    ('rolling_week_bare', '一周天气', result(0, 7)),
++    ('rolling_week_alias', '未来一个星期天气', result(0, 7)),
++    ('next_week_alias', '下星期天气', result(7, 7)),
++    ('weekday_tian', '周天', result(6)),
++    ('weekday_tian_weather', '周天天气', result(6)),
++    ('weekday_sunday_alias', '星期天天气', result(6)),
++    ('next_week_not_sunday', '下周 天气', result(7, 7)),
++    ('friday', '周五天气', result(4)),
++    ('weekend', '周末天气', result(5, 2)),
++    ('relative_interval_inclusive', '从今天到大后天天气', result(0, 4)),
++    ('relative_interval_same', '明天至明天天气', result(1)),
++    ('weekday_interval', '周五到周日天气', result(4, 3)),
++    ('iso_interval', '2026-11-10至2026-11-12天气', result(1, 3, '2026-11-10')),
++    ('relative_iso_interval', '明天到2026-11-12天气', result(1, 3, '2026-11-10')),
++    ('iso_relative_interval', '2026-11-10到后天天气', result(1, 2, '2026-11-10')),
++    ('interval_reverse', '后天到明天天气', 'error|date_out_of_range'),
++    ('interval_over_max', '今天到下周一天气', 'error|date_out_of_range'),
++    ('multiple_relative_dates', '明天后天天气', 'error|ambiguous_date'),
++    ('disjoint_relative_dates', '明天和后天天气', 'error|ambiguous_date'),
++    ('multiple_iso_dates', '2026-11-10和2026-11-12天气', 'error|ambiguous_date'),
++    ('relative_and_weekday', '明天周五天气', 'error|ambiguous_date'),
++    ('relative_and_iso_conflict', '明天2026-11-12天气', 'error|ambiguous_date'),
++    ('multiple_counts', '未来三天和五天天气', 'error|ambiguous_date'),
++    ('interval_extra_count', '明天到后天三天天气', 'error|ambiguous_date'),
++    ('interval_three_endpoints', '今天到明天到后天天气', 'error|ambiguous_date'),
++    ('incomplete_interval', '明天到天气', 'error|unsupported_date'),
++    ('unknown_endpoint', '明天到下个月天气', 'error|unsupported_date'),
++    ('zero_days', '未来0天天气', 'error|date_out_of_range'),
++    ('eight_days', '未来八天天气', 'error|date_out_of_range'),
++    ('ten_days', '未来十天天气', 'error|date_out_of_range'),
++    ('eleven_days', '未来十一天天气', 'error|date_out_of_range'),
++    ('twenty_days', '未来二十天天气', 'error|date_out_of_range'),
++    ('hundred_and_one', '未来一百零一天天气', 'error|date_out_of_range'),
++    ('long_arabic_count', '未来' + '9' * 80 + '天天气', 'error|date_out_of_range'),
++    ('arabic_suffix_not_truncated', '未来101天天气', 'error|date_out_of_range'),
++    ('two_weeks', '未来两周天气', 'error|date_out_of_range'),
++    ('negative_count', '未来-1天天气', 'error|unsupported_date'),
++    ('fractional_count', '未来1.5天天气', 'error|unsupported_date'),
++    ('next_year', '明年天气', 'error|unsupported_date'),
++    ('month_day', '11月10号天气', 'error|unsupported_date'),
++    ('month_with_known_date', '明天下个月天气', 'error|unsupported_date'),
++    ('next_next_week', '下下周天气', 'error|unsupported_date'),
++    ('unknown_day_count', '未来几天天气', 'error|unsupported_date'),
++    ('yesterday', '昨天天气', 'error|past_date'),
++    ('day_before_yesterday', '前天天气', 'error|past_date'),
++    ('last_week', '上周五天气', 'error|past_date'),
++    ('iso_date', '2026-11-10天气', result(1, 1, '2026-11-10')),
++    ('iso_with_count', '2026-11-10起三天天气', result(1, 3, '2026-11-10')),
++    ('iso_invalid', '2026-02-30天气', 'error|invalid_date'),
++    ('iso_bad_width', '2026-11-9天气', 'error|unsupported_date'),
++    ('iso_embedded_digits', '12026-11-10天气', 'error|unsupported_date'),
++    ('iso_past', '2026-11-08天气', 'error|date_out_of_range'),
++    ('horizon_last_day', '2026-11-24天气', result(15, 1, '2026-11-24')),
++    ('horizon_overflow', '2026-11-24起两天天气', 'error|date_out_of_range'),
++    ('horizon_beyond', '2026-11-25天气', 'error|date_out_of_range'),
++    ('saturday_weekend', '周末天气', result(0, 2), SHANGHAI, MONDAY + 5 * 86400000),
++    ('sunday_weekend', '周末天气', result(0), SHANGHAI, MONDAY + 6 * 86400000),
++    ('sunday_next_weekend', '下周末天气', result(6, 2), SHANGHAI, MONDAY + 6 * 86400000),
++    ('sunday_next_week', '下周天气', result(1, 7), SHANGHAI, MONDAY + 6 * 86400000),
++    ('wednesday_next_week', '下周天气', result(5, 7), SHANGHAI, MONDAY + 2 * 86400000),
++    ('destination_timezone', '下周天气', result(1, 7), 'America/Los_Angeles', MONDAY),
++    ('leap_interval', '2024-02-29到2024-03-01天气', result(1, 2, '2024-02-29'), SHANGHAI, instant('2024-02-28T00:00:00')),
++    ('year_interval', '2026-12-31到2027-01-02天气', result(0, 3, '2026-12-31'), SHANGHAI, instant('2026-12-31T00:00:00')),
++    ('dst_spring', '2026-03-08到2026-03-10天气', result(1, 3, '2026-03-08'), 'America/New_York', instant('2026-03-07T17:00:00')),
++    ('dst_fall', '2026-11-01到2026-11-03天气', result(1, 3, '2026-11-01'), 'America/New_York', instant('2026-10-31T16:00:00')),
++    ('local_midnight_before', '2026-11-10天气', result(1, 1, '2026-11-10'), SHANGHAI, instant('2026-11-09T15:59:59')),
++    ('local_midnight_after', '2026-11-10天气', result(0, 1, '2026-11-10'), SHANGHAI, instant('2026-11-09T16:00:00')),
++    ('invalid_timezone', '天气', 'error|invalid_timezone', 'Bogus/Zone'),
++    ('empty_text', '', 'error|invalid_text'),
++    ('blank_text', ' \t\n', 'error|invalid_text'),
++    ('long_text', '天' * 513, 'error|invalid_text'),
++]
++
++
++class WeatherDatesTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.scratch = tempfile.TemporaryDirectory(prefix='weather-dates-')
++        cls.addClassCleanup(cls.scratch.cleanup)
++        cls.folder = Path(cls.scratch.name)
++        sources = [ROOT / ('module-api/src/com/xiaobai/module/' + name + '.java')
++                   for name in ('WeatherContract', 'WeatherDates')]
++        sources.append(Path(__file__).with_name('WeatherDatesHarness.java'))
++        compiled = subprocess.run(['javac', '-encoding', 'UTF-8', '--release', '8',
++                                   '-d', str(cls.folder), *map(str, sources)],
++                                  capture_output=True, text=True, timeout=30)
++        if compiled.returncode:
++            raise AssertionError(compiled.stdout + compiled.stderr)
++
++    def run_parser(self, *args):
++        parsed = subprocess.run(['java', '-cp', str(self.folder), 'WeatherDatesHarness', *map(str, args)],
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(parsed.returncode, 0, parsed.stdout + parsed.stderr)
++        return parsed.stdout.strip()
++
++    def case(self, name, text, expected, zone=SHANGHAI, now=MONDAY):
++        self.assertEqual(self.run_parser('parse', zone, now, text), expected, name + ': ' + text)
++
++    def test_null_text(self):
++        self.assertEqual(self.run_parser('null', SHANGHAI, MONDAY, ''), 'error|invalid_text')
++
++    def test_range_integer_overflow(self):
++        self.assertEqual(self.run_parser('range', 2147483647, 2), 'error|date_out_of_range')
++
++
++for case in CASES:
++    setattr(WeatherDatesTests, 'test_' + case[0], lambda self, case=case: self.case(*case))
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/offline-core/tests/test_local_router_regex_compat.py
+@@ -0,0 +1,18 @@
++"""Source guard for the API19 ICU static-initializer crash; host-only."""
++from pathlib import Path
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++class LocalRouterRegexCompatibilityTests(unittest.TestCase):
++    def test_api19_explicit_han_range(self):
++        source = (ROOT / 'offline-core/src/com/xiaobai/core/LocalRouter.java').read_text()
++        self.assertNotIn('IsHan', source, 'API19 ICU rejects this Unicode property alias')
++        self.assertIn('[一-鿿]{2,20}', source)
++        self.assertEqual(ord('一'), 0x4E00)
++        self.assertEqual(ord('鿿'), 0x9FFF)
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

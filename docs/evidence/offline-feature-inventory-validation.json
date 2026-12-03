@@ -1,0 +1,23 @@
+{
+  "documentation_only": true,
+  "device_contact": false,
+  "features_expected": 17,
+  "features_collected": 17,
+  "unique_feature_ids": 17,
+  "local_links_checked": 11,
+  "local_links_valid": true,
+  "production_source_files_unchanged": 82,
+  "packages_checked": 5,
+  "bundle_counts": {
+    "models": 7,
+    "music": 2,
+    "prompts": 12,
+    "stories": 5
+  },
+  "evidence_baseline": "2026-11-10T08:46:40+08:00",
+  "limitations": [
+    "No new device or human acceptance",
+    "Historic tests not rerun for this inventory",
+    "Diagnostics source and DEX are not installed capability"
+  ]
+}

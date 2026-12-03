@@ -1,0 +1,122 @@
+[
+  {
+    "repository": "wzpan/wukong-robot",
+    "commit": "3fd73e075bc3fb22a36191f5e656c52aebcc6834",
+    "source": "https://raw.githubusercontent.com/wzpan/wukong-robot/3fd73e075bc3fb22a36191f5e656c52aebcc6834/LICENSE",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/wzpan__wukong-robot/LICENSE"
+  },
+  {
+    "repository": "wzpan/wukong-robot",
+    "commit": "3fd73e075bc3fb22a36191f5e656c52aebcc6834",
+    "source": "https://raw.githubusercontent.com/wzpan/wukong-robot/3fd73e075bc3fb22a36191f5e656c52aebcc6834/plugins/Gossip.py",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/wzpan__wukong-robot/plugins/Gossip.py"
+  },
+  {
+    "repository": "wzpan/wukong-robot",
+    "commit": "3fd73e075bc3fb22a36191f5e656c52aebcc6834",
+    "source": "https://raw.githubusercontent.com/wzpan/wukong-robot/3fd73e075bc3fb22a36191f5e656c52aebcc6834/plugins/LocalPlayer.py",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/wzpan__wukong-robot/plugins/LocalPlayer.py"
+  },
+  {
+    "repository": "wzpan/wukong-robot",
+    "commit": "3fd73e075bc3fb22a36191f5e656c52aebcc6834",
+    "source": "https://raw.githubusercontent.com/wzpan/wukong-robot/3fd73e075bc3fb22a36191f5e656c52aebcc6834/plugins/Volume.py",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/wzpan__wukong-robot/plugins/Volume.py"
+  },
+  {
+    "repository": "xinnan-tech/xiaozhi-esp32-server",
+    "commit": "2dfaf44269e651775f2011162f8967d9fc3fdd5f",
+    "source": "https://raw.githubusercontent.com/xinnan-tech/xiaozhi-esp32-server/2dfaf44269e651775f2011162f8967d9fc3fdd5f/LICENSE",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/xinnan-tech__xiaozhi-esp32-server/LICENSE"
+  },
+  {
+    "repository": "xinnan-tech/xiaozhi-esp32-server",
+    "commit": "2dfaf44269e651775f2011162f8967d9fc3fdd5f",
+    "source": "https://raw.githubusercontent.com/xinnan-tech/xiaozhi-esp32-server/2dfaf44269e651775f2011162f8967d9fc3fdd5f/main/xiaozhi-server/agent-base-prompt.txt",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/xinnan-tech__xiaozhi-esp32-server/main/xiaozhi-server/agent-base-prompt.txt"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/LICENSE.md",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/LICENSE.md"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassGetCurrentTime/default.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassGetCurrentTime/default.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaNext/area_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaNext/area_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaNext/default.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaNext/default.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaNext/name_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaNext/name_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaPause/area_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaPause/area_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaPause/default.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaPause/default.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaPause/name_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaPause/name_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaUnpause/area_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaUnpause/area_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaUnpause/default.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaUnpause/default.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassMediaUnpause/name_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassMediaUnpause/name_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassSetVolumeRelative/area_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassSetVolumeRelative/area_only.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassSetVolumeRelative/default.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassSetVolumeRelative/default.yaml"
+  },
+  {
+    "repository": "OHF-Voice/intents",
+    "commit": "583d1bc1f39b16b2b20be39ac3b37820fc233aa5",
+    "source": "https://raw.githubusercontent.com/OHF-Voice/intents/583d1bc1f39b16b2b20be39ac3b37820fc233aa5/sentences/zh-CN/HassSetVolumeRelative/name_only.yaml",
+    "path": "/root/work/xiaobai-ai/research/github-daily-interactions/OHF-Voice__intents/sentences/zh-CN/HassSetVolumeRelative/name_only.yaml"
+  }
+]

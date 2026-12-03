@@ -1,0 +1,46 @@
+#!/system/bin/sh
+# Fixed loopback-only audio profile; no shell commands from requests.
+BB=${XB_BUSYBOX:-/system/xbin/busybox}
+MIX=${XB_TINYMIX:-/system/bin/tinymix}
+LOCK=${XB_MIXER_LOCK:-/data/local/tmp/xiaobai-mixer.lock}
+respond() {
+    [ "$1" = 200 ] || "$BB" printf 'Status: %s\r\n' "$1"
+    "$BB" printf 'Content-Type: application/json\r\nCache-Control: no-store\r\n\r\n%s\n' "$2"
+    exit 0
+}
+fail() { respond '503 Service Unavailable' '{"ok":false,"error":"audio_profile_unavailable"}'; }
+[ "${REMOTE_ADDR:-}" = 127.0.0.1 ] || respond '403 Forbidden' '{"ok":false,"error":"forbidden"}'
+[ "${REQUEST_METHOD:-}" = GET ] || respond '405 Method Not Allowed' '{"ok":false,"error":"method_not_allowed"}'
+case "${QUERY_STRING:-}" in
+    step=3|step=4|step=5|step=6|step=7|step=8|step=9|step=10|step=11|step=12|step=13|step=14|step=15) step=${QUERY_STRING#step=} ;;
+    *) respond '400 Bad Request' '{"ok":false,"error":"invalid_step"}' ;;
+esac
+"$BB" mkdir "$LOCK" 2>/dev/null || respond '503 Service Unavailable' '{"ok":false,"error":"busy"}'
+trap '"$BB" rmdir "$LOCK" 2>/dev/null' 0
+trap 'exit 0' 1 2 15
+set_control() { "$BB" timeout 1 "$MIX" "$1" "$2" >/dev/null 2>&1 || fail; }
+verify_control() {
+    output=$("$BB" timeout 1 "$MIX" "$1" 2>/dev/null) || fail
+    case "$output" in "$2: "*) value=${output#"$2: "} ;; *) fail ;; esac
+    value=${value%% *}
+    case "$value" in On) value=1 ;; Off) value=0 ;; esac
+    [ "$value" = "$3" ] || fail
+}
+lineout=$((step * 31 / 15))
+master=$((step * 63 / 15))
+# Enabling either amp can wipe the output registers: volumes come last.
+set_control 13 1
+set_control 19 1
+set_control 9 "$lineout"
+set_control 0 "$master"
+set_control 7 4
+set_control 12 5
+set_control 1 5
+verify_control 13 'Audio Spk Switch' 1
+verify_control 19 'Audio speaker out' 1
+verify_control 9 'Lineout volume control' "$lineout"
+verify_control 0 'Master Playback Volume' "$master"
+verify_control 7 'MIC1 boost AMP gain control' 4
+verify_control 12 'ADC input gain ctrl' 5
+verify_control 1 'MIC1_G boost stage output mixer control' 5
+respond 200 "{\"ok\":true,\"step\":$step,\"lineout\":$lineout,\"master\":$master,\"mic_boost\":4,\"adc_gain\":5,\"mic_mixer\":5}"

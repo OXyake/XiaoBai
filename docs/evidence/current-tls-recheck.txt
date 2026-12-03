@@ -1,0 +1,18 @@
+Origin: parent local read-only test invocation
+Scope: existing production Java with explicit local fixtures; no ADB, external API, physical audio, screen, camera or motor operation. All generated files stay in scratch. TLS tests use loopback negative controls and real JDK TLS, not the robot.
+Command: PYTHONDONTWRITEBYTECODE=1 /opt/xiaobai-venv/bin/python -m unittest discover -s tests -p 'test_verified_tls.py' -v
+Exit code: 0
+Recorded at: 2026-11-09T04:13:59.393354+00:00
+
+--- Exact returned tool output ---
+test_android19_bootclasspath_and_named_static_classes_compile_to_dex (test_verified_tls.VerifiedTlsTests.test_android19_bootclasspath_and_named_static_classes_compile_to_dex) ... ok
+test_hostname_provider_defaults_remain_enabled_and_mismatch_is_rejected (test_verified_tls.VerifiedTlsTests.test_hostname_provider_defaults_remain_enabled_and_mismatch_is_rejected) ... ok
+test_invalid_chains_and_untrusted_client_certificates_are_rejected (test_verified_tls.VerifiedTlsTests.test_invalid_chains_and_untrusted_client_certificates_are_rejected) ... ok
+test_protocol_wrapper_enables_only_supported_tls12_plus_on_every_overload (test_verified_tls.VerifiedTlsTests.test_protocol_wrapper_enables_only_supported_tls12_plus_on_every_overload) ... ok
+test_public_roots_and_real_system_then_fallback_validation (test_verified_tls.VerifiedTlsTests.test_public_roots_and_real_system_then_fallback_validation) ... ok
+test_untrusted_self_signed_certificate_is_rejected_by_real_tls (test_verified_tls.VerifiedTlsTests.test_untrusted_self_signed_certificate_is_rejected_by_real_tls) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.061s
+
+OK

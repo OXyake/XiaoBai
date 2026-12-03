@@ -1,0 +1,199 @@
+{
+  "date": "2026-11-10T09:52:44.768052+08:00",
+  "scope": "documentation and host artifact verification only; no device action or new development",
+  "device_evidence_at": "2026-11-10T08:46:40+08:00",
+  "production_packages": 5,
+  "status_rule": "implemented/deployed/device-injection/human acceptance remain separate",
+  "features": [
+    {
+      "id": "G01",
+      "feature": "开机与本体独立",
+      "owner": "核心",
+      "status": "已实现启动入口，整机待验",
+      "offline": "本体离线",
+      "implemented": "监听偏好持久化；启动接收器按原设置启动；历史设备恢复前台与采集",
+      "unfinished": "断网冷启动、电脑关闭运行、进程退出后恢复",
+      "priority": "P0",
+      "next_acceptance": "监听开/关各自冷启动，核对输入、采集、播放且不改变原设置"
+    },
+    {
+      "id": "G02",
+      "feature": "离线识别与唤醒",
+      "owner": "核心",
+      "status": "已上机，延迟问题未关闭",
+      "offline": "本体离线",
+      "implemented": "VAD＋本地native ASR；解码期间接收后续语段；唤醒及整句播放音乐合成文件各通过",
+      "unfinished": "约9秒慢识别根因；真人远近场/背景声；独立快速KWS；讲话时全双工打断",
+      "priority": "P0",
+      "next_acceptance": "定位语段时长/解码负载并做真人唤醒；不把合成样本当房间声学验收"
+    },
+    {
+      "id": "G03",
+      "feature": "实体按键/触摸",
+      "owner": "输入→核心",
+      "status": "桥接已上机，实体待验",
+      "offline": "本体离线",
+      "implemented": "定向root广播空闲唤醒一次、忙时停止通过；保留监听偏好",
+      "unfinished": "真实发送者权限、实体按键、前后台和屏幕覆盖情境",
+      "priority": "P0",
+      "next_acceptance": "真实按键在空闲、播放、ASR忙碌各测试"
+    },
+    {
+      "id": "G04",
+      "feature": "停止/暂停/继续/切歌",
+      "owner": "核心→音频",
+      "status": "已实现，有分层设备证据",
+      "offline": "本体离线",
+      "implemented": "会话内暂停/继续/上一首/下一首；旧组合媒体控制通过；新组合输入停止通过",
+      "unfinished": "当前组合全套复验；语音停止速度；讲话中语音打断与全场景迟到播放检查",
+      "priority": "P0",
+      "next_acceptance": "区分实体停声与语音停声；停止后旧任务不重新播放"
+    },
+    {
+      "id": "G05",
+      "feature": "固定提示与动态说话",
+      "owner": "音频",
+      "status": "已上机，听感待验",
+      "offline": "本体离线，有本地原厂依赖",
+      "implemented": "预制提示与本地TTS；报时、电量设备TTS开始/完成有记录",
+      "unfinished": "音色/响度/长句听验；原厂APK、native库与jet资源依赖固化及缺失恢复",
+      "priority": "P0",
+      "next_acceptance": "固定回复和动态语句分别听验，不把固定提示当动态TTS"
+    },
+    {
+      "id": "G06",
+      "feature": "音量",
+      "owner": "硬件",
+      "status": "部分实现",
+      "offline": "本体离线",
+      "implemented": "Android媒体流音量接口与软件读回",
+      "unfinished": "实际喇叭响度、上下限、路由重建和重启后表现",
+      "priority": "P1",
+      "next_acceptance": "实测软件变化与喇叭变化一致，再决定是否增加硬件混音器适配"
+    },
+    {
+      "id": "G07",
+      "feature": "表情与交互状态",
+      "owner": "硬件显示＋核心",
+      "status": "部分实现",
+      "offline": "本体离线",
+      "implemented": "轻量自绘表情与音频事件联动",
+      "unfinished": "完整监听/思考/失败画面、原厂式动画、顶层遮挡和可操作入口",
+      "priority": "P1",
+      "next_acceptance": "逐状态看屏验证，失败不残留播放画面"
+    },
+    {
+      "id": "G08",
+      "feature": "音乐/故事专属画面",
+      "owner": "硬件显示",
+      "status": "当前链路未接入",
+      "offline": "计划本体离线",
+      "implemented": "已有通用脸谱，不是媒体专属UI",
+      "unfinished": "标题、进度、暂停显示、音乐/故事页面、音浪",
+      "priority": "P2",
+      "next_acceptance": "定义纯显示数据接口后接入；屏显故障不阻断停止"
+    },
+    {
+      "id": "G09",
+      "feature": "音乐与播放列表",
+      "owner": "核心目录＋音频",
+      "status": "家中 Navi 默认曲源和随机连播已上机，跨进程断点未通过",
+      "offline": "Navi 依赖家庭局域网；机内资源可离线",
+      "implemented": "0.72 设备面板点歌，读回两首不同曲目和播放器代次验证自然连播；本轮媒体内暂停/继续成功，缺曲无替播。详见 releases/navi-lan-g09 下的取证。",
+      "unfinished": "跨进程续播实测失败；整机重启、持久歌单未验。停止后界面退出但共享标题可能残留。按主人要求不依赖 SD 导入。",
+      "priority": "P1",
+      "next_acceptance": "私有书签保存稳定曲目 ID 和实测位置，重启后重新鉴权获取同一首，读回播放器位置并证明向前推进。"
+    },
+    {
+      "id": "G10",
+      "feature": "故事",
+      "owner": "核心目录＋音频",
+      "status": "已打包/已上机，有旧组合点播证据",
+      "offline": "五篇本地故事离线",
+      "implemented": "龟兔赛跑、三只小猪、小红帽、小马过河、乌鸦喝水",
+      "unfinished": "新组合逐篇复验、完整听验、章节/连续播放/断点",
+      "priority": "P1",
+      "next_acceptance": "五篇逐项验收，不把启动事件算完整听完"
+    },
+    {
+      "id": "G11",
+      "feature": "天气及缓存",
+      "owner": "独立天气",
+      "status": "部分实现，设备链路失败待修",
+      "offline": "新数据联网；有效已缓存数据可离线，设备待验",
+      "implemented": "城市/日期1–7天接口、异步取消；持久缓存30分钟新鲜期、24小时旧数据上限",
+      "unfinished": "location_unavailable；真实设备获取/播报；地点/日期绑定与离线缓存验收",
+      "priority": "P2",
+      "next_acceptance": "先关闭单例失败再扩展多日；特定weather-probe安装仍暂停"
+    },
+    {
+      "id": "G12",
+      "feature": "固定陪伴/百科/自由对话",
+      "owner": "核心；未来可选网关",
+      "status": "百科已安装并完成设备文字→本地TTS单例；真人待验",
+      "offline": "固定规则离线；百科可本地；自由对话拟可选联网",
+      "implemented": "320条/679问法QA_READY；天空问题正确回答并播放完成；已集成至最终9c6fe253核心",
+      "unfinished": "真人百科提问与听感；多轮语义、通用LLM、联网搜索",
+      "priority": "P1",
+      "next_acceptance": "现场到人后验麦克风提问，开发验证通过的小功能继续分批部署",
+      "evidence": "releases/batched-device-20261110/device-delivery-current.json"
+    },
+    {
+      "id": "G13",
+      "feature": "时间/电量/闹钟/勿扰",
+      "owner": "核心＋音频；未来本地调度",
+      "status": "时间电量已有；闹钟提醒未接入",
+      "offline": "本体离线；时间依赖设备时钟准确",
+      "implemented": "主动报时/电量查询与动态TTS设备记录",
+      "unfinished": "闹钟设置查询取消/触发/重启恢复；提醒、勿扰、夜间音量策略",
+      "priority": "P2",
+      "next_acceptance": "本地持久化调度；提醒可关闭，晚安不等于系统休眠"
+    },
+    {
+      "id": "G14",
+      "feature": "头部运动",
+      "owner": "硬件",
+      "status": "当前关闭，校准/保护未验",
+      "offline": "未来本体控制",
+      "implemented": "当前模块只开放表情和音量，motion_cue=hold",
+      "unfinished": "实测中心、限位/受阻保护、速度界限、互动转动及正常回中",
+      "priority": "独立门槛",
+      "next_acceptance": "先校准与保护验收，再按既定空闲/互动规则启用；本轮无动作"
+    },
+    {
+      "id": "G15",
+      "feature": "错误安静/取消/故障恢复",
+      "owner": "核心＋各服务",
+      "status": "基础已实现，异常全套待验",
+      "offline": "本体离线",
+      "implemented": "输出失败静默终止；轮次/绑定过期回调丢弃与有界重连；历史静默失败证据",
+      "unfinished": "所有模块故障/低空间的实机恢复；天气业务失败仍可有解释播报",
+      "priority": "P0",
+      "next_acceptance": "重复失败不反复播错误提示、后续正常命令仍可用"
+    },
+    {
+      "id": "G16",
+      "feature": "本体设置/内容/缓存管理",
+      "owner": "核心内部本地组件",
+      "status": "城市/天气时区本体设置已安装并通过设备交互；其余管理待开发",
+      "offline": "计划本体离线为主",
+      "implemented": "长按面部可查看/保存/清除天气城市与时区；非法输入不改原值；真实设备25断言、重启进程读回上海、监听保留",
+      "unfinished": "新设置页视觉检查；网络定位模式；内容导入删除、统一配额/LRU、可复用TTS缓存；系统时区设置",
+      "priority": "P2",
+      "next_acceptance": "数据库仅一个写入所有者；媒体不跨进程共享可写数据库",
+      "evidence": "releases/checklist-next-20261110/device-delivery-current.json"
+    },
+    {
+      "id": "G17",
+      "feature": "长期稳定/部署/诊断",
+      "owner": "各服务＋主机部署工具",
+      "status": "ASR_DIAG与MIC_DIAG均已部署，收到两个一分钟数值窗口",
+      "offline": "机器人运行离线；更新可用电脑",
+      "implemented": "读帧错误0、触轨比例0、去DC RMS约1047–1289；前台采集推进；双批备份/安装hash/恢复通过",
+      "unfinished": "ASR长语段延迟、真人可靠性、冷启动、2h/24h/72h长稳",
+      "priority": "P0",
+      "next_acceptance": "分开解码负载与声学假设；不从无人数据推导真人成功",
+      "evidence": "releases/batched-device-20261110/device-delivery-current.json"
+    }
+  ]
+}

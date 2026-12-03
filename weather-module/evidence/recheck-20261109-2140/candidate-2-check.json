@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-11-09T13:42:16.397508+00:00",
+  "receipt": {
+    "apk": "/root/work/xiaobai-ai/releases/weather-20261109-candidate-2/xiaobai-weather.apk",
+    "package": "com.xiaobai.weather",
+    "version_code": 1,
+    "bytes": 33109,
+    "sha256": "bbd21e67f3cecce82785ee3460e4bcdcaec4f864ff3db0637a5397b398437eac",
+    "signer_sha256": "3c187cc8da61c1f93022864b83bb4bd42f9d4cd57ae1d18b72290cd88c48b539",
+    "min_api": 19,
+    "dex": "035",
+    "v1_signature_verified": true,
+    "network_permission": true,
+    "installed": false,
+    "source_snapshot_verified": true,
+    "source_sha256": {
+      "module-api/aidl/com/xiaobai/module/IWeatherEvents.aidl": "f6f866f5ad2bbd5b6be3925fd61fe05273b137eb134e962262550a5a86bbef6b",
+      "module-api/aidl/com/xiaobai/module/IWeatherModule.aidl": "8b83e8b7eff123b6a0f699f6e3f945d49fcc2b54063118a02fbfabe201077587",
+      "module-api/build_snapshot.py": "0b12af38df3f8d467cd3bc62a7e425aa83b5984968124eb3c65293284363aeb5",
+      "module-api/src/com/xiaobai/module/WeatherContract.java": "6492c459f2a92202a1cceef499b7129423c9d3384db086877682da3f28f095fa",
+      "module-api/src/com/xiaobai/module/WeatherDates.java": "8437647a7ed5c251663bb8411617ce654857a745dcf1e08ffd7b6c98a4c527ad",
+      "weather-module/AndroidManifest.xml": "0bbd92dab7ecd1efebe91644aa0cd6ab45548af2ba516a8f1d8400d7a94d3f66",
+      "weather-module/build.py": "a6af39982ed0f81ac2f39506e5f290947b07ef127ffbf33c90ebd8cb81565fb8",
+      "weather-module/src/com/xiaobai/weather/WeatherCache.java": "42fee7fee024a9baf0ef1ecb23b6899dfedb47ad5f2baf204592c77e82054800",
+      "weather-module/src/com/xiaobai/weather/WeatherEngine.java": "a9759d260fc414510f5c064274147fe0628d73e75f20d054cfd97dde99ff2fc6",
+      "weather-module/src/com/xiaobai/weather/WeatherHttp.java": "836a4ab3b6f068d05a7ba08ffdc0660f034cc47c3854f16ebbce9f797a236abe",
+      "weather-module/src/com/xiaobai/weather/WeatherService.java": "012d0718c0c3a454344c0690fc6a771bafd1592f83e97e333d922416b3afef8d",
+      "weather-module/src/com/xiaobai/weather/WeatherTls.java": "22ec6275138a05c1927bdf8ccadc358484dcbfe7108f15c3d07cff61db091c03"
+    }
+  },
+  "actual_apk_sha256": "bbd21e67f3cecce82785ee3460e4bcdcaec4f864ff3db0637a5397b398437eac",
+  "inputs": [
+    {
+      "path": "module-api/aidl/com/xiaobai/module/IWeatherEvents.aidl",
+      "same": true
+    },
+    {
+      "path": "module-api/aidl/com/xiaobai/module/IWeatherModule.aidl",
+      "same": true
+    },
+    {
+      "path": "module-api/build_snapshot.py",
+      "same": true
+    },
+    {
+      "path": "module-api/src/com/xiaobai/module/WeatherContract.java",
+      "same": true
+    },
+    {
+      "path": "module-api/src/com/xiaobai/module/WeatherDates.java",
+      "same": true
+    },
+    {
+      "path": "weather-module/AndroidManifest.xml",
+      "same": true
+    },
+    {
+      "path": "weather-module/build.py",
+      "same": true
+    },
+    {
+      "path": "weather-module/src/com/xiaobai/weather/WeatherCache.java",
+      "same": true
+    },
+    {
+      "path": "weather-module/src/com/xiaobai/weather/WeatherEngine.java",
+      "same": true
+    },
+    {
+      "path": "weather-module/src/com/xiaobai/weather/WeatherHttp.java",
+      "same": true
+    },
+    {
+      "path": "weather-module/src/com/xiaobai/weather/WeatherService.java",
+      "same": true
+    },
+    {
+      "path": "weather-module/src/com/xiaobai/weather/WeatherTls.java",
+      "same": true
+    }
+  ]
+}
