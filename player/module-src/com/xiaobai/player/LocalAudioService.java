@@ -150,7 +150,7 @@ public final class LocalAudioService extends LocalModuleService
                 // Tell the core whether the ducked song survived the sentence: if it ended
                 // meanwhile, the core must not take the media ownership back.
                 spoken = new Bundle(spoken);
-                spoken.putBoolean("media_alive", engine.hasPlayer());
+                spoken.putBoolean("media_alive", engine.mediaAlive());
                 speechReq = null; speech.cancel();
             }
             publish(spoken, state, reason);
@@ -169,10 +169,23 @@ public final class LocalAudioService extends LocalModuleService
         }
         boolean terminal = state == LocalProtocol.COMPLETED || state == LocalProtocol.FAILED;
         if (terminal) {
-            active = null; control = null; speech.cancel();
+            active = null; control = null;
             // A song ending under a sentence is reported by the sentence's own completion
             // (media_alive=false); publishing both would close the core's token twice.
-            if (speechReq != null) return;
+            if (speechReq != null) {
+                // The sentence outlives the song only while its voice player is actually
+                // running. If it never started (still synthesizing or already cancelled),
+                // report it now; otherwise its completion never arrives and the core waits
+                // forever instead of advancing.
+                if (engine.hasVoice()) return;
+                Bundle spoken = new Bundle(speechReq);
+                spoken.putBoolean("media_alive", false);
+                speechReq = null;
+                speech.cancel();
+                publish(spoken, LocalProtocol.COMPLETED, "speech_aborted_by_media_end");
+                return;
+            }
+            speech.cancel();
         }
         // Allowlist numeric fields; neither URL nor synthesized text enters diagnostics.
         Log.i("LocalAudioEvents", "generation=" + request.getLong("generation") + " state=" + state

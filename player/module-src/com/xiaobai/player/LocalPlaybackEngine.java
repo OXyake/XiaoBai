@@ -172,6 +172,25 @@ public final class LocalPlaybackEngine {
         return !closed && current != null && !speech;
     }
     public boolean hasPlayer() { return player != null; }
+    public boolean hasVoice() { return voice != null; }
+    /**
+     * True when a ducked song can still be handed back after the sentence ends.
+     * A song parked on its last second is finished even if its completion callback
+     * has not run yet: the callback is queued behind the voice releasing the audio
+     * path, so hasPlayer() alone reports a dead song as alive and the core tries to
+     * resume it instead of advancing.
+     */
+    public boolean mediaAlive() {
+        if (player == null) return false;
+        boolean prep = preparing, pz = paused;
+        int p = -1, d = -1;
+        try { p = player.getCurrentPosition(); d = player.getDuration(); }
+        catch (RuntimeException e) { return true; }
+        boolean alive = prep || pz || (d > 0 && p < d - 1200);
+        Log.i("LocalAudioEvents", "media_alive=" + alive + " prep=" + prep + " paused=" + pz
+                + " pos=" + p + " dur=" + d);
+        return alive;
+    }
     private float levelGain() { return muted ? 0f : .1f + .09f * level; }
     /**
      * Speak on the second player while the song keeps running at half gain. The music
@@ -210,12 +229,22 @@ public final class LocalPlaybackEngine {
             created.start();
         } catch (Exception e) { endVoice(token, false); }
     }
-    private void endVoice(long token, boolean ok) {
+    private void endVoice(final long token, final boolean ok) {
         releaseVoice();
         ducked = false;
         try { if (player != null && !speech && !preparing) applyGain(); } catch (RuntimeException ignored) { }
-        events.event(token, ok ? LocalProtocol.COMPLETED : LocalProtocol.FAILED,
-                ok ? "speech_over_music" : "speech_failed");
+        // A song that reaches its end while ducked completes only AFTER the voice releases
+        // the audio path. Reporting the sentence's completion in the same tick sampled
+        // hasPlayer() while the dead-but-not-yet-released song was still non-null, so the
+        // core tried to resume a finished song and ended in a failed face instead of
+        // advancing. Let the song's completion callback land first, then report.
+        main.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (closed) return;
+                events.event(token, ok ? LocalProtocol.COMPLETED : LocalProtocol.FAILED,
+                        ok ? "speech_over_music" : "speech_failed");
+            }
+        }, 250L);
     }
     private void releaseVoice() {
         MediaPlayer current = voice; voice = null;
@@ -464,9 +493,14 @@ public final class LocalPlaybackEngine {
             try { out.write(Integer.toString(position).getBytes("UTF-8")); } finally { out.close(); }
         } catch (Exception ignored) { }
     }
-    private void release() {
+    private void release() { release(true); }
+    private void release(boolean stopVoice) {
         main.removeCallbacks(publishState); clearNow();
-        releaseAcknowledgement(); releaseVoice();
+        releaseAcknowledgement();
+        if (stopVoice) releaseVoice();
+        // The sentence over a song must outlive the song: its own COMPLETED(media_alive=false)
+        // is what tells the core to advance. If the song tears the voice down here, that event
+        // never arrives and auto-next never runs.
         if (deadline != null) main.removeCallbacks(deadline);
         deadline = null;
         naviKey = null; naviTarget = 0; lastNaviSave = 0; seekingNavi = false;
@@ -591,7 +625,7 @@ public final class LocalPlaybackEngine {
             if (value != player || !owner.current(value, generation)) return;
             if (owner.naviTarget > 0) { owner.failure(generation, "navi_seek_failed"); return; }
             if (owner.naviKey != null) owner.clearNaviMark();
-            owner.sample(); owner.clearProgress(); owner.release();
+            owner.sample(); owner.clearProgress(); owner.release(false);
             owner.emit(LocalProtocol.COMPLETED, "");
         }
         @Override public boolean onError(MediaPlayer value, int what, int extra) {

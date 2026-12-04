@@ -1,0 +1,247 @@
+#!/system/bin/sh
+# v2 panel adapter; no player, host brain, shell eval or raw motor commands.
+BB=${XB_BUSYBOX:-/system/xbin/busybox}
+AM=${XB_AM:-/system/bin/am}
+PS=${XB_PS:-/system/bin/ps}
+DUMPSYS=${XB_DUMPSYS:-/system/bin/dumpsys}
+STATE=${XB_STATE:-/data/data/com.xiaobai.player/files/playback-state.json}
+MIXER=${XB_MIXER:-http://127.0.0.1:8766/cgi-bin/mixer}
+
+mixer_json() {
+    if [ -n "${XB_MIXER_CALL:-}" ]; then "$XB_MIXER_CALL" "$1" 2>/dev/null
+    else "$BB" wget -q -O - "$MIXER$1" 2>/dev/null; fi
+}
+mixer_num() { "$BB" printf '%s\n' "$1" | "$BB" awk -v k="$2" 'BEGIN{FS="[:,{}]"}
+ { for(i=1;i<NF;i++){ gsub(/[ \t\r\n"]/,"",$i); gsub(/[ \t\r\n"]/,"",$(i+1));
+   if($i==k && $(i+1) ~ /^[0-9]+$/){ print $(i+1); exit } } }'; }
+respond() {
+    "$BB" printf 'Status: %s\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n%s\n' "$1" "$2"
+    exit 0
+}
+bad() { respond '400 Bad Request' '{"status":"error","error":"invalid_request"}'; }
+# [opt4] 面板每 2.5s 拉一次 status（约 3.5 万次/天），原来每次都跑：
+#   ps|awk 扫 /proc、dumpsys battery（Java binder）、以及一次到 8766 的 HTTP 往返
+#   （桥内还要 fork CGI + 2~3 次 tinymix）。以下改为等价的轻量读取。
+MIXBIN=${XB_TINYMIX:-/system/bin/tinymix}
+CAPSYS=/sys/class/power_supply/battery/capacity
+
+# 电量：优先读 sysfs（无 binder、无子进程解析），失败再退回 dumpsys
+batt_read() {
+    v=$("$BB" cat "$CAPSYS" 2>/dev/null | "$BB" tr -dc "0-9")
+    case "$v" in
+        ''|*[!0-9]*)
+            v=$("$DUMPSYS" battery 2>/dev/null | "$BB" awk '$1=="level:" && $2 ~ /^[0-9]+$/ {print $2;exit}') ;;
+    esac
+    case "$v" in ""|*[!0-9]*) echo null ;; *) if [ "$v" -le 100 ]; then echo "$v"; else echo null; fi ;; esac
+}
+
+# 音量：直接读 tinymix，省掉 wget -> httpd fork -> CGI shell 这一整条链路
+# [dplan] 设备 /system/bin/sh 无 printf 内建，必须走 $BB printf（此前静默失败回落桥）
+mixer_direct_json() {
+    m=$("$MIXBIN" 0 2>/dev/null | "$BB" sed -n 's/^[^:]*: *\([0-9][0-9]*\).*/\1/p')
+    [ -n "$m" ] || return 1
+    l=$("$MIXBIN" 9 2>/dev/null | "$BB" sed -n 's/^[^:]*: *\([0-9][0-9]*\).*/\1/p')
+    [ -n "$l" ] || return 1
+    "$BB" printf '{"ok":true,"master":%s,"lineout":%s}' "$m" "$l"
+}
+core_running() { "$BB" pidof com.xiaobai.core >/dev/null 2>&1 && return 0; "$PS" 2>/dev/null | "$BB" awk '$NF == "com.xiaobai.core" {found=1} END {exit !found}'; }
+# [navi] 在线曲库搜索：只读 Navidrome search3，返回可点的结果列表；凭据只在进程内读取，不回显、不落日志。
+navi_enc() { "$BB" printf '%s' "$1" | "$BB" od -An -tx1 -v | "$BB" tr -d ' \n' | "$BB" sed 's/../%&/g'; }
+navi_search() {
+    cfg=$("$BB" cat /data/data/com.xiaobai.bilimusic/music_config.json 2>/dev/null)
+    val() { "$BB" printf '%s' "$cfg" | "$BB" grep -o "\"$1\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | "$BB" head -n1 | "$BB" sed 's/^[^:]*:[[:space:]]*"//; s/"$//'; }
+    base=$(val navidrome_base_url); user=$(val navidrome_user); pass=$(val navidrome_password)
+    case "$base" in http://*|https://*) ;; *) respond '503 Service Unavailable' '{"status":"error","error":"navidrome_not_configured"}' ;; esac
+    [ -n "$user" ] && [ -n "$pass" ] || respond '503 Service Unavailable' '{"status":"error","error":"navidrome_not_configured"}'
+    salt=$("$BB" od -An -N4 -tx1 /dev/urandom | "$BB" tr -d ' \n')
+    tok=$("$BB" printf '%s%s' "$pass" "$salt" | "$BB" md5sum | "$BB" cut -c1-32)
+    url="$base/rest/search3.view?u=$(navi_enc "$user")&t=$tok&s=$salt&v=1.16.1&c=xiaobai&f=json&songCount=12&artistCount=0&albumCount=0&query=$(navi_enc "$1")"
+    raw=$("$BB" wget -q -O - "$url" 2>/dev/null)
+    case "$raw" in *'"song"'*) ;; *) respond '502 Bad Gateway' '{"status":"error","error":"upstream_failed"}' ;; esac
+    items=$("$BB" printf '%s' "$raw" | "$BB" sed 's/},[[:space:]]*{/}\
+{/g' | "$BB" grep -F '"title"' | while IFS= read -r l; do
+        id=$("$BB" printf '%s' "$l" | "$BB" sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
+        t=$("$BB" printf '%s' "$l" | "$BB" sed -n 's/.*"title":"\([^"]*\)".*/\1/p')
+        a=$("$BB" printf '%s' "$l" | "$BB" sed -n 's/.*"artist":"\([^"]*\)".*/\1/p')
+        d=$("$BB" printf '%s' "$l" | "$BB" sed -n 's/.*"duration":\([0-9][0-9]*\).*/\1/p')
+        [ -n "$t" ] || continue
+        "$BB" printf '{"id":"%s","title":"%s","artist":"%s","duration":%s}\n' "$id" "$t" "$a" "${d:-0}"
+    done | "$BB" sed 's/}$/},/; $s/,$//')
+    [ -n "$items" ] || respond '200 OK' '{"status":"ok","items":[]}'
+    respond '200 OK' "{\"status\":\"ok\",\"items\":[$items]}"
+}
+# Mutations require a same-origin POST and a custom header (no CORS granted).
+case "${REQUEST_METHOD:-}" in
+ GET) [ "${QUERY_STRING:-}" = action=status ] || respond '405 Method Not Allowed' '{"status":"error","error":"use_post"}'; data=action=status ;;
+ POST)
+    [ "${HTTP_X_XIAOBAI_PANEL:-}" = v2 ] || respond '403 Forbidden' '{"status":"error","error":"panel_header_required"}'
+    case "${HTTP_HOST:-}" in ''|*[!a-zA-Z0-9.:[\]-]*) bad ;; esac
+    case "${HTTP_ORIGIN:-}" in "http://${HTTP_HOST}"|"https://${HTTP_HOST}") ;; *) respond '403 Forbidden' '{"status":"error","error":"origin_rejected"}' ;; esac
+    case "${CONTENT_TYPE:-}" in application/x-www-form-urlencoded*) ;; *) bad ;; esac
+    case "${CONTENT_LENGTH:-}" in ''|*[!0-9]*) bad ;; esac
+    [ "${#CONTENT_LENGTH}" -le 4 ] && [ "$CONTENT_LENGTH" -gt 0 ] && [ "$CONTENT_LENGTH" -le 4096 ] || bad
+    data=$("$BB" dd bs=1 count="$CONTENT_LENGTH" 2>/dev/null) || bad
+    [ "${#data}" -eq "$CONTENT_LENGTH" ] || bad
+    ;;
+ *) respond '405 Method Not Allowed' '{"status":"error","error":"method_not_allowed"}' ;;
+esac
+A= Q= CITY= SOURCE= D= seen='|'
+MODEL= PERSONA= MAXC= RT= CT= APIKEY= AIPROVIDER=
+while [ -n "$data" ]; do
+    pair=${data%%&*}; case "$data" in *'&'*) data=${data#*&} ;; *) data= ;; esac
+    case "$pair" in *=*) key=${pair%%=*}; value=${pair#*=} ;; *) bad ;; esac
+    case "$seen" in *"|$key|"*) bad ;; esac
+    seen="$seen$key|"
+    case "$key" in action|q|city|source|dir|model|persona|maxchars|rtimeout|ctimeout|apikey|provider) ;; *) bad ;; esac
+    # Reject malformed escapes, embedded NUL and control bytes before decoding.
+    rem=$("$BB" printf '%s' "$value" | "$BB" sed 's/%[0-9A-Fa-f][0-9A-Fa-f]//g')
+    case "$rem" in *%*) bad ;; esac
+    if "$BB" printf '%s' "$value" | "$BB" grep -qiE '%(0[0-9a-f]|1[0-9a-f]|7f)'; then bad; fi
+    value=$("$BB" printf '%s' "$value" | "$BB" sed 's/+/\%20/g')
+    value=$("$BB" httpd -d "$value") || bad
+    if "$BB" printf '%s' "$value" | LC_ALL=C "$BB" grep -q '[[:cntrl:]]'; then bad; fi
+    [ "${#value}" -le 512 ] || bad
+    case "$key" in action) A=$value ;; q) Q=$value ;; city) CITY=$value ;; source) SOURCE=$value ;; dir) D=$value ;; model) MODEL=$value ;; persona) PERSONA=$value ;; maxchars) MAXC=$value ;; rtimeout) RT=$value ;; ctimeout) CT=$value ;; apikey) APIKEY=$value ;; provider) AIPROVIDER=$value ;; esac
+done
+if [ "$A" = status ]; then
+    core=stopped; core_running && core=running
+    batt=$(batt_read)
+    case "$batt" in ''|*[!0-9]*) batt=null ;; *) [ "$batt" -le 100 ] || batt=null ;; esac
+    # Only whitelisted numeric/boolean telemetry; never transcripts or media URLs.
+    telemetry=$("$BB" awk 'BEGIN {FS="[:,{}]"; sep=""; printf "{"}
+      {for(i=1;i<NF;i++){k=$i;gsub(/[ \t\r\n"]/,"",k);v=$(i+1);gsub(/[ \t\r\n"]/,"",v);
+      if(k ~ /^(elapsed_ms|generation|state|position_ms|duration_ms|playing|preparing|paused|has_player|muted|gain)$/ && v ~ /^(-?[0-9]+(\.[0-9]+)?|true|false)$/){printf "%s\"%s\":%s",sep,k,v;sep=","}}}
+      END {printf "}"}' "$STATE" 2>/dev/null)
+    [ -n "$telemetry" ] || telemetry='{}'
+    mixer='null'
+    current=$(mixer_direct_json) || current=$(mixer_json '')
+    m=$(mixer_num "$current" master); l=$(mixer_num "$current" lineout)
+    # [dplan] 漂移自愈：master/lineout 不一致（codec 路由重配重写过 lineout）时，
+    # 经桥 resync=1 双归一；30s 节流，稳态零额外开销（仅 status 读回时顺带判断）。
+    RSL=/data/local/tmp/xiaobai-resync.last
+    case "$m$l" in ''|*[!0-9]*) : ;;
+    *)
+        exp_step=$(( (m * 30 + 63) / 126 )); [ "$exp_step" -lt 3 ] && exp_step=3; [ "$exp_step" -gt 15 ] && exp_step=15
+        exp_lineout=$(( exp_step * 31 / 15 ))
+        drift=$(( l - exp_lineout )); [ "$drift" -lt 0 ] && drift=$(( 0 - drift ))
+        if [ "$drift" -gt 1 ]; then
+            now=$("$BB" date +%s 2>/dev/null)
+            last=$("$BB" cat "$RSL" 2>/dev/null)
+            case "$last" in ''|*[!0-9]*) last=0 ;; esac
+            case "$now" in ''|*[!0-9]*) now=0 ;; esac
+            if [ $(( now - last )) -ge 30 ]; then
+                "$BB" timeout 3 "$BB" wget -q -O /dev/null "$MIXER?resync=1" 2>/dev/null
+                [ "$now" != 0 ] && "$BB" printf '%s\n' "$now" > "$RSL" 2>/dev/null
+                # resync 后重读，回报自愈后的值
+                current2=$(mixer_direct_json) || current2=$current
+                m2=$(mixer_num "$current2" master); l2=$(mixer_num "$current2" lineout)
+                [ -n "$m2" ] && m=$m2; [ -n "$l2" ] && l=$l2
+            fi
+        fi
+        [ -n "$m" ] && [ -n "$l" ] && mixer="{\"master\":$m,\"lineout\":$l}"
+    ;;
+    esac
+    dlg=off
+    cfgf=/data/data/com.xiaobai.core/files/voice-config.json
+    if [ -r "$cfgf" ]; then
+        dm=$("$BB" sed -n 's/.*"model": *"\([^"]*\)".*/\1/p' "$cfgf" 2>/dev/null | "$BB" head -n1)
+        [ -n "$dm" ] && dlg=$dm
+    fi
+    # 音量档位（1..15，下限 3）与充电态：前端滑杆直接用，免去页面自己换算
+    lvl=null
+    case "$l" in ''|*[!0-9]*) : ;; *) lvl=$(( (l * 15 + 15) / 31 )); [ "$lvl" -lt 3 ] && lvl=3; [ "$lvl" -gt 15 ] && lvl=15 ;; esac
+    chg=false
+    cs=$("$BB" cat /sys/class/power_supply/battery/status 2>/dev/null)
+    case "$cs" in Charging|Full|charging|full) chg=true ;; esac
+    respond '200 OK' "{\"status\":\"ok\",\"panel_version\":\"4143-v5\",\"core\":\"$core\",\"battery\":$batt,\"charging\":$chg,\"playback\":$telemetry,\"mixer\":$mixer,\"level\":$lvl,\"dialogue\":\"$dlg\",\"search_list\":false}"
+fi
+[ "${REQUEST_METHOD:-}" = POST ] || bad
+CFG=/data/data/com.xiaobai.core/files/voice-config.json
+KEYF=/data/data/com.xiaobai.core/files/zhipu.key
+cfg_get() {
+    "$BB" sed -n "s/^ *\"$1\": *\"\{0,1\}\([^,\"]*\)\"\{0,1\},\{0,1\}\$/\1/p" "$CFG" 2>/dev/null | "$BB" head -n1
+}
+json_escape() { "$BB" printf '%s' "$1" | "$BB" sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | "$BB" tr -d '\r\n'; }
+# Read-only AI view: configuration (key never leaves the device) plus the last
+# recogniser / router / cloud-chat lines so the panel shows reality, not guesses.
+if [ "$A" = ai_status ]; then
+    MODE=$(cfg_get mode); MODEL=$(cfg_get model); MAXC=$(cfg_get max_chars)
+    RT=$(cfg_get read_timeout_ms); CT=$(cfg_get connect_timeout_ms); PERSONA=$(cfg_get persona)
+    KEY_SET=false; KEY_TAIL=
+    if [ -f "$KEYF" ]; then
+        KEY_SET=true
+        tail4=$("$BB" tail -c 4 "$KEYF" 2>/dev/null)
+        case "$tail4" in ''|*[!A-Za-z0-9._-]*) KEY_TAIL=;; *) KEY_TAIL=$tail4 ;; esac
+    fi
+    case "$MODE" in direct|proxy) ;; '') MODE=off ;; *) MODE=off ;; esac
+    [ -n "$MODEL" ] || MODEL=-
+    recent=$(/system/bin/logcat -d -v time -t 600 2>/dev/null \
+        | "$BB" grep -aE "CHAT_ASK|CHAT_DONE|ROUTE kind=|ASR_FINAL|ASR_STAGES|WEATHER_" \
+        | "$BB" tail -n 10 | "$BB" grep -a . | "$BB" tr -d '"\\\r')
+    arr=$("$BB" printf '%s\n' "$recent" | "$BB" awk 'BEGIN{printf "["; s=""} {gsub(/\t/," "); printf "%s\"%s\"", s, $0; s=","} END{printf "]"}')
+    [ -n "$arr" ] || arr='[]'
+    respond '200 OK' "{\"status\":\"ok\",\"mode\":\"$MODE\",\"model\":\"$(json_escape "$MODEL")\",\"max_chars\":\"$MAXC\",\"read_timeout_ms\":\"$RT\",\"connect_timeout_ms\":\"$CT\",\"persona\":\"$(json_escape "$PERSONA")\",\"key_set\":$KEY_SET,\"key_tail\":\"$KEY_TAIL\",\"raw_config\":\"$(json_escape "$("$BB" cat "$CFG" 2>/dev/null)")\",\"recent\":$arr}"
+fi
+if [ "$A" = ai_config ]; then
+    cur_model=$(cfg_get model); cur_max=$(cfg_get max_chars)
+    cur_rt=$(cfg_get read_timeout_ms); cur_ct=$(cfg_get connect_timeout_ms)
+    cur_persona=$(cfg_get persona)
+    [ -n "$MODEL" ] || MODEL=$cur_model
+    [ -n "$MAXC" ] || MAXC=$cur_max
+    [ -n "$RT" ] || RT=$cur_rt
+    [ -n "$CT" ] || CT=$cur_ct
+    [ -n "$PERSONA" ] || PERSONA=$cur_persona
+    case "$AIPROVIDER" in ''|direct) MODE=direct ;; proxy) MODE=proxy ;; *) bad ;; esac
+    case "$MODEL" in ''|*[!A-Za-z0-9._-]*) bad ;; esac
+    [ "${#MODEL}" -le 40 ] || bad
+    for n in "$MAXC" "$RT" "$CT"; do case "$n" in ''|*[!0-9]*) bad ;; esac; done
+    [ "$MAXC" -ge 10 ] && [ "$MAXC" -le 200 ] || bad
+    [ "$RT" -ge 1000 ] && [ "$RT" -le 15000 ] || bad
+    [ "$CT" -ge 500 ] && [ "$CT" -le 5000 ] || bad
+    case "$PERSONA" in *'"'*|*'\\'*|*'<'*|*'>'*) bad ;; esac
+    [ "${#PERSONA}" -le 160 ] || bad
+    if [ -n "$APIKEY" ]; then
+        case "$APIKEY" in *[!A-Za-z0-9._-]*) bad ;; esac
+        [ "${#APIKEY}" -ge 20 ] && [ "${#APIKEY}" -le 100 ] || bad
+    fi
+    T=${CFG}.tmp
+    umask 077
+    if ! "$BB" printf '{\n  "llm": {\n    "enabled": true,\n    "mode": "%s",\n    "api_key_file": "%s",\n    "model": "%s",\n    "max_chars": %s,\n    "read_timeout_ms": %s,\n    "connect_timeout_ms": %s,\n    "persona": "%s"\n  },\n  "selftest": ""\n}\n' "$MODE" "$KEYF" "$MODEL" "$MAXC" "$RT" "$CT" "$PERSONA" > "$T" 2>/dev/null; then
+        respond '503 Service Unavailable' '{"status":"error","error":"config_write_failed"}'
+    fi
+    "$BB" chown 10055:10055 "$T" 2>/dev/null; "$BB" chmod 600 "$T" 2>/dev/null
+    "$BB" mv -f "$T" "$CFG" 2>/dev/null || respond '503 Service Unavailable' '{"status":"error","error":"config_commit_failed"}'
+    if [ -n "$APIKEY" ]; then
+        K=${KEYF}.tmp
+        if "$BB" printf '%s' "$APIKEY" > "$K" 2>/dev/null; then
+            "$BB" chown 10055:10055 "$K" 2>/dev/null; "$BB" chmod 600 "$K" 2>/dev/null
+            "$BB" mv -f "$K" "$KEYF" 2>/dev/null || bad
+        else bad; fi
+    fi
+    respond '202 Accepted' "{\"status\":\"accepted\",\"message\":\"AI 配置已写入设备；重启核心后生效。\",\"mode\":\"$MODE\",\"model\":\"$MODEL\"}"
+fi
+if [ "$A" = ai_restart ]; then
+    "$AM" force-stop com.xiaobai.core >/dev/null 2>&1
+    "$BB" sleep 1
+    "$AM" broadcast -a android.intent.action.BOOT_COMPLETED -n com.xiaobai.core/.BootReceiver >/dev/null 2>&1
+    respond '202 Accepted' '{"status":"accepted","message":"核心已重启，正在加载新配置。"}'
+fi
+case "$SOURCE" in ''|auto) prefix= ;; bili|bilibili) prefix='B站' ;; navi|navidrome) prefix='Navi' ;; netease) prefix='网易云' ;; qq|qqmusic) prefix='QQ音乐' ;; local) prefix='本地' ;; *) bad ;; esac
+case "$A" in
+ command) [ -n "$Q" ] || bad; CMD="小白小白$Q" ;;
+ play) [ -n "$Q" ] || bad; CMD="小白小白${prefix}播放$Q" ;;
+ story) [ -n "$Q" ] || bad; CMD="小白小白讲$Q" ;;
+ weather) CMD="小白小白${CITY:-上海}天气" ;;
+ stop) CMD='停止' ;; pause) CMD='暂停' ;; resume) CMD='继续播放' ;;
+ vol_up) CMD='小白小白声音大一点' ;; vol_down) CMD='小白小白声音小一点' ;;
+ turn) case "$D" in left) CMD='小白小白向左看' ;; right) CMD='小白小白向右看' ;; center) CMD='小白小白回正' ;; *) bad ;; esac ;;
+ volume) case "$Q" in ''|*[!0-9]*) bad ;; esac; [ "$Q" -ge 1 ] && [ "$Q" -le 15 ] || bad; CMD="小白小白声音调到$Q" ;;
+ search_music)
+    [ -n "$Q" ] || respond '400 Bad Request' '{"status":"error","error":"query_required"}'
+    navi_search "$Q" ;;
+ *) bad ;;
+esac
+core_running || respond '503 Service Unavailable' '{"status":"error","error":"core_not_running"}'
+result=$("$AM" broadcast -a com.xiaobai.core.COMMAND_V1 -n com.xiaobai.core/.CommandReceiver --es text "$CMD" 2>&1)
+case "$result" in *Exception*|*Error*|*Permission*|*denied*) respond '503 Service Unavailable' '{"status":"error","error":"dispatch_failed"}' ;; esac
+case "$result" in *'Broadcast completed:'*) respond '202 Accepted' '{"status":"accepted","message":"指令已发送，执行结果以机器人响应和播放器状态为准。"}' ;; *) respond '503 Service Unavailable' '{"status":"error","error":"dispatch_failed"}' ;; esac

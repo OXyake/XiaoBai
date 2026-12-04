@@ -175,6 +175,8 @@ public final class CoreService extends Service implements CoreController.Weather
     private volatile boolean outputMedia;
     /** The current sentence was spoken over a still-running song. */
     private volatile boolean duckedMedia;
+    /** Media token handed back after a ducked sentence, awaiting RESUMED/REJECTED. */
+    private volatile long duckResumeToken;
     private volatile long outputToken;
     private long sceneToken;
     private String motionRetryCue;
@@ -2411,7 +2413,13 @@ public final class CoreService extends Service implements CoreController.Weather
                 owner.clearDeadline(); owner.outputPending = false; owner.outputMedia = false; owner.outputToken = 0;
                 owner.controller.finished(token, true, SystemClock.elapsedRealtime());
                 // Completion may synchronously create a new random query/output.
-                if (!owner.state.current(token)) return;
+                if (!owner.state.current(token)) {
+                    Log.i("XiaobaiCore", "COMPLETE_STALE token=" + token + " gen=" + owner.state.generation()
+                            + " ducked=" + owner.duckedMedia + " media=" + owner.activeMedia);
+                    return;
+                }
+                Log.i("XiaobaiCore", "COMPLETE token=" + token + " wasMedia=" + wasMedia
+                        + " ducked=" + owner.duckedMedia + " media=" + owner.activeMedia);
                 if (wasMedia) {
                     String finished = owner.activeMedia;
                     owner.activeMedia = null;
@@ -2426,6 +2434,7 @@ public final class CoreService extends Service implements CoreController.Weather
                     boolean alive = event.getBoolean("media_alive", true);
                     boolean resumed = alive && owner.state.continueMedia(token, SystemClock.elapsedRealtime());
                     if (resumed) {
+                        owner.duckResumeToken = token;
                         owner.outputToken = token; owner.outputPending = true; owner.outputMedia = true;
                         owner.sendScene(token, 104, BiliMusicContract.MOTION_GENTLE_SWAY);
                     } else {
@@ -2442,9 +2451,25 @@ public final class CoreService extends Service implements CoreController.Weather
                 NowPlaying.clear();
                 owner.activeMedia = null;
                 owner.controller.stop(SystemClock.elapsedRealtime());
-            } else if (kind == LocalProtocol.FAILED || kind == LocalProtocol.REJECTED) owner.failed(token);
-            else if (scene != null) owner.sendScene(token, scene.face,
+            } else if (kind == LocalProtocol.FAILED || kind == LocalProtocol.REJECTED) {
+                if (token != 0 && token == owner.duckResumeToken) {
+                    // The song ended between the sentence's start and its end, so the
+                    // player no longer has a player to resume. That is a finished
+                    // song, not a voice failure: advance instead of showing face 120.
+                    owner.duckResumeToken = 0;
+                    owner.duckedMedia = false;
+                    String finished = owner.activeMedia;
+                    owner.activeMedia = null;
+                    NowPlaying.clear();
+                    owner.sendScene(token, 102, BiliMusicContract.MOTION_TURN_CENTER);
+                    if (finished != null && finished.startsWith("music/")) owner.autoNext();
+                } else owner.failed(token);
+            }
+            else if (scene != null) {
+                if (token != 0 && token == owner.duckResumeToken) owner.duckResumeToken = 0;
+                owner.sendScene(token, scene.face,
                     kind == LocalProtocol.RESUMED && owner.outputMedia ? BiliMusicContract.MOTION_GENTLE_SWAY : "hold");
+            }
         }
     }
     private static final class AudioLost implements Runnable {

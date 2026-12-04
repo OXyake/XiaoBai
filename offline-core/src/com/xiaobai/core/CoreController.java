@@ -239,6 +239,8 @@ public final class CoreController {
      */
     void autoAdvance() {
         Decision next = router.adjacent(lastMediaKind == null ? "music" : lastMediaKind, 1, false);
+        android.util.Log.i("XiaobaiCore", "AUTO_ADVANCE kind=" + lastMediaKind
+                + " next=" + (next == null ? "null" : next.kind));
         if (next == null) return;
         startDecision(next, android.os.SystemClock.elapsedRealtime());
     }

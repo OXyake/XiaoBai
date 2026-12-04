@@ -146,6 +146,8 @@ public abstract class LocalModuleService extends Service {
         event.putString("request_id", request.getString("request_id"));
         event.putLong("generation", request.getLong("generation")); event.putInt("state", state);
         event.putInt("op", request.getInt("op")); event.putBoolean("speech", request.getBoolean("speech", false));
+        // Live media state must survive the whitelist: the core decides duck-resume vs next-track from it.
+        event.putBoolean("media_alive", request.getBoolean("media_alive", true));
         event.putString("reason", reason == null ? "" : reason.substring(0, Math.min(64, reason.length())));
         try { target.onEvent(event); } catch (RemoteException e) { clientDied(targetEpoch); }
     }

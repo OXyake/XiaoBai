@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.xiaobai.core" android:versionCode="95" android:versionName="1.05-stewardguard">
+    package="com.xiaobai.core" android:versionCode="96" android:versionName="1.06-duckadv">
     <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
     <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
     <uses-permission android:name="com.xiaobai.permission.SHOW_PANEL" />
