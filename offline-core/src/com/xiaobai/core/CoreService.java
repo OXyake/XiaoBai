@@ -100,6 +100,11 @@ public final class CoreService extends Service implements CoreController.Weather
     private volatile boolean asleep;
     /** Set on sleep, cleared only once the sleeping face actually reached the panel. */
     private volatile boolean sleepFacePending;
+    /** Battery reminder policy: speak only under 20%, at most once every 4 hours. */
+    private static final int LOW_BATTERY_PERCENT = 20;
+    private static final long LOW_BATTERY_GAP_MS = 4 * 60 * 60 * 1000L;
+    private long lowBatterySpokeAt;
+    private boolean lowBatteryArmed = true;
     /** Idle scan: cheap, main-thread, and never blocks capture or Binder. */
     private final Runnable idleCheck = new Runnable() {
         @Override public void run() {
@@ -116,6 +121,8 @@ public final class CoreService extends Service implements CoreController.Weather
             if (asleep) sendSleepFace();
             else if (PowerPolicy.shouldSleep(now, lastActivityAt, enabled, asleep, busy, idle))
                 enterSleep();
+            mediaStaleCheck(now);
+            batteryReminder(now);
             main.postDelayed(this, PowerPolicy.TICK_MS);
         }
     };
@@ -608,6 +615,40 @@ public final class CoreService extends Service implements CoreController.Weather
         router.setCharging(charging);
         return level >= 0 && scale > 0 ? Math.min(100, (int)(level * 100L / scale)) : -1;
     }
+    /**
+     * Last-resort net for a lost module event: nothing here plays longer than 45 minutes,
+     * so a song that has "played" that long without any event is a stuck flag, and a stuck
+     * flag blocks sleep forever (observed: media=true for 70 minutes, panel held awake).
+     */
+    private static final long MEDIA_STALE_MS = 45 * 60 * 1000L;
+    private long mediaSeenSince;
+    private void mediaStaleCheck(long now) {
+        if (!state.media() || state.paused()) { mediaSeenSince = 0L; return; }
+        if (mediaSeenSince == 0L) { mediaSeenSince = now; return; }
+        if (now - mediaSeenSince < MEDIA_STALE_MS) return;
+        Log.i(TAG, "MEDIA_STALE media_ms=" + (now - mediaSeenSince) + " gen=" + state.generation());
+        mediaSeenSince = 0L;
+        cancelOutput();
+        sendScene(Math.max(1L, state.generation()), 102, "hold");
+    }
+
+    /**
+     * Owner policy: stay silent about battery unless it is actually running out.
+     * No announcement at 100% or while charging; one reminder below 20%, repeated
+     * only after the pack has been back above 25% and four hours have passed.
+     */
+    private void batteryReminder(long now) {
+        int percent = battery();
+        if (percent < 0) return;
+        if (percent >= LOW_BATTERY_PERCENT + 5) lowBatteryArmed = true;
+        if (!lowBatteryArmed || percent >= LOW_BATTERY_PERCENT) return;
+        if (router.charging() || state.media() || state.hasOutput() || outputPending) return;
+        if (lowBatterySpokeAt != 0 && now - lowBatterySpokeAt < LOW_BATTERY_GAP_MS) return;
+        lowBatterySpokeAt = now;
+        lowBatteryArmed = false;
+        Log.i(TAG, "LOWBAT_ANNOUNCE percent=" + percent);
+        controller.announce("电量不多了，还剩百分之" + percent + "，记得充电哦。", now, false);
+    }
     private void status(String text) {
         if (Looper.myLooper() != Looper.getMainLooper()) { main.post(new StatusTask(this, text)); return; }
         if (destroyed) return;
@@ -706,6 +747,12 @@ public final class CoreService extends Service implements CoreController.Weather
         pendingMusicKeyword = null; musicToken = 0;
         if (musicClient != null) musicClient.cancel();
         clearDeadline(); outputPending = false; outputMedia = false; outputToken = 0;
+        // Stopping locally must also clear the shared media flag: a stop whose module
+        // event never arrives used to leave state.media() true, which blocks sleep.
+        // Never route this through controller.stop(): that calls cancelOutput() again
+        // and the two re-entered each other until StackOverflowError (core died 3x and
+        // the panel went black on every wake). Clear the flags in place instead.
+        if (!keepMedia) state.dropOutputFlags();
         if (!keepMedia && !destroyed && audioReady) audio.send(request(LocalProtocol.STOP, state.generation()), null);
         interactionMotionCue = null; interactionMotionToken = 0;
         // Every hardware command must carry the same monotonic base (sceneToken, wall clock):
@@ -1835,6 +1882,13 @@ public final class CoreService extends Service implements CoreController.Weather
         String k = keyword == null ? "" : keyword.trim();
         // Media keys are local keywords, not transcripts: while music plays the mic is
         // full of the music itself and recognition returns garbage.
+        // Battery answers only inside an active exchange (wake word within 12s). Six idle
+        // "电量" hits answered "百分之100…正在充电" out of nowhere on 12-04/12-05; the owner
+        // wants silence about battery except a reminder below 20%.
+        if (k.contains("电量") && !asleep && SystemClock.elapsedRealtime() - wakeAt < 12000L) {
+            main.post(new Runnable() { public void run() { text("电量"); } });
+            return;
+        }
         if (k.contains("暂停")) { main.post(new MediaKeyTask(this, LocalProtocol.PAUSE, "好，暂停。")); return; }
         if (k.contains("停止")) { main.post(new MediaKeyTask(this, LocalProtocol.STOP, "好，停止播放。")); return; }
         main.post(new WakeTask(this));
@@ -2447,10 +2501,18 @@ public final class CoreService extends Service implements CoreController.Weather
                 } else {
                     owner.sendScene(token, owner.selectedFace);
                 }
-            } else if (kind == LocalProtocol.STOPPED && scene != null) {
+            } else if (kind == LocalProtocol.STOPPED) {
+                // A stop is final whatever the timeline knows: the panel/voice stop path
+                // reached the module without a scene, and gating on scene left media=true
+                // for good (no sleep, music face repainted every 20s, panel never dimmed).
                 NowPlaying.clear();
                 owner.activeMedia = null;
+                owner.duckedMedia = false; owner.duckResumeToken = 0;
+                owner.outputMedia = false; owner.outputPending = false; owner.outputToken = 0;
+                owner.clearDeadline();
                 owner.controller.stop(SystemClock.elapsedRealtime());
+                if (scene == null) owner.sendScene(Math.max(1L, owner.state.generation()), 102,
+                        BiliMusicContract.MOTION_TURN_CENTER);
             } else if (kind == LocalProtocol.FAILED || kind == LocalProtocol.REJECTED) {
                 if (token != 0 && token == owner.duckResumeToken) {
                     // The song ended between the sentence's start and its end, so the

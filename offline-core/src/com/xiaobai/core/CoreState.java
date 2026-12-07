@@ -91,6 +91,13 @@ public final class CoreState {
         return token;
     }
 
+    /**
+     * Clear only the output flags that gate sleep, without touching generation or the
+     * token a caller has just begun: cancelOutput() runs right after begin() in every
+     * decision, so dropping outputActive here would orphan the fresh token.
+     */
+    public synchronized void dropOutputFlags() { media = false; paused = false; }
+
     public synchronized long stop(long now) {
         generation++;
         outputActive = false;
