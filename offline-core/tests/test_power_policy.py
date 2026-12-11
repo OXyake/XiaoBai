@@ -31,8 +31,16 @@ public class PowerProbe {
         check(!PowerPolicy.shouldSleep(0L, 0L, true, false, false, idle), "fresh activity must not sleep");
         check(!PowerPolicy.shouldSleep(idle - 1L, 0L, true, false, false, idle), "one ms early must not sleep");
         check(PowerPolicy.shouldSleep(idle, 0L, true, false, false, idle), "full idle window must sleep");
-        // Never sleep over a song, a spoken answer, or a paused-but-owned player.
+        // Never sleep over a song or a spoken answer; a paused song may sleep.
         check(!PowerPolicy.shouldSleep(999999L, 0L, true, false, true, idle), "output must not sleep");
+        // A paused song is silent: it must not hold the panel awake. Measured 12-11: a paused
+        // track left media=true for 46 min and the robot never slept.
+        check(PowerPolicy.busy(true, false, false), "playing media is busy");
+        check(PowerPolicy.busy(true, true, false) == false, "a paused song is not activity");
+        check(PowerPolicy.busy(false, true, true), "pending speech still blocks sleep");
+        check(PowerPolicy.busy(true, true, true), "paused song with pending speech still blocks");
+        check(PowerPolicy.shouldSleep(999999L, 0L, true, false,
+                PowerPolicy.busy(true, true, false), idle), "paused media must let the robot sleep");
         // Disabled listening or an already-dark panel: no repeated work.
         check(!PowerPolicy.shouldSleep(999999L, 0L, false, false, false, idle), "disabled must not sleep");
         check(!PowerPolicy.shouldSleep(999999L, 0L, true, true, false, idle), "already asleep must not re-sleep");

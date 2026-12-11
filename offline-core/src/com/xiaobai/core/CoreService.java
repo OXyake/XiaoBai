@@ -117,10 +117,11 @@ public final class CoreService extends Service implements CoreController.Weather
             // A console left open is still "idle" once nobody touches it, but give it longer
             // so reading a settings page does not close it mid-look.
             long idle = consoleOwner != null ? Math.max(idleSleepMs(), CONSOLE_IDLE_MS) : idleSleepMs();
-            boolean busy = state.media() || state.hasOutput();
+            boolean busy = PowerPolicy.busy(state.media(), state.paused(), state.hasOutput());
             if (now - lastActivityAt > 60000L)
                 Log.i(TAG, "IDLE_DECISION idle_ms=" + (now - lastActivityAt) + " limit=" + idle
-                        + " media=" + state.media() + " out=" + state.hasOutput()
+                        + " media=" + state.media() + " paused=" + state.paused()
+                        + " out=" + state.hasOutput()
                         + " enabled=" + enabled + " console=" + (consoleOwner != null));
             if (asleep) sendSleepFace();
             else if (PowerPolicy.shouldSleep(now, lastActivityAt, enabled, asleep, busy, idle))

@@ -18,6 +18,16 @@ final class PowerPolicy {
     }
 
     /**
+     * A paused song is not activity: the player has stopped making sound, so the panel
+     * must be allowed to go dark. Counting it as busy kept the robot lit and awake
+     * forever (measured 12-11 20:38: media=true, paused=true, idle 46 min, screen on),
+     * because the stale-media net deliberately skips the paused state.
+     */
+    static boolean busy(boolean media, boolean paused, boolean output) {
+        return (media && !paused) || output;
+    }
+
+    /**
      * Sleep only when the user has stopped interacting AND nothing is being said or
      * played. Output always wins: blanking the panel mid-song or mid-answer looks like
      * a crash, not a power feature. Ambient noise is deliberately not an interaction —
