@@ -42,6 +42,7 @@ public class CoreService {
  static final String TAG="test"; static final long MAX_WAIT_MS=12000,MAX_RESULT_MS=20000;
  static final long STREAM_WAIT_MS=30, CLOUD_WAIT_MS=30;
  boolean streamOpen; long streamEpoch=1,captureEpoch=1,outputToken=0,decodeStale;
+ volatile long streamFedAt,streamDead; volatile boolean streamBusy; int streamPendingLen;
  long streamSession=1L,cloudToken=1L; boolean destroyed;
  final java.util.concurrent.ExecutorService cloudPool=daemonPool(),decodePool=daemonPool();
  boolean loadFails; int loads; NativeAsr asr=new NativeAsr(); VoiceClient voiceClient=new VoiceClient();
@@ -76,7 +77,7 @@ public class CoreService {
   String transcribe(short[] p,int n){batchCalls++;held=p;if(hang){try{release.await();}catch(InterruptedException e){throw new RuntimeException(e);}}SystemClock.now+=120;return batch;}
  }
  static void check(boolean b,String why){if(!b)throw new AssertionError(why);}
- void runDecode(){new DecodeTask(this,new short[16000],1,1,100,0).run();}
+ void runDecode(){if(streamOpen && streamFedAt==0L)streamFedAt=SystemClock.elapsedRealtime();new DecodeTask(this,new short[16000],1,1,100,0).run();}
 ''' + task + helper + remote + '\n public static void main(String[] args)throws Exception {\n' + scenario + '\nSystem.out.println("PASS");}\n}'
         with tempfile.TemporaryDirectory(prefix='asr-pipeline-') as folder:
             file = Path(folder) / 'CoreService.java'

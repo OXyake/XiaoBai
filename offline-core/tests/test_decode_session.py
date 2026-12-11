@@ -56,6 +56,9 @@ public class CoreService {
     NativeAsr asr; Handler main=new Handler();Controller controller=new Controller();
     AsrDiagnostics asrDiagnostics=new AsrDiagnostics();
     long captureEpoch=1L,outputToken=0L,streamEpoch=1L,streamSession=0L,decodeStale;
+    volatile long streamFedAt,streamDead,streamRetryAt;
+    volatile boolean streamBusy;
+    int streamPendingLen;
     boolean destroyed,muted,streamOpen;
     String result;
     static final double DECODE_MS_PER_AUDIO_MS=1.6;

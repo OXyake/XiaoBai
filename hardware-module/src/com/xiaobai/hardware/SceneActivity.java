@@ -132,7 +132,7 @@ public final class SceneActivity extends Activity implements View.OnLongClickLis
      * Dimming needs no privileged permission, and the core restores full brightness by
      * sending any other face.
      */
-    private static final float SLEEP_BRIGHTNESS = 0.06f;
+    private static final float SLEEP_BRIGHTNESS = 0.16f;
     @SuppressWarnings("deprecation") // API 19 has no non-deprecated way to wake the panel.
     private void applyPower(boolean sleeping) {
         if (face == null) return;

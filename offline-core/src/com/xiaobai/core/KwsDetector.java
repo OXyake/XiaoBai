@@ -228,7 +228,7 @@ public final class KwsDetector implements Runnable {
                 new File(dir, "tokens.txt").getAbsolutePath(), 1, false, "cpu", "zipformer2",
                 "cjkchar", "");
         return new KeywordSpotterConfig(new FeatureConfig(16000, 80, 0.0f), model, 4,
-                new File(dir, "keywords.txt").getAbsolutePath(), 1.5f, 0.25f, 2);
+                new File(dir, "keywords.txt").getAbsolutePath(), 1.3f, 0.25f, 2);
     }
 
     /** Copies the bundled model out of the APK once; the engine needs real file paths. */

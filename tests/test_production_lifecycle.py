@@ -202,7 +202,7 @@ STUBS = _steward_framework.extend(STUBS)
 
 PRODUCTION = [
     'offline-core/src/com/xiaobai/core/' + n + '.java' for n in
-    ('CoreService', 'SpeechGate', 'AsrDiagnostics', 'CoreState', 'CoreController', 'LocalRouter', 'Decision', 'AssetStore', 'MicCapture', 'MicFrameStats', 'PcmVad',
+    ('CoreService', 'SpeechGate', 'NoiseFloor', 'AsrDiagnostics', 'CoreState', 'CoreController', 'LocalRouter', 'Decision', 'AssetStore', 'MicCapture', 'MicFrameStats', 'PcmVad',
      'LocalSteward', 'StewardTime', 'StewardCommand', 'StewardState', 'StewardStore', 'AndroidSteward', 'StewardReceiver', 'CoreBootReceiver',
      'PowerPolicy', 'VoiceConfig', 'MemoryStore', 'MemoryFacts', 'Emotion', 'NowPlaying')
 ] + [

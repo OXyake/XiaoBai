@@ -63,6 +63,12 @@ public class Harness {
     CoreState state=new CoreState();
     VoiceClient voiceClient=new VoiceClient();
     long captureEpoch=1L,streamEpoch=0L,streamSession=0L,streamRetryAt=0L;
+    volatile long streamFedAt,streamDead; volatile boolean streamBusy; int streamPendingLen;
+    long streamStashAt; short[] streamStash;
+    void reclaimStaleStream(VoiceClient client){}
+    void stashPending(short[] frame,int count){ streamPendingLen+=count; streamStashAt=SystemClock.elapsedRealtime(); }
+    void closeStreamAsync(){ streamOpen=false; }
+    void flushPending(VoiceClient client,int max){ streamPendingLen=0; }
     long talkUntil,wakeAt=1000L;
     boolean streamOpen,muted,outputMedia;
     short[] streamBuf;

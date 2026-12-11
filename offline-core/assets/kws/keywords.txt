@@ -3,3 +3,5 @@ g ōng z ǐ x iǎo g ē @公子小哥
 b ào zh ǐ x iǎo g ē @报纸小哥
 t íng zh ǐ @停止
 z àn t íng @暂停
+d iàn l iàng @电量
+j ǐ d iǎn @几点

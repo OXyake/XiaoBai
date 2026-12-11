@@ -72,8 +72,10 @@ public final class LocalRouter {
     private static final Pattern VOLUME_DOWN = command("(?!.*(?:吗|了))(?:(?:把|将|让|给)?(?:音量|声音)(?:调低|调小|减小|减少|降低|减弱|关小|放小|弄小)(?:一点|一点儿|点|一些|一下|些|点儿)?|(?:减小|减少|降低|减弱|关小|放小)(?:一点|一点儿|点|一些|一下|些|点儿)?(?:音量|声音)|小声一点|小点声|小一点声|音量小一点|声音小一点|声音小点|小点声音|降点音量)");
     // Same grammar without the ^...$ anchors, so a command buried in a junk-prefixed
     // transcript ("姐姐没有声音大一点") is still recognised.
+    // ASR turns 音量 into 一定要/你俩 often enough that the subject cannot be required,
+    // and the verb phrase (调到/调到七) is unambiguous on its own inside a session.
     private static final Pattern VOLUME_SET = Pattern.compile(
-            "(?:把|将|给)?(?:音量|声音)(?:调到|调成|调为|设为|设成|开到|放到|改成)?\\s*(\\d{1,2}|十一|十二|十三|十四|十五|一|二|三|四|五|六|七|八|九|十)"
+            "(?:(?:把|将|给)?(?:音量|声音|一定要|你俩|约亮|应量)(?:调到|调成|调为|设为|设成|开到|放到|改成)?|(?:调到|调成|调为|设为|设成|开到|放到|改成))\\s*(\\d{1,2}|十一|十二|十三|十四|十五|一|二|三|四|五|六|七|八|九|十)"
             + "(?:档|格|级|个)?(?:的)?(?:音量|声音)?");
     private static final Pattern MUTE = command("静音|声音关掉|关掉声音|关闭声音|关声音|把声音关掉|声音小到最小");
     /** Barge-in: stop talking now, but do not touch the volume the user set. */
@@ -236,6 +238,7 @@ public final class LocalRouter {
     /** Live charging state for the battery answer; refreshed by CoreService on each turn. */
     private boolean charging;
     public void setCharging(boolean value) { charging = value; }
+    public boolean charging() { return charging; }
 
     public String[] getStoryTitles() {
         return STORY_TITLES.clone();

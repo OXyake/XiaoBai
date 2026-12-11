@@ -31,6 +31,11 @@ import android.os.Bundle;
 class SystemClock { static long elapsedRealtime(){ return 60000L; } }
 class Log { static void i(String t,String m){} }
 class LocalProtocol { static final int DUCK=7; }
+class Handler { boolean postDelayed(Runnable r,long ms){ return true; } void post(Runnable r){} }
+class StreamWarm implements Runnable {
+    StreamWarm(CoreService owner){}
+    public void run(){}
+}
 class Mic { boolean speaking; }
 class Audio {
     int duckCalls; boolean lastDuck; long lastToken; int sends;
@@ -48,6 +53,8 @@ public class CoreService {
     boolean destroyed, outputPending, outputMedia;
     int selectedFace;
     long outputToken, duckHoldUntil, talkUntil, wakeAt;
+    volatile long quietUntil; int emptyStreak;
+    Handler main = new Handler();
     int cancels, prompts, preRolls, attentions;
     void cancelOutput(){ cancels++; }
     void clearAttention(){}

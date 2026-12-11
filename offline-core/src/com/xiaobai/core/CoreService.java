@@ -63,7 +63,11 @@ public final class CoreService extends Service implements CoreController.Weather
     // 云端的实测返回是 2.4-4.5 秒：基线里两段有效识别分别在 4261/4475ms 才回来，
     // 旧的 4 秒上限把它们当成超时丢弃，随后又跑十几秒本地兜底。6 秒是上限不是延迟，
     // 云端一旦返回非空就立即结束等待；仍低于 MAX_WAIT_MS。
-    private static final long STREAM_WAIT_MS = 2000L, CLOUD_WAIT_MS = 6000L;
+    // Measured stream finalisation is 2.1-2.5 s after the last frame (server drains the
+    // audio we uploaded in real time); at 2000 ms every real turn timed out and fell back
+    // to the 4.8 s local decoder. The one-shot cloud path answers in 3.2 s, so this still
+    // wins by ~1 s while staying under the local fallback it replaces.
+    private static final long STREAM_WAIT_MS = 3500L, CLOUD_WAIT_MS = 6000L;
     // 这台设备本地解码约每 1ms 音频耗 1.6ms CPU（注释与实测一致）。
     static final double DECODE_MS_PER_AUDIO_MS = 1.6;
     private final AtomicBoolean remoteAsrBusy = new AtomicBoolean();
@@ -353,6 +357,30 @@ public final class CoreService extends Service implements CoreController.Weather
                         kwsFeedPaused = false;
                         Log.i(TAG, "KWSFEED done");
                     } }, "kws-feed").start();
+                }
+                else if (text.startsWith("MICFEED:")) {
+                    // Self-test of the *streaming* path: push a WAV through chunk(), the same
+                    // entry the microphone feeds, then close the turn with segment().
+                    final String path = text.substring(8).trim();
+                    new Thread(new Runnable() { @Override public void run() {
+                        short[] pcm = KwsDetector.readWav16(new java.io.File(path));
+                        if (pcm == null || pcm.length == 0) { Log.i(TAG, "MICFEED bad_wav"); return; }
+                        long epoch = captureEpoch;
+                        Log.i(TAG, "MICFEED begin samples=" + pcm.length + " stream=" + streamOpen);
+                        for (int offset = 0; offset < pcm.length; offset += 512) {
+                            int n = Math.min(512, pcm.length - offset);
+                            short[] frame = new short[n];
+                            System.arraycopy(pcm, offset, frame, 0, n);
+                            chunk(frame, n, epoch);
+                            // 512 samples = 32 ms of audio; the mic delivers them at real time.
+                            // Uploading faster puts a backlog on the server, and finishStream()
+                            // then waits for that backlog to drain (measured 3.7 s instead of 2.4 s).
+                            try { Thread.sleep(32L); } catch (InterruptedException ignored) { }
+                        }
+                        Log.i(TAG, "MICFEED fed fed_at=" + streamFedAt + " open=" + streamOpen);
+                        segment(pcm, epoch, SystemClock.elapsedRealtime());
+                        Log.i(TAG, "MICFEED segment");
+                    } }, "mic-feed").start();
                 }
                 else if (text.startsWith("SEGPROBE:")) {
                     // Self-test of the decode path: hand a WAV to the same segment() entry
@@ -1403,6 +1431,21 @@ public final class CoreService extends Service implements CoreController.Weather
     private volatile long talkUntil;
     /** Last time the wake word fired; the only key that opens the mic while we talk. */
     private volatile long wakeAt;
+    /**
+     * Learned room level.  A fixed RMS bar is wrong in both directions: it decodes a
+     * television in a noisy room and refuses a quiet voice in a silent one.  This is
+     * the "排除底噪" half we can do above the native layer, since libcae's front end
+     * cannot be driven by us.
+     */
+    final NoiseFloor noiseFloor = new NoiseFloor();
+    /** Consecutive decodes that came back empty; the SoC paid 3-10 s for each. */
+    private int emptyStreak;
+    private volatile long emptyStreakAt;
+    /**
+     * Xiaoai-style backoff: after two empty turns the room is clearly not talking to
+     * us, so only the wake word may spend a decoder run until this expires.
+     */
+    private volatile long quietUntil;
     private void markTalk(long now, long ms, String source) {
         long until = now + Math.max(600L, Math.min(9000L, ms)) + 400L;
         if (until > talkUntil) {
@@ -1428,6 +1471,27 @@ public final class CoreService extends Service implements CoreController.Weather
         if (until < talkUntil) {
             Log.i(TAG, "TALK_TIGHTEN from=" + talkUntil + " to=" + until);
             talkUntil = until;
+        }
+        // Our cue/reply just ended and the owner may speak any moment: connect the cloud
+        // stream now instead of waiting for the next VAD onset.  Measured 12-11: wake
+        // 21.641 s -> ASR_STREAM begin 23.391 s, i.e. the handshake started 1.05 s after
+        // the cue and the first frames of a one-breath command were never streamed.
+        scheduleStreamWarm(until);
+    }
+    /** Opens the cloud stream slightly after the echo window closes (main thread). */
+    private void scheduleStreamWarm(long at) {
+        if (main == null) return;
+        long delay = Math.max(0L, at - SystemClock.elapsedRealtime()) + 150L;
+        main.postDelayed(new StreamWarm(this), delay);
+    }
+    private static final class StreamWarm implements Runnable {
+        final CoreService owner;
+        StreamWarm(CoreService owner) { this.owner = owner; }
+        @Override public void run() {
+            synchronized (owner) {
+                if (owner.destroyed || owner.streamOpen) return;
+                owner.preopenStream();
+            }
         }
     }
     private int volumeEstimate = 6;
@@ -1672,6 +1736,7 @@ public final class CoreService extends Service implements CoreController.Weather
         catch (ClassCastException e) { return false; }
     }
     private synchronized void openStream() {
+        if (streamBusy) { streamOpen = false; return; }
         if (!streamEnabled() || suppressMic() || SystemClock.elapsedRealtime() < talkUntil
                 || !state.active(SystemClock.elapsedRealtime()) || remoteAsrBusy.get()) { streamOpen = false; return; }
         VoiceClient client = voiceClient;
@@ -1682,11 +1747,67 @@ public final class CoreService extends Service implements CoreController.Weather
         streamOpen = client.beginStream();
         streamSession = session;
         streamEpoch = captureEpoch;
+        // A fresh socket means a fresh turn: anything stashed for the previous one must not
+        // be uploaded ahead of this sentence (it was prepended verbatim and the recogniser
+        // then returned only the tail, e.g. "播放两只老虎" for "公子小哥播放两只老虎").
+        if (streamOpen) { streamFedAt = 0L; streamDead = 0L; streamPendingLen = 0; }
         Log.i(TAG, "ASR_STREAM begin=" + streamOpen);
+        // A stream left open by a cancelled turn makes the vendor module answer
+        // "already_open" for every later turn, and the fallback one-shot path costs
+        // 3.2 s (measured 12-11: cloud_ms=3245).  Close the stale stream off the
+        // capture thread, then let the next retry window open a fresh one.
+        if (!streamOpen) reclaimStaleStream(client);
+    }
+    private void reclaimStaleStream(final VoiceClient client) {
+        main.post(new Runnable() { @Override public void run() {
+            if (destroyed || client != voiceClient) return;
+            String stale = "";
+            try { stale = client.finishStream(); } catch (RuntimeException ignored) { }
+            Log.i(TAG, "ASR_STREAM_RECLAIM stale_chars=" + (stale == null ? 0 : stale.length()));
+            streamRetryAt = 0L;
+        }});
     }
     private boolean streamEnabled() {
         try { return getSharedPreferences("core", MODE_PRIVATE).getBoolean("asr_stream", true); }
         catch (ClassCastException e) { return true; }
+    }
+    /**
+     * Connect the cloud stream while our own cue still plays.  Only the socket costs
+     * time (~0.5 s here); uploading stays gated per frame by cloudAllowed(), so the
+     * cue and its echo never reach the recogniser while the wake word is still fresh.
+     */
+    private synchronized void preopenStream() {
+        if (destroyed || streamOpen || !streamEnabled()) return;
+        if (SystemClock.elapsedRealtime() < streamRetryAt) return;
+        VoiceClient client = voiceClient;
+        if (client == null || !client.ready() || remoteAsrBusy.get()) return;
+        long now = SystemClock.elapsedRealtime();
+        if (!state.active(now)) return;
+        long session = state.cloudSession(now);
+        if (session == 0L) return;
+        streamOpen = client.beginStream();
+        streamSession = session;
+        streamEpoch = captureEpoch;
+        if (streamOpen) streamFedAt = 0L;
+        Log.i(TAG, "ASR_STREAM preopen=" + streamOpen);
+        if (!streamOpen) reclaimStaleStream(client); else scheduleStreamIdleClose();
+    }
+    /** Close the stream off the capture thread; finishStream() waits for the server. */
+    private void closeStreamAsync() {
+        VoiceClient client;
+        synchronized (this) {
+            streamOpen = false; streamSession = 0L; streamPendingLen = 0;
+            // finishStream() takes ~100 ms; without this backoff the capture thread
+            // immediately re-begins and the vendor answers "already_open" twice.
+            streamRetryAt = SystemClock.elapsedRealtime() + 400L;
+            client = voiceClient;
+        }
+        if (client == null) return;
+        final VoiceClient target = client;
+        main.post(new Runnable() { @Override public void run() {
+            if (destroyed || target != voiceClient) return;
+            try { target.finishStream(); } catch (RuntimeException ignored) { }
+        }});
     }
     /** Close the streaming session without touching wake/VAD state (sleep, not a turn). */
     private synchronized void dropStream() {
@@ -1704,11 +1825,54 @@ public final class CoreService extends Service implements CoreController.Weather
         if (!streamOpen) {
             // 建连失败的模块不能每帧重试：512 样本一帧（32ms）会打成 Binder 热循环。
             long now = SystemClock.elapsedRealtime();
-            if (now < streamRetryAt) return;
+            // Do NOT stash here: this branch also fires after the turn's result was taken
+            // (streamBusy), so stashed frames survive into the next turn and the next
+            // sentence was decoded together with a second of stale audio.
+            if (now < streamRetryAt || streamBusy) return;
+            // This turn already took its result from the stream; a fresh socket for the
+            // same session would only be torn down again and log begin=false every 500 ms.
+            if (streamDead != 0L && streamDead == state.cloudSession(now)) return;
             openStream();
-            if (!streamOpen) { streamRetryAt = now + 500L; return; }
+            if (!streamOpen) {
+                // The socket is not up yet (a pre-roll decode still holds the vendor's single
+                // session), but the user is already talking.  That audio used to be dropped and
+                // the transcript arrived clipped ("怎么样？" for "今天天气怎么样").  Keep a short
+                // tail and upload it as soon as the connection is up.
+                if (SystemClock.elapsedRealtime() >= talkUntil && !selfAudio(SystemClock.elapsedRealtime()))
+                    stashPending(streamBuf, count);
+                streamRetryAt = now + 250L;
+                return;
+            }
         }
-        if (epoch != streamEpoch || !streamEnabled() || !cloudAllowed(epoch, streamSession)) { streamOpen = false; return; }
+        if (epoch != streamEpoch || !streamEnabled()) { closeStreamAsync(); return; }
+        // acceptWake() and dictate() both bump the cloud-session counter, so a socket that
+        // preopen() opened during the cue carries the id from before the utterance started,
+        // and the decode then saw session=false and threw away the whole stream.  The
+        // websocket holds no per-turn state of its own - every frame is gated by
+        // cloudAllowed() - so adopt the newer id while nothing has been uploaded yet.
+        // Audio stashed for a socket that never came up belongs to a finished turn; drop it
+        // rather than uploading it ahead of this sentence.
+        if (streamPendingLen > 0 && SystemClock.elapsedRealtime() - streamStashAt > 4000L)
+            streamPendingLen = 0;
+        long liveSession = state.cloudSession(SystemClock.elapsedRealtime());
+        // The counter moves mid-utterance (dictate() fires on speech onset, after the first
+        // frames were already uploaded), so this must not require an unfed socket: the
+        // websocket itself carries no turn identity, only cloudAllowed() decides what
+        // audio may be uploaded.
+        if (liveSession != 0L && liveSession != streamSession) {
+            Log.i(TAG, "ASR_STREAM rebind from=" + streamSession + " to=" + liveSession);
+            streamSession = liveSession;
+            streamDead = 0L;
+        }
+        boolean allowed = cloudAllowed(epoch, streamSession);
+        if (!allowed) {
+            // Two very different reasons land here.  Our own cue/echo window just means
+            // "do not upload these frames" — the socket we already paid for must survive,
+            // otherwise the next begin() hits the vendor's stale "already_open" and the
+            // turn falls to the 3 s one-shot path.  A wake session that has moved on is
+            // terminal, so close it there.
+            if (state.cloudSession(SystemClock.elapsedRealtime()) != streamSession) closeStreamAsync();
+        }
         VoiceClient client = voiceClient;
         if (client == null) return;
         if (frame == null || count <= 0 || count > frame.length) return;
@@ -1718,7 +1882,11 @@ public final class CoreService extends Service implements CoreController.Weather
         // word still barges in because KWS reads the raw frames and wakeFromKeyword()
         // clears this window.
         if (selfAudio(SystemClock.elapsedRealtime())) {
-            if (streamOpen) { streamOpen = false; try { client.finishStream(); } catch (RuntimeException ignored) { } }
+            // Keep the socket.  Closing it here used to kill the connection preopen()
+            // had just paid for during the cue, so the turn fell back to the 3 s one-shot
+            // path - and an open-then-closed stream makes the vendor reject the next
+            // begin().  Only the frames are wrong, not the connection; scheduleStreamIdleClose
+            // still disposes of a stream that never receives real speech.
             return;
         }
         // This microphone carries a large DC bias (~-2300 measured). PcmVad strips the
@@ -1734,7 +1902,84 @@ public final class CoreService extends Service implements CoreController.Weather
             int value = frame[i] - dc;
             streamBuf[i] = (short)Math.max(-32768, Math.min(32767, value));
         }
+        if (!allowed || !streamOpen) {
+            // Frames here are our own cue bleeding into the mic plus the tail of the wake
+            // word, so they must not be uploaded: iFlytek would transcribe the cue back to
+            // us.  The socket is already connected (preopen during the cue), so only the
+            // upload start is delayed — and TALK_TIGHTEN keeps that to the cue's real end.
+            return;
+        }
+        // Catch up on audio captured while the socket was still connecting.  It must all go
+        // out BEFORE the live frame: interleaving the two reorders the sentence and the
+        // decoder drops the leading words ("公子小哥播放两只老虎" -> "小哥播放两只老虎").
+        // One second of stash is 32 frames against the module's 500-frame queue, so a single
+        // ordered burst cannot overflow it.
+        flushPending(client, Integer.MAX_VALUE);
         client.feedStream(streamBuf, count);
+        streamFedAt = SystemClock.elapsedRealtime();
+    }
+    /** Last frame actually uploaded to the open cloud stream (0 = nothing yet). */
+    private volatile long streamFedAt;
+    /** Cloud session whose stream result has already been consumed by a decode. */
+    private volatile long streamDead;
+    /** A decode is draining the open stream; the capture thread must not open or reclaim. */
+    private volatile boolean streamBusy;
+    /**
+     * An open stream that never receives audio blocks the next turn's one-shot cloud
+     * request (iFlytek allows one IAT session at a time), which silently degrades a
+     * turn to the 4.8 s local decoder.  Close it if nothing was fed shortly after
+     * opening; the normal openStream() path reconnects as soon as speech starts.
+     */
+    private void scheduleStreamIdleClose() {
+        final long session = streamSession;
+        main.postDelayed(new Runnable() { @Override public void run() {
+            synchronized (CoreService.this) {
+                // Only judge the stream this timer opened; a newer preopen owns its own timer.
+                if (!streamOpen || streamSession != session || streamFedAt != 0L) return;
+            }
+            Log.i(TAG, "ASR_STREAM idle_close");
+            closeStreamAsync();
+        }}, STREAM_IDLE_MS);
+    }
+    private static final long STREAM_IDLE_MS = 6000L;
+    /** Frames captured while the stream was still connecting; flushed on connect. */
+    private short[] streamPending;
+    private int streamPendingLen;
+    private long streamStashAt;
+    private static final int STREAM_PENDING_MAX = 16000; // 1 s at 16 kHz
+    private synchronized void stashPending(short[] frame, int count) {
+        if (frame == null || count <= 0) return;
+        if (streamPending == null || streamPending.length < STREAM_PENDING_MAX)
+            streamPending = new short[STREAM_PENDING_MAX];
+        if (streamPendingLen + count > STREAM_PENDING_MAX) {
+            // Keep the newest audio; a prefix of the utterance is already lost either way.
+            int drop = streamPendingLen + count - STREAM_PENDING_MAX;
+            if (drop >= streamPendingLen) { streamPendingLen = 0; }
+            else { System.arraycopy(streamPending, drop, streamPending, 0, streamPendingLen - drop); streamPendingLen -= drop; }
+        }
+        System.arraycopy(frame, 0, streamPending, streamPendingLen, count);
+        streamPendingLen += count;
+        streamStashAt = SystemClock.elapsedRealtime();
+    }
+    /** Feed at most maxSlices 32 ms slices of stashed audio; keeps the send queue short. */
+    private synchronized void flushPending(VoiceClient client, int maxSlices) {
+        if (client == null || !streamOpen || streamPendingLen <= 0) return;
+        int offset = 0, slices = 0;
+        while (offset < streamPendingLen && slices < maxSlices) {
+            int n = Math.min(512, streamPendingLen - offset);
+            short[] slice = new short[n];
+            System.arraycopy(streamPending, offset, slice, 0, n);
+            long total = 0;
+            for (int i = 0; i < n; i++) total += slice[i];
+            int dc = (int)(total / n);
+            for (int i = 0; i < n; i++) slice[i] = (short)Math.max(-32768, Math.min(32767, slice[i] - dc));
+            client.feedStream(slice, n);
+            offset += n; slices++;
+        }
+        int left = streamPendingLen - offset;
+        if (left > 0) System.arraycopy(streamPending, offset, streamPending, 0, left);
+        streamPendingLen = left;
+        if (left == 0) Log.i(TAG, "ASR_STREAM flushed");
     }
     private short[] streamBuf;
     private short[] kwsBuf;
@@ -1891,6 +2136,9 @@ public final class CoreService extends Service implements CoreController.Weather
         }
         if (k.contains("暂停")) { main.post(new MediaKeyTask(this, LocalProtocol.PAUSE, "好，暂停。")); return; }
         if (k.contains("停止")) { main.post(new MediaKeyTask(this, LocalProtocol.STOP, "好，停止播放。")); return; }
+        // "几点" as a keyword skips ASR entirely: wake -> local time answer in ~0.7 s
+        // instead of 3 s cloud recognition (measured 12-11: cloud_ms=3245 on a 3.3 s clip).
+        if (k.contains("几点")) { main.post(new Runnable() { public void run() { text("几点"); } }); return; }
         main.post(new WakeTask(this));
     }
     private static final class MediaKeyTask implements Runnable {
@@ -1943,6 +2191,10 @@ public final class CoreService extends Service implements CoreController.Weather
         // echo window must not eat the command that follows the wake word.
         talkUntil = 0L;
         wakeAt = now;
+        // A real wake is a person: lift the empty-turn backoff and the inflated floor
+        // immediately, otherwise "two empty turns" would keep us deaf for a minute.
+        quietUntil = 0L;
+        emptyStreak = 0;
         boolean talking = mic != null && mic.speaking;
         boolean wasSpeaking = outputPending && !outputMedia;
         boolean mediaPlaying = outputMedia;
@@ -1986,6 +2238,10 @@ public final class CoreService extends Service implements CoreController.Weather
         // Repeating the wake word seconds apart must not replay the cue: every cue opens a
         // fresh echo window that can swallow the command spoken right after it.
         else state.complete(token, true, now);
+        // Pay the cloud handshake during the cue instead of after it (measured: 1.75 s
+        // from wake to ASR_STREAM begin, so a one-breath command's opening was never
+        // streamed and every such turn fell back to a 3.2 s one-shot decode).
+        if (!mediaPlaying) main.postDelayed(new StreamWarm(this), 150L);
     }
     private static final String WAKE_PROMPT = "/data/local/tmp/prompts/wake_cue.mp3";
     private static final String WAKE_PROMPT_FALLBACK = "/data/local/tmp/prompts/zaine.mp3";
@@ -2094,11 +2350,55 @@ public final class CoreService extends Service implements CoreController.Weather
             // can still be understood instead of dying as empty text.
             int gate = SpeechGate.verdict(samples);
             int segRms = (int)Math.min(Integer.MAX_VALUE, SpeechGate.rms(samples));
-            Log.i(TAG, "SEG ms=" + (samples.length / 16) + " rms=" + segRms
+            // The learned room level replaces the factory constant.  `need` is what a
+            // segment must reach to be treated as a person rather than the room; it is
+            // floored at 900 RMS so a silent house does not make us twitchy.
+            long need = noiseFloor.requirement();
+            Log.i(TAG, "SEG ms=" + (samples.length / 16) + " rms=" + segRms + " need=" + need
                     + " gate=" + (gate == SpeechGate.SPEECH ? "speech"
                             : gate == SpeechGate.NOISE ? "noise" : "unknown"));
             dumpSegment(samples, gate, segRms);
-            if (gate == SpeechGate.NOISE) { java.util.Arrays.fill(samples, (short)0); updateDuck(); return; }
+            if (gate == SpeechGate.NOISE) {
+                noiseFloor.heardNoise(segRms);
+                java.util.Arrays.fill(samples, (short)0); updateDuck(); return;
+            }
+            // Nobody addressed us.  The wake word is the only thing that may start a turn:
+            // decoding TV, room chatter or a passing cough costs 2-5 s on this SoC, blocks
+            // the vendor ASR session and is exactly the "sometimes it lags" the user feels.
+            // Measured 12-11 12:03:51: a 1.5 s noise segment (rms=1214) 7 s after the reply
+            // burned local+cloud for 4.6 s and then produced nothing.
+            int sinceWake = (int)Math.max(0L, now - wakeAt);
+            // Xiaoai-style turn close: the follow-up window after our reply ends is
+            // short; past it the wake word is again the only key. Late weak segments
+            // (measured 12-11 12:26:20: rms=1710 at 11 s post-wake decoded 5.3 s for
+            // nothing) skip like the post-window ones, while a loud/long real command
+            // or anything above the room (rms>=need, >=3 s) still passes without re-waking.
+            boolean lateTurn = sinceWake >= 12000 || (talkUntil > 0L && now > talkUntil + 6000L);
+            // Two empty turns in a row mean the room is not talking to us: after that
+            // only the wake word may spend a decoder run, or a TV keeps the SoC at
+            // 100 % forever (measured 12-04: 4-5 s of local+cloud per mistaken segment).
+            if (lateTurn && now < quietUntil) {
+                Log.i(TAG, "ASR_SKIP_BACKOFF ms=" + (samples.length / 16) + " rms=" + segRms
+                        + " left=" + (quietUntil - now));
+                noiseFloor.heardNoise(segRms);
+                java.util.Arrays.fill(samples, (short)0); updateDuck(); return;
+            }
+            long lateNeed = Math.max(1800L, need);
+            // Loudness alone decides. A "long segment" exemption used to let a 6 s TV
+            // segment at rms 1182 (floor 1864) through; measured 12-11 on device it burned
+            // three empty decodes in one minute. Length is not evidence of a person.
+            if (lateTurn && segRms < lateNeed) {
+                Log.i(TAG, "ASR_SKIP_NOWAKE ms=" + (samples.length / 16) + " rms=" + segRms
+                        + " need=" + lateNeed + " since_wake=" + sinceWake);
+                // A segment nobody addressed is evidence of the room, even when it has
+                // speech-like shape (a TV anchor). Without this the floor never learns
+                // in exactly the case it exists for.
+                noiseFloor.heardNoise(segRms);
+                java.util.Arrays.fill(samples, (short)0); updateDuck(); return;
+            }
+            // A segment that got this far is a person speaking to us; let it pull an
+            // inflated floor back down.
+            noiseFloor.heardSpeech(segRms);
             if (gate == SpeechGate.SPEECH && samples.length >= SpeechGate.CLOUD_MIN_SAMPLES)
                 state.dictate(now);
             // Normalise the accepted segment before any decoder sees it. Far-field speech
@@ -2260,8 +2560,23 @@ public final class CoreService extends Service implements CoreController.Weather
         boolean hasText = meaningful(heard);
         if (!hasText) {
             synchronized (this) { decodeDropped++; }
+            // Two empty decodes in a row: the room is not addressing us.  Back off so a
+            // television cannot keep buying 3-10 s decoder runs until the battery dies.
+            long nowEmpty = SystemClock.elapsedRealtime();
+            synchronized (this) {
+                if (nowEmpty - emptyStreakAt > 120000L) emptyStreak = 0;
+                emptyStreakAt = nowEmpty;
+                emptyStreak++;
+                if (emptyStreak >= 2) {
+                    quietUntil = nowEmpty + 60000L;
+                    emptyStreak = 0;
+                    Log.i(TAG, "ASR_BACKOFF until=" + quietUntil + " empty=2");
+                }
+            }
             // A woken robot that hears nothing used to just keep staring: say it once.
             maybeNudgeEmpty();
+        } else {
+            synchronized (this) { emptyStreak = 0; quietUntil = 0L; }
         }
         // Controller -> service is the only nested order. No service lock spans accept().
         synchronized (controller) {
@@ -2289,8 +2604,15 @@ public final class CoreService extends Service implements CoreController.Weather
                 long segStart = result.task.endedAt - vadMs;
                 Log.i(TAG, "ASR_SEG start=" + segStart + " ended=" + result.task.endedAt
                         + " vad_ms=" + vadMs + " talk=" + talkUntil + " in=" + heard);
-                if (talkUntil > 0L && segStart < talkUntil && !LocalRouter.mentionsWake(heard)) {
-                    Log.i(TAG, "ASR_ECHO_SEG start=" + segStart + " talk=" + talkUntil);
+                // Only drop a segment that lies entirely inside the cue window.  Comparing the
+                // segment START alone threw away commands spoken right after the wake word: the
+                // VAD window begins a few hundred ms before the user's first syllable, so it
+                // still started inside talkUntil and the whole sentence was discarded as our own
+                // voice (observed: "今天天气怎么样" -> ASR_ECHO_SEG, no reply at all).
+                if (talkUntil > 0L && result.task.endedAt <= talkUntil + 300L
+                        && !LocalRouter.mentionsWake(heard)) {
+                    Log.i(TAG, "ASR_ECHO_SEG start=" + segStart + " ended=" + result.task.endedAt
+                            + " talk=" + talkUntil);
                     deliver = false;
                 }
             }
@@ -2663,6 +2985,23 @@ public final class CoreService extends Service implements CoreController.Weather
             if (owner.destroyed) return; owner.ready = ok;
             owner.status(ok ? "离线资源与识别引擎就绪；本地模块独立；监听默认关闭" : "本地资源初始化失败，监听保持关闭");
             owner.maybeListen();
+            // Warm the iFlytek stream once per process: the first begin after a cold
+            // boot pays DNS+TLS+WS, which is what made the first command of a session
+            // the slowest one.  Probe only: no audio, no result.
+            if (ok) owner.main.postDelayed(new WarmCloud(owner), 5000L);
+        }
+    }
+    private static final class WarmCloud implements Runnable {
+        final CoreService owner;
+        WarmCloud(CoreService owner) { this.owner = owner; }
+        @Override public void run() {
+            VoiceClient client;
+            synchronized (owner) { if (owner.destroyed) return; client = owner.voiceClient; }
+            if (client == null || !client.ready()) return;
+            boolean began = client.beginStream();
+            String text = "";
+            try { if (began) text = client.finishStream(); } catch (RuntimeException ignored) { }
+            Log.i(TAG, "ASR_WARM begin=" + began + " chars=" + (text == null ? 0 : text.length()));
         }
     }
     /** One outstanding remote decode, no queue; timeout cannot cancel a Binder transaction. */
@@ -2750,25 +3089,33 @@ public final class CoreService extends Service implements CoreController.Weather
                     long decodeBegan = SystemClock.elapsedRealtime();
                     int decodeCount = trimAudio(samples);
                     // 流式：音频在说话期间已传完，这里通常只剩末帧与最终结果。
-                    if (owner.streamOpen && owner.streamEpoch == epoch
-                            && owner.streamSession == cloudSession
+                    if (owner.streamOpen && owner.streamFedAt != 0L && owner.streamEpoch == epoch
                             && owner.cloudAllowed(epoch, cloudSession)) {
                         owner.streamOpen = false;
-                        long streamSession = owner.streamSession;
+                        owner.streamBusy = true;
+                        // Authorise with the live session, not the id the socket was opened
+                        // under: BoundedAsrCall re-checks cloudAllowed() before returning and
+                        // the counter moved when the utterance began.
+                        long streamSession = cloudSession;
                         long streamBegan = SystemClock.elapsedRealtime();
                         try {
                             text = BoundedAsrCall.call(owner, owner.voiceClient, null, 0, STREAM_WAIT_MS,
                                     epoch, streamSession, endedAt);
                         } catch (Exception ignored) { text = null; }
+                        finally { owner.streamBusy = false; }
                         streamMs = AsrDiagnostics.duration(streamBegan, SystemClock.elapsedRealtime());
                         if (text != null && !text.trim().isEmpty()) provider = "stream";
-                    } else if (owner.streamOpen && owner.streamSession == cloudSession) {
-                        // Only this task may close its stream; a later wake owns a different session.
-                        owner.streamOpen = false;
-                        try { BoundedAsrCall.call(owner, owner.voiceClient, null, 0, STREAM_WAIT_MS,
-                                epoch, owner.streamSession, endedAt); }
-                        catch (Exception ignored) { }
+                        owner.streamDead = streamSession;
                     }
+                    else if (owner.streamOpen) {
+                        Log.i(TAG, "ASR_STREAM skip fed=" + owner.streamFedAt + " epoch=" + (owner.streamEpoch == epoch)
+                                + " allowed=" + owner.cloudAllowed(epoch, cloudSession)
+                                + " open=" + owner.streamOpen);
+                    }
+                    // A segment that arrives between the cue and the first real word (the wake
+                    // pre-roll) used to close the preopened stream here, which cost the turn its
+                    // connection and pushed it onto the 3 s one-shot path. Streams that never
+                    // receive audio are disposed of by scheduleStreamIdleClose instead.
                     // A valid stream result is final. Otherwise run local and cloud in
                     // parallel and take the first non-empty result: serializing them here
                     // stacked the cloud wait on top of a slow local decode.
