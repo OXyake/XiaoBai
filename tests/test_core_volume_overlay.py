@@ -18,16 +18,20 @@ public class CoreVolumeHarness {
   if(mode.equals("controller")) {
    long generation=state.generation();
    controller.accept("小白小白声音大一点",controller.revision(),SystemClock.time,0,-1);
-   check(audio.sent.size()==1&&audio.sent.get(0).getInt("op")==LocalProtocol.VOLUME,"volume must not synthesize/replace output");
+   ModuleClient hw=(ModuleClient)get("hardware");
+   check(audio.sent.isEmpty(),"volume must not synthesize/replace audio output");
+   int found=0;Bundle b=null;for(Bundle x:hw.sent)if(x.getInt("op")==LocalProtocol.VOLUME){found++;b=x;}
+   check(found==1&&b.getInt("target")==8,"volume routes one absolute hardware request from estimate 6");
    check(state.generation()==generation,"volume preserves idle generation");
   } else {
    long token=begin(true);Object deadline=get("outputDeadline");
+   ModuleClient hw=(ModuleClient)get("hardware");
    if(mode.startsWith("event-")) {
     int kind=Integer.parseInt(mode.substring(6));
     volumeEvent(token,kind,kind==LocalProtocol.COMPLETED?"digital_gain_applied":"digital_gain_failed");
     check(state.generation()==token&&(Long)get("outputToken")==token,"volume event preserves media owner");
     check((Boolean)get("outputPending")&&get("outputDeadline")==deadline,"volume event cannot prepare/fail/finish media");
-    check(audio.sent.isEmpty()&&((ModuleClient)get("hardware")).sent.isEmpty(),"volume event cannot emit scene/stop");
+    check(audio.sent.isEmpty()&&hw.sent.isEmpty(),"volume event cannot emit scene/stop");
     event(token,LocalProtocol.STARTED);check(!(Boolean)get("outputPending"),"media STARTED still works");
     event(token,LocalProtocol.COMPLETED);check((Long)get("outputToken")==0,"media completion still works");
    } else {
@@ -36,16 +40,17 @@ public class CoreVolumeHarness {
      java.nio.file.Files.write(prompt.toPath(),new byte[]{1,2,3,4});
     }
     ParcelFileDescriptor.failClose=mode.equals("close-failure");
-    audio.accept=!mode.equals("rejected");
+    hw.accept=!mode.equals("rejected");
     int delta=mode.equals("down")?-1:1;
     service.volume(delta,controller.revision());
-    check(audio.sent.size()==1,"exactly one VOLUME send even after descriptor close failure/rejection");
-    Bundle b=audio.sent.get(0);
-    check(b.getInt("op")==LocalProtocol.VOLUME&&b.getInt("delta")==delta*2&&b.getLong("generation")==token,"volume request preserves generation and delta");
-    if(mode.equals("missing"))check(audio.descriptors.get(0)==null&&b.getLong("bytes")==0,"missing prompt still sends plain volume once");
-    else check(audio.descriptors.get(0)!=null&&b.getLong("bytes")==4&&ParcelFileDescriptor.closed==1,"bounded prompt descriptor passed and closed");
+    check(audio.sent.isEmpty()&&audio.descriptors.isEmpty(),"volume never crosses the audio prompt overlay");
+    int found=0;Bundle b=null;for(Bundle x:hw.sent)if(x.getInt("op")==LocalProtocol.VOLUME){found++;b=x;}
+    check(found==1,"exactly one hardware VOLUME send");
+    check(b.getInt("target")==(delta>0?8:4)&&b.getLong("generation")>0,"volume request carries absolute target and monotonic generation");
+    check(((Integer)get("volumeEstimate"))==(delta>0?8:4),"hardware estimate follows the requested step");
     check(state.generation()==token&&(Long)get("outputToken")==token&&get("outputDeadline")==deadline,"dispatch preserves media lifecycle");
-    String status=(String)get("lastStatus");check(!status.contains("已增加")&&!status.contains("已减小")&&!status.contains("已应用"),"no success before result");
+    if(mode.equals("rejected"))check(((String)get("lastStatus")).contains("未接收"),"hardware rejection reported");
+    else check(!((String)get("lastStatus")).contains("已调到"),"no success before hardware ack");
     volumeEvent(token,LocalProtocol.FAILED,"digital_gain_failed");
     check(((String)get("lastStatus")).contains("失败"),"gain failure reported separately");
     volumeEvent(token,LocalProtocol.COMPLETED,"digital_gain_applied");

@@ -23,8 +23,8 @@ class QaBundleTests(unittest.TestCase):
         raw, meta = PACK.encode_qa(CORPUS)
         rows = json.loads(CORPUS.read_text())
         lines = raw.decode('utf-8').splitlines()
-        self.assertEqual(len(rows), 345)
-        self.assertEqual(meta, {'rows': 345, 'aliases': 761})
+        self.assertEqual(len(rows), 342)
+        self.assertEqual(meta, {'rows': 342, 'aliases': 761})
         self.assertEqual(len(lines), len(rows))
         self.assertLessEqual(len(raw), 524288)
         for line, row in zip(lines, rows):

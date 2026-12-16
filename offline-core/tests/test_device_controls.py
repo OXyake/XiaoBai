@@ -36,8 +36,22 @@ public class DeviceControlRegression {
    c.accept("暂停",c.revision(),1200,0,50);String file=p.file;long token=p.token;
    c.accept("降低音量",c.revision(),1300,0,50);
    check(p.volume==-1&&s.media()&&s.paused()&&p.token==token&&p.file.equals(file),"paused volume preserves owned media");
+  }else if("time_wake_gate".equals(args[0])){
+   // 2026-12-16 §七 #3: idle time asks (TV/background speech) stay silent.
+   for(String phrase:new String[]{"几点","现在几点","现在时间","今天星期几","今天几号"}){
+    check("ignore".equals(r.route(phrase,false,false,0,50).kind),"idle time silent: "+phrase);
+    check("ignore".equals(r.route(phrase,false,true,0,50).kind),"media time silent: "+phrase);
+   }
+   for(String call:new String[]{"小白小白，现在几点","公子小哥，现在时间","现在几点，小白小白"}){
+    Decision d=r.route(call,false,false,0,50);
+    check("time".equals(d.kind)&&d.wake,"addressed time: "+call);
+   }
+   // KWS keyword path: CoreService.onKeyword stamps the wake window before
+   // text("几点"), so the router sees an open session.
+   check("time".equals(r.route("几点",true,false,0,50).kind),"kws window time");
+   check("time".equals(r.route("几点",true,true,0,50).kind),"kws window time over media");
   }else if("volume_boundaries".equals(args[0])){
-   for(String phrase:new String[]{"不要降低音量","别降低音量","降低音量不要","降低音量吗","降低音量了吗",
+    for(String phrase:new String[]{"不要降低音量","别降低音量","降低音量不要","降低音量吗","降低音量了吗",
      "他说降低音量","电视里说降低音量","降低音量是什么意思","\"降低音量\"","“降低音量”","'降低音量'","「降低音量」"}){
     for(String input:new String[]{phrase,"公子小哥，"+phrase,phrase+"，公子小哥"}){
      Decision d=r.route(input,false,true,0,50);
@@ -107,6 +121,7 @@ class DeviceControlTests(unittest.TestCase):
   self.assertEqual(p.returncode,0,p.stdout+p.stderr)
  def test_resume_next_previous_in_media_session(self):self.run_case('controls')
  def test_narration_is_not_a_call(self):self.run_case('background')
+ def test_time_wake_gate(self):self.run_case('time_wake_gate')
  def test_lower_volume_forms_and_paused_media(self):self.run_case('volume_forms')
  def test_volume_negation_quotes_and_questions(self):self.run_case('volume_boundaries')
  def test_quoted_volume_phrase_can_be_a_music_title(self):self.run_case('quoted_title')

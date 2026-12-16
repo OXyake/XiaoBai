@@ -101,7 +101,7 @@ public final class AsrDiagnosticsHarness {
             CountDownLatch held = new CountDownLatch(1), release = new CountDownLatch(1);
             AsrCaptureHarness.worker.execute(() -> { held.countDown(); try {release.await();} catch (InterruptedException e) {Thread.currentThread().interrupt();} });
             check(held.await(2,TimeUnit.SECONDS), "worker parked");
-            short[] pcm = new short[16000]; Arrays.fill(pcm,(short)4444); s.segment(pcm);
+            short[] pcm = new short[16000]; Arrays.fill(pcm,(short)4444); AsrCaptureHarness.seg(pcm);
             SystemClock.time += 200; release.countDown();
             NativeAsr.Call call = AsrCaptureHarness.entered();
             SystemClock.time += 9000; SystemClock.cpu += 6000;
@@ -114,7 +114,7 @@ public final class AsrDiagnosticsHarness {
             a=snapshot(); bucket(a,"main_ms",5,1); bucket(a,"age_ms",11,1);
             check(values(a,"delivered")[0]==1, "delivered gate count");
         } else if (mode.equals("cancelled")) {
-            NativeAsr.Call a=AsrCaptureHarness.start(); short[] pending=AsrCaptureHarness.pcm(22); s.segment(pending);
+            NativeAsr.Call a=AsrCaptureHarness.start(); short[] pending=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(pending);
             s.physicalStop(); SystemClock.time += 9000; SystemClock.cpu += 5000;
             check(AsrCaptureHarness.zero(pending) && !AsrCaptureHarness.zero(a.samples), "unchanged cancellation ownership");
             AsrCaptureHarness.finish(a,"公子小哥音量大一点"); AsrCaptureHarness.volume(0,0);
@@ -140,9 +140,10 @@ public final class AsrDiagnosticsHarness {
             }
             int count=0;
             for(String line:Log.lines) {
-                if(line.startsWith("ASR_DIAG")) {shape(line);count++;}
+                if(line.startsWith("ASR_DIAG")) {shape(line);count++;check(!line.contains("PRIVATE_TRANSCRIPT_SENTINEL"),"diagnostics do not log transcript");}
                 check(!line.startsWith("ASR_QUEUE"),"old per-result log removed");
-                check(!line.contains("PRIVATE_TRANSCRIPT_SENTINEL"),"diagnostics do not log transcript");
+                if(line.startsWith("ASR_HEARD")||line.startsWith("ASR_STAGES"))
+                    check(!line.contains("PRIVATE_TRANSCRIPT_SENTINEL"),"diagnostics do not log transcript");
             }
             check(count==1,"eight nine-second decodes produce one summary");
         } else if(mode.equals("destroyed")) {

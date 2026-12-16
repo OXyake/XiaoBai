@@ -1,4 +1,4 @@
-"""Real EarManager HTTP/fallback boundary checks. All network is in-memory."""
+"""Real EarManager device hand-off checks. No host or network exists."""
 import os
 from pathlib import Path
 import subprocess
@@ -8,58 +8,67 @@ from test_capture_regression import STUBS as BASE
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRATCH = Path(os.environ.get('TMPDIR', '/root/.hermes/cache/scratch'))
-STUBS = {k:v for k,v in BASE.items() if k != 'CaptureHarness.java'}
-STUBS['org/json/JSONObject.java'] = '''package org.json;
-public class JSONObject {
- private final String body;public JSONObject(String s){body=s;if(!s.trim().startsWith("{")||!s.trim().endsWith("}"))throw new IllegalArgumentException("invalid JSON");}
- public boolean has(String k){return body.contains("\\\""+k+"\\\"");}
- public boolean optBoolean(String k,boolean d){return body.contains("\\\""+k+"\\\":true")?true:d;}
- public String optString(String k,String d){return d;}public int optInt(String k,int d){return d;}
-}'''
+STUBS = {k: v for k, v in BASE.items() if k != 'CaptureHarness.java'}
 STUBS['com/xiaobai/player/PlayerService.java'] = '''package com.xiaobai.player;
 public class PlayerService {
- public static volatile boolean isTTS=false,ducked=false;public static volatile long generation=0;public static int responses=0;
- public static boolean shouldSuppressMic(){return isTTS;}public static void duckVolume(boolean d){ducked=d;}public static long interactionGeneration(){return generation;}
- public boolean acceptsInteraction(long g){return generation==g;}public void sendBroadcast(android.content.Intent i){}
- public void applyBrainResponse(String body,long g){responses++;}
+ public static volatile boolean ducked=false, accept=true;
+ public static boolean shouldSuppressMic(){return false;}
+ public static void duckVolume(boolean d){ducked=d;}
+ public static long interactionGeneration(){return 0;}
+ public boolean acceptsInteraction(long g){return accept;}
 }'''
 STUBS['com/xiaobai/player/StandaloneBrain.java'] = '''package com.xiaobai.player;
 public class StandaloneBrain {
  public static volatile int calls=0,active=0,maximum=0;
- public static final java.util.concurrent.CountDownLatch started=new java.util.concurrent.CountDownLatch(1),release=new java.util.concurrent.CountDownLatch(1);
- public static boolean block=false;
+ public static volatile boolean block=false,fail=false;
+ public static final java.util.concurrent.CountDownLatch started=new java.util.concurrent.CountDownLatch(1);
+ public static final java.util.concurrent.CountDownLatch release=new java.util.concurrent.CountDownLatch(1);
  public static StandaloneBrain getInstance(PlayerService s){return new StandaloneBrain();}
  public void handleText(String text,long g){}
- public void processAudio(byte[] p,long g){synchronized(StandaloneBrain.class){calls++;active++;maximum=Math.max(active,maximum);}started.countDown();if(block)try{release.await(2,java.util.concurrent.TimeUnit.SECONDS);}catch(Exception e){}synchronized(StandaloneBrain.class){active--;}}
+ public void processAudio(byte[] p,long g){
+  synchronized(StandaloneBrain.class){calls++;active++;maximum=Math.max(active,maximum);}
+  started.countDown();
+  try {
+   if(block) try{release.await(2,java.util.concurrent.TimeUnit.SECONDS);}catch(Exception e){}
+   if(fail) throw new RuntimeException("asr failure");
+  } finally {
+   synchronized(StandaloneBrain.class){active--;}
+  }
+ }
 }'''
 STUBS['EarBoundaryHarness.java'] = r'''import com.xiaobai.player.*;
-import java.net.*;import java.io.*;import java.lang.reflect.*;import java.util.concurrent.*;
+import java.lang.reflect.*;
 public class EarBoundaryHarness {
- static int code=503;static String body="{}";static boolean stale=false;
- static final class Conn extends HttpURLConnection {
-  Conn(URL u){super(u);}public void connect(){}public boolean usingProxy(){return false;}public void disconnect(){}
-  public OutputStream getOutputStream(){return new ByteArrayOutputStream();}
-  public int getResponseCode(){if(stale)PlayerService.generation++;return code;}
-  public InputStream getInputStream(){return new ByteArrayInputStream(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));}
- }
  public static void main(String[] args)throws Exception {
-  URL.setURLStreamHandlerFactory(protocol -> new URLStreamHandler(){protected URLConnection openConnection(URL u){return new Conn(u);}});
   PlayerService service=new PlayerService();EarManager ear=new EarManager(service);
   Field running=EarManager.class.getDeclaredField("running");running.setAccessible(true);running.set(ear,true);
-  Method upload=EarManager.class.getDeclaredMethod("uploadAsync",byte[].class);upload.setAccessible(true);String mode=args[0];
+  Method upload=EarManager.class.getDeclaredMethod("uploadAsync",byte[].class);upload.setAccessible(true);
+  Field pending=EarManager.class.getDeclaredField("uploadPending");pending.setAccessible(true);
+  String mode=args[0];
   if("singleflight".equals(mode)) {
-   StandaloneBrain.block=true;upload.invoke(ear,(Object)new byte[32000]);if(!StandaloneBrain.started.await(1,TimeUnit.SECONDS))throw new AssertionError("fallback was not called");
-   upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(120);int calls=StandaloneBrain.calls;StandaloneBrain.release.countDown();
-   if(calls!=1||StandaloneBrain.maximum!=1)throw new AssertionError("singleflight must include fallback ASR, calls="+calls+" max="+StandaloneBrain.maximum);
-  } else if("invalid".equals(mode)) {
-   code=200;body="<html>wrong upstream</html>";upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(180);
-   if(StandaloneBrain.calls!=1||PlayerService.responses!=0)throw new AssertionError("invalid HTTP200 must fall back, not be swallowed");
-  } else if("noise".equals(mode)) {
-   code=200;body="{\"ok\":false}";upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(180);
-   if(StandaloneBrain.calls!=0||PlayerService.responses!=1)throw new AssertionError("valid noise response must not invoke fallback");
+   StandaloneBrain.block=true;upload.invoke(ear,(Object)new byte[32000]);
+   if(!StandaloneBrain.started.await(1,java.util.concurrent.TimeUnit.SECONDS))throw new AssertionError("device ASR was not called");
+   upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(120);
+   int calls=StandaloneBrain.calls;StandaloneBrain.release.countDown();
+   long deadline=System.currentTimeMillis()+1000;
+   while(((java.util.concurrent.atomic.AtomicBoolean)pending.get(ear)).get() && System.currentTimeMillis()<deadline) Thread.sleep(10);
+   if(calls!=1||StandaloneBrain.maximum!=1)throw new AssertionError("singleflight must include direct device ASR, calls="+calls+" max="+StandaloneBrain.maximum);
+   if(((java.util.concurrent.atomic.AtomicBoolean)pending.get(ear)).get())throw new AssertionError("uploadPending must release");
   } else if("stale".equals(mode)) {
-   stale=true;upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(180);
-   if(StandaloneBrain.calls!=0)throw new AssertionError("cancelled host request must not start fallback ASR");
+   PlayerService.accept=false;upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(150);
+   if(StandaloneBrain.calls!=0)throw new AssertionError("cancelled interaction must not start device ASR");
+  } else if("success".equals(mode)) {
+   PlayerService.ducked=true;upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(180);
+   if(StandaloneBrain.calls!=1)throw new AssertionError("valid speech must reach device ASR exactly once");
+   if(PlayerService.ducked)throw new AssertionError("ducking must be restored after hand-off");
+   if(((java.util.concurrent.atomic.AtomicBoolean)pending.get(ear)).get())throw new AssertionError("pending guard must be released after hand-off");
+  } else if("failure".equals(mode)) {
+   StandaloneBrain.fail=true;upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(150);
+   if(StandaloneBrain.calls!=1)throw new AssertionError("first speech must reach device ASR");
+   if(PlayerService.ducked)throw new AssertionError("failure must still restore ducking");
+   if(((java.util.concurrent.atomic.AtomicBoolean)pending.get(ear)).get())throw new AssertionError("failure must release pending guard");
+   StandaloneBrain.fail=false;upload.invoke(ear,(Object)new byte[32000]);Thread.sleep(150);
+   if(StandaloneBrain.calls!=2)throw new AssertionError("next utterance must be accepted after ASR failure");
   }
   running.set(ear,false);Thread.sleep(30);System.out.println("PASS "+mode);
  }
@@ -82,8 +91,8 @@ class EarBoundaryRegression(unittest.TestCase):
         r=subprocess.run(['java','-cp',str(self.work),'EarBoundaryHarness',case],capture_output=True,text=True,timeout=5)
         self.assertEqual(0,r.returncode,r.stdout+r.stderr);self.assertIn('PASS '+case,r.stdout)
     def test_singleflight_spans_direct_asr(self):self.run_case('singleflight')
-    def test_invalid_http_200_falls_back(self):self.run_case('invalid')
-    def test_legitimate_noise_not_retried(self):self.run_case('noise')
-    def test_cancelled_request_cannot_start_fallback(self):self.run_case('stale')
+    def test_valid_handoff_restores_duck_and_releases_pending(self):self.run_case('success')
+    def test_stale_interaction_cannot_start_asr(self):self.run_case('stale')
+    def test_failure_releases_pending_for_next_turn(self):self.run_case('failure')
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -28,7 +28,7 @@ class DeviceTests(unittest.TestCase):
         self.prefs.write_text(self.xml)
         self.env = dict(os.environ, XB_SYSTEM_BIN=str(self.bin), XB_BUSYBOX=str(self.bin / "busybox"), XB_PREFS=str(self.prefs), XB_BOOT_LOG=str(self.d / "boot.log"), XB_PROC_ROOT=str(self.d / "proc"), XB_BOOT_MAX="3", XB_LATE_DELAY="0", TRACE=str(self.trace), BB_REAL=BUSYBOX or "", STATE=str(self.d / "state.json"), BOOT_READY="0")
         self.wrapper("sh", '#!/bin/sh\nexec /bin/sh "$@"\n')
-        self.wrapper("busybox", '#!/bin/sh\ncase "$1" in\nhttpd) echo "$*" >> "$TRACE"; exit 0;;\nwget) echo "$*" >> "$TRACE"; exit 9;;\nrmdir) if [ "$2" = /data/local/tmp/xiaobai-mixer.lock ]; then echo "$*" >> "$TRACE"; exit 0; fi;;\nsleep) exec "$BB_REAL" sleep 0.03;;\nesac\nexec "$BB_REAL" "$@"\n')
+        self.wrapper("busybox", '#!/bin/sh\ncase "$1" in\nhttpd) echo "$*" >> "$TRACE"; shift; port=; root=; while [ $# -gt 0 ]; do case "$1" in -p) port=$2; shift 2;; -h) root=$2; shift 2;; *) shift;; esac; done; mkdir -p "$XB_PROC_ROOT/$$"; "$BB_REAL" printf \"busybox\\000httpd\\000-p\\000%s\\000-h\\000%s\\000\" "$port" "$root" > "$XB_PROC_ROOT/$$/cmdline"; exit 0;;\nwget) echo "$*" >> "$TRACE"; exit 9;;\nrmdir) if [ "$2" = /data/local/tmp/xiaobai-mixer.lock ]; then echo "$*" >> "$TRACE"; exit 0; fi;;\nstty) exit 0;;\nps) echo "10055 0 com.xiaobai.hardware"; exit 0;;\nsleep) exec "$BB_REAL" sleep 0.03;;\nesac\nexec "$BB_REAL" "$@"\n')
         for cmd in ("setprop", "stop", "start", "pm", "am"):
             self.wrapper(cmd, '#!/bin/sh\necho "' + cmd + ' $*" >> "$TRACE"\nexit 0\n')
         self.wrapper("getprop", '#!/bin/sh\necho "getprop $*" >> "$TRACE"\necho "$BOOT_READY"\n')
@@ -81,6 +81,13 @@ else:
 ''')
         self.env["XB_TINYMIX"] = str(self.bin / "tinymix")
         self.env["XB_PLAYER_PREFS"] = str(self.d / "player_settings.xml")
+        self.watchdog = self.d / "watchdog"
+        self.watchdog.mkdir()
+        (self.watchdog / "watchdog.sh").write_text('#!/bin/sh\nexit 0\n')
+        self.nightmute = self.d / "nightmute"
+        self.nightmute.mkdir()
+        self.env["XB_WATCHDOG_DIR"] = str(self.watchdog)
+        self.env["XB_NIGHTMUTE_DIR"] = str(self.nightmute)
         self.wrapper('date', '#!/bin/sh\necho 12\n')
 
     def wrapper(self, name, content):
@@ -118,9 +125,17 @@ else:
         result = self.run_boot()
         self.assertLess(time.monotonic() - start, 0.6)
         self.assertEqual(result.returncode, 0)
-        time.sleep(0.35)
-        self.assertFalse(any(s.startswith(('pm ', 'am ')) for s in self.lines()))
-        self.assertIn('boot_timeout', (self.d / 'boot.log').read_text())
+        log = self.d / 'boot.log'
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            text = log.read_text() if log.exists() else ''
+            if 'boot_setup_done' in text or 'boot_setup_failed' in text:
+                break
+            time.sleep(0.02)
+        self.assertIn('boot_timeout_continuing', log.read_text())
+        self.assertIn('boot_setup_done', log.read_text())
+        self.assertTrue(any(s.startswith(('pm ', 'am ')) for s in self.lines()),
+                        'postboot continues setup after boot_completed times out')
         n = len(self.lines())
         time.sleep(0.15)
         self.assertEqual(len(self.lines()), n)
@@ -138,9 +153,11 @@ if [ "$1" = timeout ]; then
     esac
 fi
 case "$1" in
-    httpd) echo "$*" >> "$TRACE"; exit 0 ;;
+    httpd) echo "$*" >> "$TRACE"; shift; port=; root=; while [ $# -gt 0 ]; do case "$1" in -p) port=$2; shift 2;; -h) root=$2; shift 2;; *) shift;; esac; done; mkdir -p "$XB_PROC_ROOT/$$"; "$BB_REAL" printf \"busybox\\000httpd\\000-p\\000%s\\000-h\\000%s\\000\" "$port" "$root" > "$XB_PROC_ROOT/$$/cmdline"; exit 0 ;;
     wget) echo "$*" >> "$TRACE"; exit 9 ;;
     rmdir) if [ "$2" = /data/local/tmp/xiaobai-mixer.lock ]; then exit 0; fi ;;
+    stty) exit 0 ;;
+    ps) echo "10055 0 com.xiaobai.hardware"; exit 0 ;;
     sleep) exec "$BB_REAL" sleep 0.03 ;;
 esac
 exec "$BB_REAL" "$@"
@@ -150,7 +167,7 @@ exec "$BB_REAL" "$@"
         result = self.run_boot(worker=True, BOOT_READY='1')
         self.assertIn('boot_setup_done', result.stdout)
         self.assertNotIn('rc=126', result.stdout)
-        self.assertEqual(len([s for s in self.lines() if s.startswith('pm disable ')]), 6)
+        self.assertEqual(len([s for s in self.lines() if s.startswith('pm disable ')]), 5)
         self.assertIn('settings get system volume_music', self.lines())
         state = json.loads((self.d / 'state.json').read_text())
         self.assertEqual(state['Master Playback Volume'], 50)
@@ -164,7 +181,10 @@ exec "$BB_REAL" "$@"
                                     stdout=output, stderr=subprocess.PIPE, text=True, timeout=3)
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stderr, '')
-        self.assertEqual(log.read_text().splitlines(), ['mixer_profile step=12', 'boot_setup_done'])
+        lines = log.read_text().splitlines()
+        self.assertEqual(lines[0], 'boot_setup_start')
+        self.assertTrue(any(x.startswith('motor_center_boot uptime=') for x in lines))
+        self.assertEqual(lines[-3:], ['mixer_profile step=12', 'nightmute_launched night=0', 'boot_setup_done'])
         self.assertFalse(any(s.startswith('wget ') for s in self.lines()))
 
     def test_master_is_restored_after_capture_control_writes(self):
@@ -230,11 +250,11 @@ exec "$BB_REAL" "$@"
         ]:
             with self.subTest(flag=flag):
                 result = self.run_boot(worker=True, BOOT_READY='1', **{flag: '1'})
-                self.assertEqual(result.returncode, 0, 'setup failures must not fail Android init')
+                self.assertEqual(result.returncode, 1, 'setup failure reports status 1 without killing init')
                 self.assertIn(message, result.stdout)
                 self.assertNotIn('boot_setup_done', result.stdout)
                 self.assertIn('boot_setup_failed', result.stdout.splitlines())
-                self.assertIn('am startservice -n com.xiaobai.player/.PlayerService', self.lines())
+                self.assertIn('am startservice -n com.xiaobai.player/.LocalAudioService', self.lines())
                 self.assertTrue(any('face_gif' in s for s in self.lines()))
                 self.assertFalse(any(s.startswith(('stop ', 'start ', 'setprop ')) for s in self.lines()))
 
@@ -244,7 +264,7 @@ exec "$BB_REAL" "$@"
              'legacy-shell', str(BOOT)],
             env=dict(self.env, BOOT_READY='1', MIX_FAIL='1'),
             capture_output=True, text=True, timeout=3)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 1)
         self.assertIn('mixer_write_failed control=13 rc=1', result.stdout)
         self.assertIn('boot_setup_failed', result.stdout.splitlines())
 
@@ -254,7 +274,7 @@ exec "$BB_REAL" "$@"
                 self.wrapper(command, '#!/bin/sh\necho "' + command + ' $*" >> "$TRACE"\nexit 7\n')
                 self.trace.unlink(missing_ok=True)
                 result = self.run_boot(worker=True, BOOT_READY='1')
-                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.returncode, 1)
                 self.assertNotIn('boot_setup_done', result.stdout)
                 self.assertIn('boot_setup_failed', result.stdout.splitlines())
                 self.assertIn('rc=7', result.stdout)
@@ -267,12 +287,12 @@ exec "$BB_REAL" "$@"
         self.assertEqual(result.returncode, 0)
         lines = self.lines()
         disabled = [s.removeprefix('pm disable ') for s in lines if s.startswith('pm disable ')]
-        self.assertEqual(disabled, ['com.gowild.voiceserver.man', 'com.waxrain.airplaydmr', 'com.zhcgwc.otaupdate', 'com.gowild.factorytest', 'com.gowild.gif/com.gowild.readface.ListenNetStateReceiver', 'com.gowild.gif/com.gowild.test.TestReceiver'])
+        self.assertEqual(disabled, ['com.gowild.voiceserver.man', 'com.zhcgwc.otaupdate', 'com.gowild.factorytest', 'com.gowild.gif/com.gowild.readface.ListenNetStateReceiver', 'com.gowild.gif/com.gowild.test.TestReceiver'])
         faces = [int(s.rsplit(' ', 1)[1]) for s in lines if 'face_gif' in s]
         self.assertEqual(faces, [-1, 144, 102, -1, 144, 102])
         self.assertFalse(any('com.gowild.action.turn' in s for s in lines),
                          'boot must preserve the user-set physical head angle')
-        self.assertIn('am startservice -n com.xiaobai.player/.PlayerService', lines)
+        self.assertIn('am startservice -n com.xiaobai.player/.LocalAudioService', lines)
         self.assertFalse(any('turn_save' in s or 'calibrat' in s or 'turn_add' in s or 'turn_subtract' in s for s in lines))
         self.assertTrue(any('httpd -p 127.0.0.1:8766 -h /data/local/xiaobai-hardware' in s for s in lines))
         self.assertTrue(any('httpd -p 8080 -h /data/local/www' in s for s in lines))

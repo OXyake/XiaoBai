@@ -98,8 +98,8 @@ class G16LocalSettingsTests(unittest.TestCase):
         for key in ('android/os/BatteryManager.java', 'android/media/AudioFormat.java', 'android/media/MediaRecorder.java'):
             stubs.pop(key)
         stubs['android/media/AudioManager.java'] = stubs['android/media/AudioManager.java'].replace(
-            'public class AudioManager {', '''public class AudioManager {
- public void setStreamMute(int stream,boolean muted){throw new AssertionError("unexpected audio change");}''')
+            'public void setStreamMute(int stream,boolean mute){}',
+            'public void setStreamMute(int stream,boolean mute){throw new AssertionError("unexpected audio change");}')
         stubs['android/content/SharedPreferences.java'] = PREFS
         stubs['android/content/Context.java'] = stubs['android/content/Context.java'].replace(
             'return new SharedPreferences();', 'return SharedPreferences.named(n);').replace(

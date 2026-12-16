@@ -219,9 +219,9 @@ class QaIntegrationTests(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             self.assertIn('PASS ' + mode, p.stdout)
             if mode == 'all':
-                # 2026-12-02: corpus grew to 345 rows / 761 aliases (device/data/xiaobai-qa.json);
+                # 2026-12-16: corpus is 342 rows / 761 aliases (deduped 2026-12-15);
                 # forms = aliases x 4 route shapes (3 addressed + 1 active).
-                self.assertIn('rows=345 aliases=761 forms=3044', p.stdout)
+                self.assertIn('rows=342 aliases=761 forms=3044', p.stdout)
                 print(p.stdout.strip())
 
 

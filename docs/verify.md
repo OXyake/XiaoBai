@@ -4,6 +4,8 @@
 「注入」指 `am startservice -a com.xiaobai.core.COMMAND_V1 --es text "<句子>"`，
 等价于 ASR 出文本之后的链路；**它绕过了 KWS/ASR**，所以唤醒率与识别延迟不在本表内。
 
+> **当前状态（2026-12-16）**：本表实测于上列旧版；当前装机为 core `1.35-sleeplogs` (vc125) / player `6.21-alivekey` / hardware `0.19-sleepdim`，**未在其上整表重跑**。2026-12-16 已单独复验的行：面板 `search_music`（返回候选并起播）、提示音响度（greet_1 -15.9 / wake_cue -16.5 LUFS）、看门狗 `status` RC=0、八进程在线、`steward-v1.json` `hourly=false`。整表重跑待 loop-20261216 §七 #2/#3 部署后一并执行。
+
 ## 已通过
 
 | 项 | 输入 | 观察到的结果 |

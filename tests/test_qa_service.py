@@ -41,7 +41,7 @@ public class QaServiceHarness {
    CoreLifecycleHarness.event(b.getLong("generation"),LocalProtocol.FAILED);Handler.drain();
    check(count(LocalProtocol.SPEAK)==1&&count(LocalProtocol.PLAY)==0,"failure remains silent");
    check(service.listening(),"listening unchanged");
-   System.out.println("PASS qa-service aliases="+total+" network_providers=0");check(total==679,"all aliases");
+   System.out.println("PASS qa-service aliases="+total+" network_providers=0");check(total==761,"all aliases");
   } finally {service.onDestroy();Handler.drain();}
  }
 }'''
@@ -69,6 +69,6 @@ class QaServiceTests(unittest.TestCase):
             corpus=work/'qa.tsv';corpus.write_bytes(raw)
             p=subprocess.run(['java','-Djava.io.tmpdir='+d,'-cp',d+os.pathsep+str(lifecycle.JSON_JAR),'com.xiaobai.core.QaServiceHarness',str(corpus)],capture_output=True,text=True,timeout=30)
             self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-            self.assertIn('PASS qa-service aliases=679 network_providers=0',p.stdout)
+            self.assertIn('PASS qa-service aliases=761 network_providers=0',p.stdout)
             print('\n'.join(line for line in p.stdout.splitlines() if line.startswith('PASS ')))
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,6 +1,6 @@
 # 计划与状态
 
-最后更新：2026-12-04（core `1.06-duckadv` / player `6.21-alivekey` 装机后）
+最后更新：2026-12-16（core `1.35-sleeplogs` / player `6.21-alivekey` 装机后；2026-12-15 提示音归一化与 2026-12-16 主机清退已并入）
 
 ## 里程碑
 
@@ -9,8 +9,8 @@
 | M0 基础 | 系统能跑、语音链路通、离线 TTS 出声 | ✅ 完成 |
 | M1 交互 | 唤醒、9 秒 follow-up 窗口、duck、暂停/继续/停止、打断 | ✅ 完成 |
 | M2 内容 | 天气、时间、电量、离线儿歌、本地故事、在线故事、睡眠定时 | ✅ 完成 |
-| M3 一致性 | 统一响度（-16 LUFS ±1.5 / TP ≤ -1 dBFS）、提示音归一 | 🟡 主体完成，8 条提示音仍偏 1–4 dB |
-| M4 运维 | 8080 面板、看门狗、装机流程、仓库 | 🟡 面板功能齐、视觉待改 |
+| M3 一致性 | 统一响度（-16 LUFS ±1.5 / TP ≤ -1 dBFS）、提示音归一 | ✅ 2026-12-15：设备 43 条 + content 13 条提示音归一化（回测 -16.5~-15.8 LUFS，峰 ≤ -3.5 dBFS）；流媒体解码后响度仍待测（#4） |
+| M4 运维 | 8080 面板、看门狗、装机流程、仓库 | ✅ 面板 4143-v5 在用（search_music 2026-12-16 复验返回候选并起播）；2026-12-16 主机 brain/llm_proxy/旧网页及 systemd 单元清退，8765/8790 无监听 |
 
 ## 本轮已修（1.04-volmotion / vc94）
 
@@ -38,19 +38,29 @@
 - 诊断日志保留：`COMPLETE`/`COMPLETE_STALE`/`AUTO_ADVANCE`（tag `XiaobaiCore`），
   `media_alive=`（tag `LocalAudioEvents`）。
 
+## 2026-12-15/16 已交付（loop-20261215 + host-voice-cleanup-20261216）
+
+- **提示音响度归一化**：设备 `/data/local/tmp/prompts` 43 条 + 应用私有 content 13 条 → -16 LUFS（EBU R128），峰 ≤ -3.5 dBFS；备份在设备 `prompts.bak-20261215/`、`content-prompts.bak-20261215/`；`generate_local_prompts.py` 已内置归一化，重跑不会打回低电平。
+- **KWS 降优先级实测无收益**（中位 2.15s → 2.14~2.61s，`THREAD_PRIORITY_BACKGROUND` nice=10），如实记录，不再作为延迟优化方向；`POWER_SLEEP`/`POWER_WAKE` 埋点装机（core 1.35-sleeplogs，实测 `idle_ms=120050 limit=120000`、唤醒 `asleep_ms=146520` 亮屏）。
+- **语音统一本体本地链路**：`player/src` 的 8765 主机调用（EarManager voice_in / TouchReceiver touch_wake / PlayerService 主机 media URL）全部移除；主机端 brain.py、llm_proxy.py、旧网页、weather.py 及对应 systemd 单元清退；设备 `voice-config.json` `mode=direct` 直连智谱，不依赖主机。防回归守卫 `tests/test_host_voice_removed.py`。
+- **主机测试套件**：main 517 OK（清理 57 个主机侧测试后），guard red 133→6，`OK: no regression`。
+
 ## 待办（按优先级）
 
 | # | 事项 | 验收标准 | 阻碍 |
 |---|---|---|---|
-| 1 | 在线曲库搜索 | 面板「搜索」能返回候选并起播；`?action=search_music` 不再是 501 | ✅ 2026-12-04：CGI 直连 Navi `search3` 返回 `items[]`，面板可点选起播 |
+| 1 | 在线曲库搜索 | 面板「搜索」能返回候选并起播；`?action=search_music` 不再是 501 | ✅ 2026-12-04：CGI 直连 Navi `search3` 返回 `items[]`，面板可点选起播（2026-12-16 复验仍通） |
 | 2 | `media_alive=false` 自动下一首 | 说话期间歌放完 → 说完自动接下一首，不静默 | ✅ 2026-12-04：`media_alive` 被 ABI 白名单丢弃是根因，已透传并实测接歌 |
-| 3 | 8 条提示音响度回正 | 全部落入 -16 LUFS ±1.5 | `ability_1/-17.3`、`alarm_ring/-17.3`、`hourly_21/-20.3`、`stop/-19.0`、`turn_center/-18.9`、`turn_left/-18.5`、`turn_right/-17.5`、`vol_down/-18.7` |
+| 3 | 8 条提示音响度回正 | 全部落入 -16 LUFS ±1.5 | ✅ 2026-12-15：43 条设备提示音 + 13 条 content 提示音全部归一化（回测 -16.5~-15.8 LUFS，备份 `/data/local/tmp/prompts.bak-20261215/`、`/data/local/tmp/content-prompts.bak-20261215/`） |
 | 4 | 流媒体实际出声响度复测 | Navidrome / B 站出声 ≈ -16 LUFS | 只测过文件（-15.0），没测过解码后 |
 | 5 | 面板 v5 视觉缺陷 | 唱片/波形在 480×320 不重叠、标题不截断 | ✅ 2026-12-04：音乐屏 v1.6 分区 + 底部曲名进度条，像素实测不重叠 |
 | 6 | 离线曲库扩充 | 儿歌 ≥ 8 首，全部 -16 LUFS | 目前只有 2 首 |
-| 7 | 唤醒/识别延迟 | KWS→唤醒 < 1.5s、ASR < 3s | 实测 2s / 3–4s，受单核 + governor=performance 限制 |
+| 7 | 唤醒/识别延迟 | KWS→唤醒 < 1.5s、ASR < 3s | 实测 2s / 3–4s；2026-12-15 降优先级实测无收益，受单核推理固有开销限制 |
 | 8 | 长时误唤醒率 | 客厅电视环境跑满 1 天，误接受 < 5 次 | 9s 窗口只在短测里验过 |
 | 9 | B 站源稳定性 | yt-dlp 不再 412 | 需要 cookie 或换解析路径 |
+| 10 | 报时门控 | 无唤醒的「几点/现在时间/星期几」不再播报；唤醒后与 KWS 本地口令（keywords.txt `几点`）仍正常报时 | loop-20261216 §七 #3（owner 2026-12-16 已批，待执行） |
+| 11 | 否定音量句不执行 | 「降低音量不要」回确认话术且无 VOLUME_APPLY；正常音量命令不受影响 | loop-20261216 §七 #2（owner 2026-12-16 已批，待执行） |
+| 12 | 按头复活 | 物理按头 → `STATE=按键唤醒`；双击 → 彩蛋；24h voiceserver RSS 稳定 | loop-20261216 §七 #4（高风险：厂商包内存泄漏史，带回退判据，需 owner 在场终验） |
 
 ## 已知取舍（不是缺陷，是决定）
 

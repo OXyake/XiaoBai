@@ -1,5 +1,6 @@
 """JVM replay of the real EarManager with Android I/O test doubles.
-No microphone, robot, cloud, or production server is used by these tests.
+No microphone, robot, cloud, host, or production server is used by these tests.
+Audio is handed directly to the device-side ASR path; no network endpoint exists.
 """
 import os
 from pathlib import Path
@@ -11,12 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRATCH = Path(os.environ.get('TMPDIR', '/root/.hermes/cache/scratch'))
 
 STUBS = {
-    'android/content/Intent.java': '''package android.content;
-public class Intent {
- public Intent(String a) {}
- public Intent putExtra(String k, int v) { return this; }
- public Intent putExtra(String k, String v) { return this; }
-}''',
     'android/media/AudioFormat.java': '''package android.media;
 public class AudioFormat {
  public static final int CHANNEL_IN_MONO=16, ENCODING_PCM_16BIT=2;
@@ -61,7 +56,6 @@ public class AudioRecord {
  }
 }''',
     'com/xiaobai/player/PlayerService.java': '''package com.xiaobai.player;
-    import android.content.Intent;
     public class PlayerService {
     public static volatile boolean isTTS=false;
     public static volatile boolean ducked=false;
@@ -69,33 +63,43 @@ public class AudioRecord {
     public static void duckVolume(boolean duck) { ducked=duck; }
     public static long interactionGeneration() { return 0; }
     public boolean acceptsInteraction(long generation) { return true; }
-    public void sendBroadcast(Intent i) {}
-    public void stopPlayback(String r) {}
-    public void playUrl(String a,String t) {}
-    public void applyBrainResponse(String r,long g) {}
     }''',
     'com/xiaobai/player/StandaloneBrain.java': '''package com.xiaobai.player;
+    import java.util.concurrent.CountDownLatch;
+    import java.util.concurrent.TimeUnit;
     public class StandaloneBrain {
+    public static volatile int calls=0, active=0, maximum=0;
+    public static volatile byte[] last=null;
+    public static volatile int maxSample=-32768, triggerCount=0;
+    public static volatile boolean block=false;
+    public static final CountDownLatch started=new CountDownLatch(1);
+    public static final CountDownLatch release=new CountDownLatch(1);
+    public static final CountDownLatch captured=new CountDownLatch(1);
     public static StandaloneBrain getInstance(PlayerService s) { return new StandaloneBrain(); }
-    public void processAudio(byte[] p, long g) {}
     public void handleText(String text, long g) {}
+    public void processAudio(byte[] p, long g) {
+      synchronized(StandaloneBrain.class) { calls++; active++; maximum=Math.max(active,maximum); }
+      last=p;
+      int max=-32768;
+      for(int i=0;i+1<p.length;i+=2) { int v=(short)((p[i]&255)|((p[i+1]&255)<<8)); if(v>max)max=v; }
+      maxSample=max;
+      int triggers=0;
+      for(int off=0;off+1024<=p.length;off+=1024) {
+        int first=(short)((p[off]&255)|((p[off+1]&255)<<8));
+        if(first==1800) triggers++;
+      }
+      triggerCount=triggers;
+      started.countDown();
+      if(block) try { release.await(2, TimeUnit.SECONDS); } catch(Exception e) {}
+      synchronized(StandaloneBrain.class) { active--; }
+      captured.countDown();
+    }
     }''',
-    'org/json/JSONObject.java': '''package org.json;
-public class JSONObject {
- public JSONObject(String s) {}
- public boolean optBoolean(String k,boolean d) { return d; }
- public String optString(String k,String d) { return d; }
- public int optInt(String k,int d) { return d; }
- public boolean has(String k) { return true; }
-}''',
     'CaptureHarness.java': '''import com.xiaobai.player.EarManager;
 import com.xiaobai.player.PlayerService;
+import com.xiaobai.player.StandaloneBrain;
 import android.media.AudioRecord;
-import java.net.InetSocketAddress;
-import com.sun.net.httpserver.HttpServer;
-import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import java.io.ByteArrayOutputStream;
 public class CaptureHarness {
  public static short[] frame(int amplitude) {
   short[] f=new short[512];
@@ -105,30 +109,26 @@ public class CaptureHarness {
  public static void main(String[] args) throws Exception {
   if(args.length>0 && "clamp".equals(args[0])) {
    AudioRecord.extreme=true;
-   final java.util.concurrent.atomic.AtomicInteger first=new java.util.concurrent.atomic.AtomicInteger(-1);
-   final CountDownLatch done=new CountDownLatch(1);
-   HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-   server.createContext("/", exchange -> {
-    ByteArrayOutputStream body=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=exchange.getRequestBody().read(b))!=-1)body.write(b,0,n);
-    byte[] pcm=body.toByteArray();int maximum=-32768;for(int i=0;i+1<pcm.length;i+=2){int value=(short)((pcm[i]&255)|((pcm[i+1]&255)<<8));if(value>maximum)maximum=value;}first.set(maximum);
-    byte[] reply="{}".getBytes("UTF-8");exchange.sendResponseHeaders(200,reply.length);exchange.getResponseBody().write(reply);exchange.close();done.countDown();
-   });server.start();System.setProperty("http.proxyHost","127.0.0.1");System.setProperty("http.proxyPort",String.valueOf(server.getAddress().getPort()));
-   for(int i=0;i<40;i++)AudioRecord.frames.add(frame(300));for(int i=0;i<25;i++)AudioRecord.frames.add(frame(1800));for(int i=0;i<30;i++)AudioRecord.frames.add(frame(0));
-   EarManager manager=new EarManager(null);manager.start();boolean hit=done.await(2,TimeUnit.SECONDS);manager.stop();server.stop(0);
-   if(!hit)throw new AssertionError("No clip capture");if(first.get()!=32767)throw new AssertionError("DC subtraction wraps a positive clipped sample to "+first.get());
+   for(int i=0;i<40;i++)AudioRecord.frames.add(frame(300));
+   for(int i=0;i<25;i++)AudioRecord.frames.add(frame(1800));
+   for(int i=0;i<30;i++)AudioRecord.frames.add(frame(0));
+   EarManager manager=new EarManager(new PlayerService());manager.start();
+   boolean hit=StandaloneBrain.captured.await(2,TimeUnit.SECONDS);manager.stop();
+   if(!hit)throw new AssertionError("No clip capture");
+   if(StandaloneBrain.maxSample!=32767)throw new AssertionError("DC subtraction wraps a positive clipped sample to "+StandaloneBrain.maxSample);
    System.out.println("PASS: DC correction saturates rather than wrapping");return;
   }
   if(args.length>0 && "recover".equals(args[0])) {
    AudioRecord.initFailures=1;
    for(int i=0;i<40;i++) AudioRecord.frames.add(frame(300));
-   EarManager manager=new EarManager(null);manager.start();Thread.sleep(700);manager.stop();
+   EarManager manager=new EarManager(new PlayerService());manager.start();Thread.sleep(700);manager.stop();
    if(AudioRecord.constructed<2 || AudioRecord.reads<1)throw new AssertionError("Microphone init failure leaves service alive but permanently deaf");
    System.out.println("PASS: microphone reopens after initialization failure");return;
   }
   if(args.length>0 && "tts".equals(args[0])) {
    PlayerService.isTTS=true;
    for(int i=0;i<60;i++) AudioRecord.frames.add(frame(1800));
-   EarManager manager=new EarManager(null);
+   EarManager manager=new EarManager(new PlayerService());
    manager.start(); Thread.sleep(200);
    int drained=AudioRecord.reads;
    manager.stop();
@@ -137,94 +137,52 @@ public class CaptureHarness {
    return;
   }
   if(args.length>0 && "bounded".equals(args[0])) {
-   final java.util.concurrent.atomic.AtomicInteger requests=new java.util.concurrent.atomic.AtomicInteger();
-   final CountDownLatch started=new CountDownLatch(1);
-   final CountDownLatch release=new CountDownLatch(1);
-   HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-   java.util.concurrent.ExecutorService pool=java.util.concurrent.Executors.newCachedThreadPool();
-   server.setExecutor(pool);
-   server.createContext("/", exchange -> {
-    requests.incrementAndGet();while(exchange.getRequestBody().read()!=-1) {}
-    started.countDown();try { release.await(2,TimeUnit.SECONDS); } catch(InterruptedException ignored) {}
-    byte[] reply="{}".getBytes("UTF-8");exchange.sendResponseHeaders(200,reply.length);exchange.getResponseBody().write(reply);exchange.close();
-   });server.start();
-   System.setProperty("http.proxyHost","127.0.0.1");System.setProperty("http.proxyPort",String.valueOf(server.getAddress().getPort()));
-   EarManager manager=new EarManager(null);manager.start();
+   StandaloneBrain.block=true;
+   EarManager manager=new EarManager(new PlayerService());manager.start();
    for(int turn=0;turn<3;turn++) {
     for(int i=0;i<40;i++) AudioRecord.frames.add(frame(300));
     for(int i=0;i<25;i++) AudioRecord.frames.add(frame(1800));
     for(int i=0;i<24;i++) AudioRecord.frames.add(frame(300));
    }
-   boolean hit=started.await(2,TimeUnit.SECONDS);Thread.sleep(150);int pending=requests.get();release.countDown();Thread.sleep(100);manager.stop();server.stop(0);pool.shutdownNow();
+   boolean hit=StandaloneBrain.started.await(2,TimeUnit.SECONDS);
+   Thread.sleep(150);int active=StandaloneBrain.active;int max=StandaloneBrain.maximum;
+   StandaloneBrain.release.countDown();Thread.sleep(100);manager.stop();
    if(!hit) throw new AssertionError("No capture");
-   if(pending!=1) throw new AssertionError("Unbounded simultaneous uploads: "+pending);
-   System.out.println("PASS: exactly one in-flight ASR request");System.exit(0);
+   if(active!=1 || max!=1) throw new AssertionError("Unbounded simultaneous device ASR hand-offs: active="+active+" max="+max);
+   System.out.println("PASS: exactly one in-flight device ASR hand-off");return;
   }
   if(args.length>0 && "duck".equals(args[0])) {
-   final CountDownLatch done=new CountDownLatch(1);
-   HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-   server.createContext("/", exchange -> {
-    while(exchange.getRequestBody().read()!=-1) {}
-    byte[] reply="ignored".getBytes("UTF-8");exchange.sendResponseHeaders(503,reply.length);exchange.getResponseBody().write(reply);exchange.close();done.countDown();
-   });server.start();
-   System.setProperty("http.proxyHost","127.0.0.1");System.setProperty("http.proxyPort",String.valueOf(server.getAddress().getPort()));
    EarManager.setPlaying(true);
    for(int i=0;i<40;i++) AudioRecord.frames.add(frame(300));
    for(int i=0;i<25;i++) AudioRecord.frames.add(frame(3500));
    for(int i=0;i<24;i++) AudioRecord.frames.add(frame(300));
-   EarManager manager=new EarManager(null);manager.start();boolean hit=done.await(2,TimeUnit.SECONDS);Thread.sleep(100);manager.stop();server.stop(0);
-   if(!hit) throw new AssertionError("No upload during media");
-   if(PlayerService.ducked) throw new AssertionError("Playback stays ducked after HTTP error");
-   System.out.println("PASS: ducking restored after HTTP error");return;
+   EarManager manager=new EarManager(new PlayerService());manager.start();
+   boolean hit=StandaloneBrain.captured.await(2,TimeUnit.SECONDS);Thread.sleep(100);manager.stop();
+   if(!hit) throw new AssertionError("No speech hand-off during media");
+   if(PlayerService.ducked) throw new AssertionError("Playback stays ducked after device ASR hand-off");
+   System.out.println("PASS: ducking restored after device ASR hand-off");return;
   }
   if(args.length>0 && "preroll".equals(args[0])) {
-   // The trigger frame (1800 RMS) must occur once, not in both ring and body.
-   final java.util.concurrent.atomic.AtomicInteger occurrences=new java.util.concurrent.atomic.AtomicInteger();
-   final CountDownLatch done=new CountDownLatch(1);
-   HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-   server.createContext("/", exchange -> {
-    ByteArrayOutputStream body=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;
-    while((n=exchange.getRequestBody().read(b))!=-1) body.write(b,0,n);
-    byte[] pcm=body.toByteArray();
-    for(int offset=0;offset+1024<=pcm.length;offset+=1024) {
-     int first=(short)((pcm[offset]&255)|((pcm[offset+1]&255)<<8));
-     if(first==1800) occurrences.incrementAndGet();
-    }
-    byte[] reply="{}".getBytes("UTF-8");exchange.sendResponseHeaders(200,reply.length);exchange.getResponseBody().write(reply);exchange.close();done.countDown();
-   });server.start();
-   System.setProperty("http.proxyHost","127.0.0.1");System.setProperty("http.proxyPort",String.valueOf(server.getAddress().getPort()));
    for(int i=0;i<40;i++) AudioRecord.frames.add(frame(300));
    AudioRecord.frames.add(frame(1800));
    for(int i=0;i<24;i++) AudioRecord.frames.add(frame(1700));
    for(int i=0;i<24;i++) AudioRecord.frames.add(frame(300));
-   EarManager manager=new EarManager(null);manager.start();boolean hit=done.await(2,TimeUnit.SECONDS);manager.stop();server.stop(0);
+   EarManager manager=new EarManager(new PlayerService());manager.start();
+   boolean hit=StandaloneBrain.captured.await(2,TimeUnit.SECONDS);manager.stop();
    if(!hit) throw new AssertionError("No capture");
-   if(occurrences.get()!=1) throw new AssertionError("Trigger frame duplicated: "+occurrences.get());
+   if(StandaloneBrain.triggerCount!=1) throw new AssertionError("Trigger frame duplicated: "+StandaloneBrain.triggerCount);
    System.out.println("PASS: trigger frame occurs exactly once");return;
   }
-  final CountDownLatch received=new CountDownLatch(1);
-  HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-  server.createContext("/", exchange -> {
-   ByteArrayOutputStream body=new ByteArrayOutputStream();
-   byte[] buf=new byte[4096]; int n;
-   while((n=exchange.getRequestBody().read(buf))!=-1) body.write(buf,0,n);
-   System.out.println("CAPTURED_BYTES="+body.size());
-   byte[] response="{}".getBytes("UTF-8");
-   exchange.sendResponseHeaders(200,response.length);
-   exchange.getResponseBody().write(response); exchange.close(); received.countDown();
-  });
-  server.start();
-  System.setProperty("http.proxyHost","127.0.0.1");
-  System.setProperty("http.proxyPort",String.valueOf(server.getAddress().getPort()));
   for(int i=0;i<40;i++) AudioRecord.frames.add(frame(300));
   for(int i=0;i<25;i++) AudioRecord.frames.add(frame(1800));
   for(int i=0;i<24;i++) AudioRecord.frames.add(frame(300));
-  EarManager manager=new EarManager(null);
+  EarManager manager=new EarManager(new PlayerService());
   manager.start();
-  boolean hit=received.await(2,TimeUnit.SECONDS);
-  manager.stop(); server.stop(0);
-  if(!hit) throw new AssertionError("Valid speech was discarded instead of uploaded");
-  System.out.println("PASS: valid speech uploaded through real EarManager");
+  boolean hit=StandaloneBrain.captured.await(2,TimeUnit.SECONDS);
+  manager.stop();
+  if(!hit) throw new AssertionError("Valid speech was discarded instead of handed to device ASR");
+  System.out.println("CAPTURED_BYTES="+StandaloneBrain.last.length);
+  System.out.println("PASS: valid speech handed to device ASR through real EarManager");
  }
 }''',
 }
@@ -250,10 +208,11 @@ class CaptureRegression(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
-    def test_valid_speech_reaches_uploader(self):
+    def test_valid_speech_reaches_device_handoff(self):
         result = subprocess.run(['java', '-cp', str(self.work), 'CaptureHarness'], capture_output=True, text=True, timeout=8)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn('CAPTURED_BYTES=', result.stdout)
+        self.assertIn('handed to device ASR', result.stdout)
         print(result.stdout)
 
     def test_recorder_recovers_from_init_failure(self):
@@ -266,15 +225,15 @@ class CaptureRegression(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn('saturates rather than wrapping', result.stdout)
 
-    def test_only_one_request_is_in_flight(self):
+    def test_only_one_handoff_is_in_flight(self):
         result = subprocess.run(['java', '-cp', str(self.work), 'CaptureHarness', 'bounded'], capture_output=True, text=True, timeout=5)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        self.assertIn('exactly one in-flight', result.stdout)
+        self.assertIn('exactly one in-flight device ASR hand-off', result.stdout)
 
-    def test_duck_restores_after_http_error(self):
+    def test_duck_restores_after_handoff(self):
         result = subprocess.run(['java', '-cp', str(self.work), 'CaptureHarness', 'duck'], capture_output=True, text=True, timeout=5)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        self.assertIn('restored after HTTP error', result.stdout)
+        self.assertIn('ducking restored after device ASR hand-off', result.stdout)
 
     def test_trigger_frame_is_not_duplicated(self):
         result = subprocess.run(['java', '-cp', str(self.work), 'CaptureHarness', 'preroll'], capture_output=True, text=True, timeout=5)

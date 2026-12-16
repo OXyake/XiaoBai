@@ -164,14 +164,13 @@ public class BoundaryHarness {
     check(existing.playing&&MediaPlayer.latest==existing,"resume command must retain and resume the paused player, not destroy it as a new reply");
    }else if("double-touch-wake-overrides".equals(mode)){
     TouchReceiver touch=new TouchReceiver(service);
-    FixtureTransport.add("192.168.124.200",new FixtureTransport.Response("{}",200));
     Looper.runSync(()->touch.onReceive(service,new Intent("com.gowild.action.clickUp_action")));settle();
     check(MediaPlayer.lastSource.endsWith("/prompts/zaine.mp3"),"single touch must still play its local wake confirmation");
     check(service.isConversationActive(),"single touch must activate local conversation");
-    FixtureTransport.add("192.168.124.200",new FixtureTransport.Response("{}",200));
     Looper.runSync(()->touch.onReceive(service,new Intent("com.gowild.action.clickUp_action")));settle();
     check(MediaPlayer.lastSource.contains("touch_double.mp3"),"asynchronous touch wake must not overwrite double-tap easter egg audio");
     check(service.isConversationActive(),"touch must keep the local conversation active");
+    for(String url:FixtureTransport.urls)check(!url.contains("192.168.124.200"),"touch must not call the removed host endpoint");
    }else if("netease-music-kind".equals(mode)){
     Looper.runSync(()->service.playUrl("http://music.163.com/song/media/outer/url?id=11.mp3","歌曲"));settle();
     check(!PlayerService.isTTS&&!PlayerService.shouldSuppressMic(),"NetEase song media path is music, never TTS or permanent mic suppression");

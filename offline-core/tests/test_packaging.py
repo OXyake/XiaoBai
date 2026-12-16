@@ -32,7 +32,7 @@ class PackagingTests(unittest.TestCase):
             entries = catalog['files']
             names = [entry['file'] for entry in entries]
             self.assertEqual(len(names), 28)
-            self.assertEqual(catalog['qa'], {'schema_version': 1, 'file': 'knowledge/qa.tsv', 'rows': 345, 'aliases': 761})
+            self.assertEqual(catalog['qa'], {'schema_version': 1, 'file': 'knowledge/qa.tsv', 'rows': 342, 'aliases': 761})
             self.assertEqual(len(names), len(set(names)))
             source = '\n'.join(p.read_text() for p in (ROOT / 'src').rglob('*.java'))
             referenced = set(re.findall(r'"((?:prompts|stories)/[A-Za-z0-9_.-]+\.mp3)"', source))
@@ -99,7 +99,7 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(archive.read('classes.dex')[:8], b'dex\n035\x00')
                 catalog = json.loads(archive.read('assets/bundle.json'))
                 self.assertEqual(len(catalog['files']), 27)
-                self.assertEqual(catalog['qa']['rows'], 345)
+                self.assertEqual(catalog['qa']['rows'], 342)
                 self.assertEqual(catalog['qa']['aliases'], 761)
                 for entry in catalog['files']:
                     raw = archive.read('assets/' + entry['file'])

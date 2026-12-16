@@ -88,10 +88,10 @@ class LocalQaTests(unittest.TestCase):
     def test_concurrent_readers(self):
         self.run_java("concurrent")
 
-    def test_all_345_entries_and_761_catalog_aliases(self):
+    def test_all_342_entries_and_761_catalog_aliases(self):
         # Parse only in the host test adapter, not in the production Java index.
         rows = json.loads(CATALOG.read_text(encoding="utf-8"))
-        self.assertEqual(len(rows), 345)
+        self.assertEqual(len(rows), 342)
         self.assertEqual(sum(len(row["keywords"]) for row in rows), 761)
         self.assertEqual(len({key for row in rows for key in [row["question"], *row["keywords"]]}), 761)
         fixture = self.work / "qa-fixture.bin"
@@ -114,7 +114,7 @@ class LocalQaTests(unittest.TestCase):
                 for keyword in row["keywords"]:
                     string(keyword)
         result = self.run_java("catalog", fixture)
-        self.assertIn("entries=345 keys=761 canonical_hits=345 alias_hits=761 total_chars=25153", result)
+        self.assertIn("entries=342 keys=761 canonical_hits=342 alias_hits=761 total_chars=25006", result)
 
     def test_dependency_and_output_surface(self):
         source = (SOURCE / "LocalQa.java").read_text(encoding="utf-8")

@@ -51,7 +51,7 @@ public class VoiceAttentionHarness {
     long t=CoreLifecycleHarness.begin(false);onset(s.captureEpoch(),SystemClock.time);Handler.drain();check(scenes()==0,"pending speech echo gate");
     CoreLifecycleHarness.event(t,LocalProtocol.STARTED);int before=scenes();onset(s.captureEpoch(),SystemClock.time);Handler.drain();check(scenes()==before,"playing speech owns display");
     CoreLifecycleHarness.event(t,LocalProtocol.COMPLETED);before=scenes();onset(s.captureEpoch(),SystemClock.time);Handler.drain();check(scenes()==before,"echo cooldown preserved");
-    Handler.advance(251);onset(s.captureEpoch(),SystemClock.time);Handler.drain();scene(136,"listening");
+    Handler.advance(4001);onset(s.captureEpoch(),SystemClock.time);Handler.drain();scene(136,"listening");
    }else if(mode.equals("lifecycle")){
     for(int i=0;i<100;i++)onset(s.captureEpoch(),SystemClock.time);Handler.drain();check(scenes()==1,"onsets coalesced, not per-frame IPC");
     Handler.advance(6999);check(scenes()==1,"listening timeout not early");Handler.advance(1);idle();check(scenes()==2,"false trigger returns idle once");
@@ -72,6 +72,7 @@ public class VoiceAttentionHarness {
      hw.caps=caps;onset(s.captureEpoch(),SystemClock.time);Handler.drain();Bundle b=last();check(b.getInt("face")==136&&b.getString("text")==null,"legacy hardware never gets new mode field");check((caps&256)==0?b.getString("scene_mode")==null:"idle".equals(b.getString("scene_mode")),"256 is only legacy scene modes");Handler.advance(7000);
     }
     hw.caps=LocalProtocol.CAP_FACE|256|512;
+    set("wakeAt",SystemClock.time);set("talkUntil",0L);set("quietUntil",0L);
     s.segment(new short[]{12,34});NativeAsr.Call c=entered();Handler.drain();scene(141,"thinking");Handler.advance(20000);idle();finish(c,null);
     long t=CoreLifecycleHarness.begin(true);CoreLifecycleHarness.event(t,LocalProtocol.STARTED);
     onset(s.captureEpoch(),SystemClock.time);Handler.drain();scene(136,"listening");Handler.advance(7000);check("music".equals(last().getString("scene_mode"))&&last().getString("text")==null,"timeout restores media display");

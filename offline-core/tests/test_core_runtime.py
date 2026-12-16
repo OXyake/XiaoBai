@@ -146,7 +146,10 @@ public class Harness {
     check(p.events.subList(n,p.events.size()).toString().equals("[cancel, face:120]"),"failure is visible but silent");
     n=p.events.size();c.failed(reply,2002);check(p.events.size()==n,"duplicate failure stays inert");
     for(int i=0;i<3;i++) {
-      c.accept("现在几点",c.revision(),2100+i*100,0,50);
+      // 2026-12-16 §七 #3: bare "现在几点" no longer passes the idle utility gate,
+      // and the wake reply above failed before opening a window — address the
+      // robot so the time command still creates the request under test.
+      c.accept("公子小哥，现在几点",c.revision(),2100+i*100,0,50);
       long bad=p.token;n=p.events.size();c.failed(bad,2101+i*100);
       check(p.events.subList(n,p.events.size()).toString().equals("[cancel, face:120]"),"new failures never replay a reminder");
       c.finished(bad,true,2102+i*100);check(s.failed(),"late success cannot revive a failed request");

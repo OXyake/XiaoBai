@@ -33,21 +33,35 @@ public final class AsrCaptureHarness {
         check(c != null, "next segment reached native decode; reads=" + AudioRecord.reads.get()
                 + " live=" + AudioRecord.live.get() + " busy=" + busy() + " suppressed=" + s.suppressMic()); return c;
     }
+    /** Inject a segment inside an open wake window; virtual clocks in tests outrun the 12 s turn. */
+    static void seg(short[] pcm) throws Exception {
+        long now = SystemClock.elapsedRealtime();
+        set("wakeAt", now); set("talkUntil", 0L); set("quietUntil", 0L);
+        s.segment(pcm);
+    }
     static NativeAsr.Call start() throws Exception {
-        s.segment(pcm(11)); return entered();
+        seg(pcm(11)); return entered();
     }
     static void workerIdle() throws Exception { worker.submit(new Runnable(){public void run(){}}).get(2, TimeUnit.SECONDS); }
     static void finish(NativeAsr.Call c, String text) throws Exception {
         c.finish(text); workerIdle(); Handler.drain(); check(zero(c.samples), "completed PCM erased");
     }
     static ModuleClient hardware() throws Exception { return (ModuleClient)get("hardware"); }
+    static int lastVolumeTarget = 6;
     static void volume(int count, int delta) throws Exception {
-        int found = 0;
+        int found = 0, last = -1;
         for (Bundle b : hardware().sent) if (b.getInt("op") == LocalProtocol.VOLUME) {
-            // Core doubles one spoken step (modules accept |delta| in [1,2]).
-            found++; check(b.getInt("delta") == delta * 2, "only latest result routed");
+            int target = b.getInt("target", -999);
+            if (target == -1) continue; // read-only probe
+            found++; check(target >= 3 && target <= 15, "bounded absolute volume target " + target);
+            last = target;
         }
         check(found == count, "volume side effect count " + count + ", actual " + found);
+        if (count > 0 && delta != 0 && last >= 0) {
+            if (delta > 0) check(last > lastVolumeTarget, "spoken volume up increases target");
+            else check(last < lastVolumeTarget, "spoken volume down decreases target");
+            lastVolumeTarget = last;
+        }
     }
     static void pending(short[] expected) throws Exception {
         Object task = get("pendingDecode"); check(task != null, "one waiting segment retained");
@@ -86,13 +100,13 @@ public final class AsrCaptureHarness {
     static void latest() throws Exception {
         long token = CoreLifecycleHarness.begin(true); CoreLifecycleHarness.event(token, LocalProtocol.STARTED);
         s.duck(true); Handler.drain(); NativeAsr.Call a = start();
-        short[] b = pcm(22); s.segment(b); pending(b);
+        short[] b = pcm(22); seg(b); pending(b);
         for (int i = 0; i < 64; i++) {
-            short[] c = pcm(30 + i); s.segment(c); check(zero(b), "replaced pending PCM erased immediately"); b = c;
+            short[] c = pcm(30 + i); seg(c); check(zero(b), "replaced pending PCM erased immediately"); b = c;
         }
         pending(b); check(NativeAsr.calls.get() == 1 && !zero(a.samples), "native PCM untouched by pending replacement");
         s.duck(false); finish(a, null); NativeAsr.Call c = entered();
-        check(c.samples == b && NativeAsr.calls.get() == 2, "bounded latest-wins handoff"); volume(0, 0);
+        check(Arrays.equals(c.samples, b) && NativeAsr.calls.get() == 2, "bounded latest-wins handoff"); volume(0, 0);
         for (Bundle event : CoreLifecycleHarness.audio.sent)
             if (event.getInt("op") == LocalProtocol.DUCK) check(event.getBoolean("duck"), "handoff holds media duck");
         finish(c, "公子小哥音量小一点"); volume(1, -1);
@@ -103,10 +117,10 @@ public final class AsrCaptureHarness {
     static void slowMain() throws Exception {
         NativeAsr.Call a = start(); a.finish(null); workerIdle();
         check(busy() && !s.suppressMic(), "main completion latency does not close capture gate");
-        short[] b = pcm(22), c = pcm(33); s.segment(b); s.segment(c);
+        short[] b = pcm(22), c = pcm(33); seg(b); seg(c);
         check(zero(b), "replacement also bounded while main is stalled"); pending(c);
         check(NativeAsr.calls.get() == 1, "only one result awaits main ownership");
-        Handler.drain(); NativeAsr.Call next = entered(); check(next.samples == c, "main drains latest retained segment");
+        Handler.drain(); NativeAsr.Call next = entered(); check(Arrays.equals(next.samples, c), "main drains latest retained segment");
         finish(next, "公子小哥音量小一点"); volume(1, -1);
     }
     static void gates() throws Exception {
@@ -123,7 +137,7 @@ public final class AsrCaptureHarness {
         check(s.mediaPlaying() && !s.suppressMic(), "media continues permitting barge-in"); finish(a, null);
     }
     static void invalidate(String mode) throws Exception {
-        NativeAsr.Call a = start(); short[] b = pcm(22); s.segment(b); pending(b);
+        NativeAsr.Call a = start(); short[] b = pcm(22); seg(b); pending(b);
         if (mode.equals("stop-pending")) s.physicalStop();
         else if (mode.equals("disable-pending")) s.setListening(false);
         else if (mode.equals("disconnect-pending")) CoreLifecycleHarness.disconnect();
@@ -142,41 +156,41 @@ public final class AsrCaptureHarness {
         CountDownLatch held = new CountDownLatch(1), release = new CountDownLatch(1);
         worker.execute(() -> {held.countDown(); try{release.await();}catch(InterruptedException e){Thread.currentThread().interrupt();}});
         check(held.await(2, TimeUnit.SECONDS), "worker fixture held");
-        short[] a = pcm(11), b = pcm(22); s.segment(a); s.segment(b); s.physicalStop(); release.countDown();
+        short[] a = pcm(11), b = pcm(22); seg(a); seg(b); s.physicalStop(); release.countDown();
         workerIdle(); Handler.drain();
         check(NativeAsr.calls.get() == 0 && zero(a) && zero(b) && !busy(), "stale queued task skips native and wipes buffers");
     }
     static void failure(String mode) throws Exception {
-        NativeAsr.Call a = start(); short[] b = pcm(22); s.segment(b);
+        NativeAsr.Call a = start(); short[] b = pcm(22); seg(b);
         if (mode.equals("decode-exception")) a.error = new IllegalStateException("fixture");
         if (mode.equals("decode-linkage")) a.error = new UnsatisfiedLinkError("fixture");
-        finish(a, null); NativeAsr.Call next = entered(); check(next.samples == b, "error/null advances pending work");
+        finish(a, null); NativeAsr.Call next = entered(); check(Arrays.equals(next.samples, b), "error/null advances pending work");
         finish(next, "公子小哥音量小一点"); volume(1, -1); check(!busy(), "failure does not strand guard");
     }
     static void rejected() throws Exception {
-        NativeAsr.Call a = start(); short[] b = pcm(22); s.segment(b);
+        NativeAsr.Call a = start(); short[] b = pcm(22); seg(b);
         a.finish(null); workerIdle(); worker.shutdown(); Handler.drain();
         check(zero(a.samples) && zero(b) && !busy() && get("pendingDecode") == null, "rejected handoff clears PCM and guard");
-        short[] c = pcm(33); s.segment(c); check(zero(c) && !busy(), "rejected fresh submit also cleans up");
+        short[] c = pcm(33); seg(c); check(zero(c) && !busy(), "rejected fresh submit also cleans up");
     }
     static void bounded() throws Exception {
-        s.segment(null); s.segment(new short[0]); short[] oversized = new short[96001]; Arrays.fill(oversized, (short)9);
-        s.segment(oversized); check(zero(oversized) && !busy() && NativeAsr.calls.get() == 0, "input segment sample bound enforced");
-        NativeAsr.Call a = start(); short[] b = new short[96000]; speech(b); s.segment(b); pending(b);
-        Arrays.fill(oversized, (short)9); s.segment(oversized); check(zero(oversized), "oversize erased while busy"); pending(b);
-        finish(a, null); NativeAsr.Call next = entered(); check(next.samples == b, "max-size pending segment admitted"); finish(next, null);
+        seg(null); seg(new short[0]); short[] oversized = new short[96001]; Arrays.fill(oversized, (short)9);
+        seg(oversized); check(zero(oversized) && !busy() && NativeAsr.calls.get() == 0, "input segment sample bound enforced");
+        NativeAsr.Call a = start(); short[] b = new short[96000]; speech(b); seg(b); pending(b);
+        Arrays.fill(oversized, (short)9); seg(oversized); check(zero(oversized), "oversize erased while busy"); pending(b);
+        finish(a, null); NativeAsr.Call next = entered(); check(Arrays.equals(next.samples, b), "max-size pending segment admitted"); finish(next, null);
     }
     static void destroyPosted() throws Exception {
-        NativeAsr.Call a = start(); short[] b = pcm(22); s.segment(b); a.finish(null); workerIdle();
+        NativeAsr.Call a = start(); short[] b = pcm(22); seg(b); a.finish(null); workerIdle();
         s.onDestroy(); check(worker.awaitTermination(2, TimeUnit.SECONDS), "worker closed with completion still queued");
         Handler.drain(); check(zero(b) && get("pendingDecode") == null && !busy(), "destroy with posted completion releases both slots");
         check(NativeAsr.closed.get() == 1 && NativeAsr.calls.get() == 1, "posted completion never starts another decode");
     }
     static void freshAfterStop() throws Exception {
-        NativeAsr.Call a = start(); short[] b = pcm(22); s.segment(b); s.physicalStop();
+        NativeAsr.Call a = start(); short[] b = pcm(22); seg(b); s.physicalStop();
         check(zero(b), "pre-stop waiting audio wiped"); Handler.advance(251);
-        short[] c = pcm(33); s.segment(c); pending(c); finish(a, "公子小哥音量大一点");
-        NativeAsr.Call next = entered(); check(next.samples == c, "fresh post-stop input survives old in-flight completion");
+        short[] c = pcm(33); seg(c); pending(c); finish(a, "公子小哥音量大一点");
+        NativeAsr.Call next = entered(); check(Arrays.equals(next.samples, c), "fresh post-stop input survives old in-flight completion");
         finish(next, "公子小哥音量小一点"); volume(1, -1);
     }
     public static void main(String[] args) throws Exception {
@@ -199,6 +213,10 @@ public final class AsrCaptureHarness {
             check(NativeAsr.maxActive.get() <= 1, "native decode remains serialized");
         } finally {
             if (!mode.equals("pending-rejection")) s.onDestroy();
+            else for (String pool : new String[]{"cloudPool", "decodePool", "sleepTimer"}) {
+                Object executor = get(pool);
+                if (executor instanceof ExecutorService) ((ExecutorService)executor).shutdownNow();
+            }
             ((MicCapture)get("mic")).stop(); worker.shutdownNow();
             check(worker.awaitTermination(2, TimeUnit.SECONDS), "worker terminated");
             await(() -> AudioRecord.live.get() == 0, "all synthetic recorders released");

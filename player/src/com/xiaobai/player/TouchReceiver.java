@@ -4,8 +4,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
-import java.net.HttpURLConnection;
-import java.net.URL;
 
 public class TouchReceiver extends BroadcastReceiver {
     private static final String TAG = "XiaobaiPlayer";
@@ -15,22 +13,6 @@ public class TouchReceiver extends BroadcastReceiver {
 
     public TouchReceiver(PlayerService service) {
         this.service = service;
-    }
-
-    private static class WakePoster implements Runnable {
-        @Override
-        public void run() {
-            HttpURLConnection conn = null;
-            try {
-                conn = (HttpURLConnection)
-                    new URL("http://192.168.124.200:8765/api/touch_wake").openConnection();
-                conn.setRequestMethod("POST");
-                conn.setConnectTimeout(800);
-                conn.setReadTimeout(1200);
-                conn.getResponseCode();
-            } catch (Exception ignored) {}
-            finally { if (conn != null) conn.disconnect(); }
-        }
     }
 
     @Override
@@ -67,7 +49,6 @@ public class TouchReceiver extends BroadcastReceiver {
                     } catch (Exception ignored) {}
                 }
             }
-            new Thread(new WakePoster()).start();
         }
     }
 }

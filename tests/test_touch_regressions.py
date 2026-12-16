@@ -26,12 +26,15 @@ public class TouchHarness {
   URL.setURLStreamHandlerFactory(p -> new URLStreamHandler(){protected URLConnection openConnection(URL u){return new Conn(u);}});
   PlayerService s=new PlayerService();TouchReceiver r=new TouchReceiver(s);Looper.runSync(() -> r.onReceive(s,new android.content.Intent("com.gowild.action.clickUp_action")));Thread.sleep(120);
   if(StandaloneBrain.wakes!=1)throw new AssertionError("physical touch must wake the device brain without host");
-  if(last!=null&&(last.getReadTimeout()<=0||!last.closed))throw new AssertionError("touch notification needs bounded read and disconnect");
+  if(last!=null)throw new AssertionError("touch must not contact any host endpoint");
   System.out.println("PASS touch");
  }
 }'''
 class TouchRegression(unittest.TestCase):
- def test_touch_wakes_device_and_closes_host_notification(self):
+ def test_touch_wakes_device_without_host_call(self):
+  source=(ROOT/'player/src/com/xiaobai/player/TouchReceiver.java').read_text(encoding='utf-8')
+  for forbidden in ('java.net','HttpURLConnection','192.168.124.200','/api/touch_wake'):
+   self.assertNotIn(forbidden,source)
   with tempfile.TemporaryDirectory(prefix='xiaobai-touch-',dir=os.environ.get('TMPDIR','/root/.hermes/cache/scratch')) as d:
    sources=[]
    for n,c in STUBS.items():

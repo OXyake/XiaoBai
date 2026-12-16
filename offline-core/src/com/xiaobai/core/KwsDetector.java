@@ -1,6 +1,7 @@
 package com.xiaobai.core;
 
 import android.content.Context;
+import android.os.Process;
 import android.util.Log;
 
 import com.k2fsa.sherpa.onnx.FeatureConfig;
@@ -165,6 +166,14 @@ public final class KwsDetector implements Runnable {
     }
 
     @Override public void run() {
+        // The wake model runs continuously on one emulated CPU core, side by side with
+        // VAD/ASR on the same 4-core SoC. Drop the worker (and the native onnxruntime
+        // threads it spawns, which inherit its nice value) to background priority so
+        // decoding yields to speech/UI when the device is busy; no model or threshold
+        // change, so the wake vocabulary and hit rate stay identical.
+        try { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND); }
+        catch (RuntimeException ignored) { }
+        Log.i(TAG, "KWS_PRIORITY nice=" + Process.getThreadPriority(Process.myTid()));
         KeywordSpotter spotter = null;
         OnlineStream stream = null;
         try {

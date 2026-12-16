@@ -96,8 +96,22 @@ public final class LocalRouter {
     private static final Pattern VOLUME_FUZZY_UP = Pattern.compile("(?:音量|声音|约亮|应量)?(?:一条|一调|调)(?:大|高|道)(?:了|啦|点)?");
     private static final Pattern VOLUME_FUZZY_DOWN = Pattern.compile("(?:音量|声音)?(?:一条|一调|调)(?:小|低)(?:了|啦|点)?");
     // A negated clause is not a command: "不要调大音量" must leave the volume alone.
+    // Trailing negation counts too: "降低音量不要" is a refusal, not a down command.
     private static final Pattern NEGATED_VOLUME = Pattern.compile(
-            "(?:不要|别|不用|甭|无需|不许)(?:再)?(?:把|将|给)?(?:音量|声音)?(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小|大声|小声)");
+            "(?:(?:不要|别|不用|甭|无需|不许)(?:再)?(?:把|将|给)?(?:音量|声音)?(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小|大声|小声)"
+            + "|(?:(?:音量|声音)(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小)"
+            + "|(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小)(?:音量|声音))"
+            + "(?:一点|一点儿|点|一些|一下|些|点儿)?(?:不要|别|不用|甭|无需|不许))");
+    // Reported speech is not a volume command: "他说降低音量" / "电视里说降低音量".
+    private static final Pattern VOLUME_NARRATED = Pattern.compile(
+            ".*(?:说|喊|讲|提到|说道|喊道|叫道|问道|问).*(?:音量|声音)?(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小|大声|小声).*");
+    // A question about the phrase is not the command itself: "降低音量是什么意思".
+    // Tight: the question must directly follow a volume-command phrase, so knowledge
+    // questions like "声音为什么有高有低" or "放大镜为什么能放大东西" stay answerable.
+    private static final Pattern VOLUME_QUESTION = Pattern.compile(
+            "(?:(?:降低|调低|调小|减小|关小|调大|调高|放大|增大|加大|开大)(?:音量|声音)"
+            + "|(?:音量|声音)(?:调大|调高|调小|调低|放大|增大|加大|减小|降低|开大|关小))"
+            + "(?:是什么意思|什么意思|是什么|啥意思|什么)");
     /**
      * Recognizers drop the leading syllable of short commands: "声音大一点" comes back
      * as "生大一点". During an open session, a short utterance that ends in a volume
@@ -424,6 +438,8 @@ public final class LocalRouter {
         boolean softDown = VOLUME_SOFT_DOWN.matcher(text).find();
         if (NEGATED_VOLUME.matcher(text).find())
             return new Decision("reply", "好，那音量先不动。", "", 0, woke);
+        if (VOLUME_NARRATED.matcher(text).find() || VOLUME_QUESTION.matcher(text).find())
+            return ignore();
         boolean volumeUp = !softDown && (VOLUME_UP.matcher(text).matches() || VOLUME_UP_ANY.matcher(text).find()
                 || VOLUME_SOFT_UP.matcher(text).find()
                 || ((active || woke || media) && VOLUME_FUZZY_UP.matcher(text).find())
@@ -442,8 +458,11 @@ public final class LocalRouter {
                 || hush || volumeUp || volumeDown);
         String[] weatherIntent = weatherModuleEnabled ? weatherIntent(text) : null;
         // Volume is reversible and the most frequent adjustment, so it does not
-        // require a wake; time/battery/weather already answer from idle too.
-        boolean utility = TIME.matcher(text).matches() || BATTERY.matcher(text).matches()
+        // require a wake; battery/weather still answer from idle. Time does NOT:
+        // a stray "几点" from the TV used to chime the hour out of nowhere
+        // (2026-12-16 loop §七 #3), so time needs a wake, an open window, or the
+        // KWS keyword path (CoreService.onKeyword stamps the window itself).
+        boolean utility = BATTERY.matcher(text).matches()
                 || WEATHER.matcher(text).matches() || weatherIntent != null
                 || volumeUp || volumeDown || volumeSet || mute || unmute || sleepTimerMinutes(text) > 0;
         if (!active && !woke && !interrupt && !utility) return ignore();

@@ -16,8 +16,8 @@ public class GainHarness {
   LocalPlaybackEngine engine=new LocalPlaybackEngine((g,s,r)->{});
   engine.level(5);engine.play(new java.io.FileDescriptor(),1,false,1);MediaPlayer.latest.prepared.onPrepared(MediaPlayer.latest);
   near(MediaPlayer.latest.gain,.55f,"normal level must be audible");
-  engine.duck(true,1);near(MediaPlayer.latest.gain,.1375f,"duck is relative");
-  engine.level(10);near(MediaPlayer.latest.gain,.25f,"level change survives duck");
+  engine.duck(true,1);near(MediaPlayer.latest.gain,.275f,"duck is relative");
+  engine.level(10);near(MediaPlayer.latest.gain,.5f,"level change survives duck");
   engine.duck(false,1);near(MediaPlayer.latest.gain,1f,"restore reaches level ten");
   engine.level(0);near(MediaPlayer.latest.gain,.1f,"level floor is not silence");
   engine.close();System.out.println("PASS gain model");

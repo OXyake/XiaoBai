@@ -625,8 +625,7 @@ public class PlayerService extends Service
             return;
         }
         currentUrl = url;
-        mediaIsSpeech = (url.startsWith("http://192.168.124.200:8765/media/")
-                || url.startsWith("file:///data/local/tmp/prompts/")
+        mediaIsSpeech = (url.startsWith("file:///data/local/tmp/prompts/")
                 || url.equals("file:///data/local/tmp/zaine.mp3"));
         isTTS = mediaIsSpeech;
         preparing = true;

@@ -25,8 +25,10 @@ STUBS['android/os/SystemClock.java'] = '''package android.os; public class Syste
 STUBS['android/content/Intent.java'] = '''package android.content;
 public class Intent {
  public static final int FLAG_ACTIVITY_NEW_TASK=1, FLAG_ACTIVITY_SINGLE_TOP=2, FLAG_ACTIVITY_CLEAR_TOP=4;
+ public static final String ACTION_SHUTDOWN="android.intent.action.ACTION_SHUTDOWN";
  private String action; public final android.os.Bundle extras=new android.os.Bundle();
- public Intent(String a){action=a;}public Intent(Context c,Class<?> cl){}public String getAction(){return action;}
+ public Intent(){}public Intent(String a){action=a;}public Intent(Context c,Class<?> cl){}public String getAction(){return action;}
+ public Intent setClassName(String p,String c){return this;}public Intent setFlags(int f){return this;}
  public Intent addFlags(int f){return this;}public Intent putExtra(String k,int v){extras.putInt(k,v);return this;}
  public Intent putExtra(String k,long v){extras.putLong(k,v);return this;}
  public Intent putExtra(String k,boolean v){extras.putBoolean(k,v);return this;}
@@ -42,8 +44,8 @@ STUBS['android/content/IntentFilter.java'] = '''package android.content; public 
  public IntentFilter(String action){}
 }'''
 STUBS['android/content/Context.java'] = '''package android.content; public class Context {
- public static final String AUDIO_SERVICE="audio";public static Intent launch;public static int launches;
- public void startActivity(Intent i){launch=i;launches++;}public Object getSystemService(String s){return new android.media.AudioManager();}
+ public static final String AUDIO_SERVICE="audio";public static final String POWER_SERVICE="power";public static Intent launch;public static int launches;
+ public void startActivity(Intent i){launch=i;launches++;}public Object getSystemService(String s){return "power".equals(s)?new android.os.PowerManager():new android.media.AudioManager();}
  public void enforceCallingOrSelfPermission(String p,String m){}
  public java.io.File getFilesDir(){java.io.File d=new java.io.File(System.getProperty("java.io.tmpdir"),"files");d.mkdirs();return d;}
  public android.content.pm.PackageManager getPackageManager(){return new android.content.pm.PackageManager();}
@@ -52,12 +54,23 @@ STUBS['android/content/Context.java'] = '''package android.content; public class
  public Intent registerReceiver(BroadcastReceiver receiver,IntentFilter filter,String p,android.os.Handler h){return null;}
  public void unregisterReceiver(BroadcastReceiver receiver){}
 }'''
+STUBS['android/content/pm/PackageManager.java'] = 'package android.content.pm; public class PackageManager {public static final int SIGNATURE_MATCH=0;public int checkSignatures(int a,int b){return a==999?-1:0;}public Object getPackageInfo(String s,int f)throws Exception{return null;}}'
+STUBS['android/view/WindowManager.java'] = 'package android.view; public class WindowManager {public static class LayoutParams{public static final float BRIGHTNESS_OVERRIDE_NONE=-1.0f;public float screenBrightness=-1.0f;}}'
+STUBS['android/view/Window.java'] = 'package android.view; public class Window {private final WindowManager.LayoutParams lp=new WindowManager.LayoutParams();public WindowManager.LayoutParams getAttributes(){return lp;}public void setAttributes(WindowManager.LayoutParams a){}}'
+STUBS['android/os/PowerManager.java'] = '''package android.os; public class PowerManager {
+ public static final int FULL_WAKE_LOCK=26,ACQUIRE_CAUSES_WAKEUP=0x10000000;
+ public boolean screenOn=false;
+ public boolean isScreenOn(){return screenOn;}
+ public WakeLock newWakeLock(int flags,String tag){return new WakeLock();}
+ public static class WakeLock {private boolean held;public void acquire(long ms){held=true;}public boolean isHeld(){return held;}public void release(){held=false;}}
+}'''
 STUBS['android/app/Activity.java'] = '''package android.app; public class Activity extends android.content.Context {
  private android.content.Intent intent;public android.view.View view;public boolean finished;
  public void onCreate(android.os.Bundle b){}public void onNewIntent(android.content.Intent i){}
  protected void onResume(){}protected void onPause(){}protected void onDestroy(){}
  public void setIntent(android.content.Intent i){intent=i;}public android.content.Intent getIntent(){return intent;}
  public void setContentView(android.view.View v){view=v;}public void finish(){finished=true;}public void overridePendingTransition(int a,int b){}
+ private final android.view.Window window=new android.view.Window();public android.view.Window getWindow(){return window;}
 }'''
 assert STUBS['android/app/Service.java'].count('public void onDestroy()') == 1
 STUBS['android/app/Service.java'] = STUBS['android/app/Service.java'].replace(
@@ -73,6 +86,7 @@ public class View {
  public boolean removeCallbacks(Runnable r){while(frames.remove(r)){}return true;}
  public int getWindowVisibility(){return VISIBLE;}
  protected void onAttachedToWindow(){}protected void onDetachedFromWindow(){}protected void onWindowVisibilityChanged(int v){}
+ public Object getWindowToken(){return null;}public void postInvalidateDelayed(long ms){}
  protected void onDraw(android.graphics.Canvas c){}public void draw(android.graphics.Canvas c){onDraw(c);}
 }'''
 STUBS['android/graphics/Color.java'] = 'package android.graphics; public class Color {public static final int BLACK=0,CYAN=1,MAGENTA=2;public static int rgb(int r,int g,int b){return (r<<16)|(g<<8)|b;}}'
@@ -102,8 +116,8 @@ STUBS['android/graphics/Canvas.java'] = '''package android.graphics;public class
 }'''
 STUBS['android/util/Log.java'] = 'package android.util;public class Log {public static int i(String t,String s){System.out.println(t+":"+s);return 0;}}'
 STUBS['android/media/AudioManager.java'] = '''package android.media;public class AudioManager {
- public static final int STREAM_MUSIC=3;public int getStreamMaxVolume(int s){return 15;}public int getStreamVolume(int s){return 7;}
- public void setStreamVolume(int s,int v,int f){}
+ public static final int STREAM_MUSIC=3,STREAM_NOTIFICATION=5;public int getStreamMaxVolume(int s){return 15;}public int getStreamVolume(int s){return 7;}
+ public void setStreamVolume(int s,int v,int f){}public void setStreamMute(int s,boolean m){}public boolean isMusicActive(){return false;}
 }'''
 STUBS['HardwareSceneHarness.java'] = r'''package com.xiaobai.hardware;
 import android.os.*;import android.content.*;import android.view.*;import android.graphics.*;import com.xiaobai.module.*;

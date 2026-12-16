@@ -1,22 +1,15 @@
 package com.xiaobai.player;
 
-import android.content.Intent;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
 import android.util.Log;
 import java.io.ByteArrayOutputStream;
-import java.io.DataOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
 
 public class EarManager implements Runnable {
     public static final String TAG = "XiaobaiEar";
     private static final int SAMPLE_RATE = 16000;
-    private static final String SERVER_URL = "http://192.168.124.200:8765/api/voice_in";
 
     private final PlayerService service;
     private volatile boolean running = false;
@@ -194,7 +187,7 @@ public class EarManager implements Runnable {
                     int maxBytes = isPlaying ? (int)(SAMPLE_RATE * 2 * 2.0) : (int)(SAMPLE_RATE * 2 * 4.2);
 
                     if (silenceFrames >= maxSilence || speechBuffer.size() > maxBytes) {
-                        Log.i(TAG, "Sentence completed in " + (speechBuffer.size() / 32000.0) + "s! Uploading immediately.");
+                        Log.i(TAG, "Sentence completed in " + (speechBuffer.size() / 32000.0) + "s! Handing to device ASR.");
                         speaking = false;
                         silenceFrames = 0;
                         double completedPeakRms = peakRms;
@@ -227,93 +220,37 @@ public class EarManager implements Runnable {
 
     private void uploadAsync(byte[] pcmData) {
         if (!uploadPending.compareAndSet(false, true)) return;
-        new Thread(new Uploader(pcmData, this), "AudioUploader").start();
+        new Thread(new DeviceAsr(pcmData, this), "DeviceAsr").start();
     }
 
-    private static class Uploader implements Runnable {
+    /**
+     * Legacy standalone hand-off: audio stays on the robot and enters the
+     * device-side ASR path. The retired host HTTP endpoint was removed so there
+     * is exactly one voice path and no dependency on the old PC service.
+     */
+    private static class DeviceAsr implements Runnable {
         private final byte[] pcmData;
         private final EarManager owner;
         private final PlayerService service;
         private final long generation;
 
-        public Uploader(byte[] pcmData, EarManager owner) {
+        public DeviceAsr(byte[] pcmData, EarManager owner) {
             this.pcmData = pcmData;
             this.owner = owner;
             this.service = owner.service;
             this.generation = PlayerService.interactionGeneration();
         }
 
-        private static JSONObject validBrainEnvelope(String text) throws Exception {
-            if (text == null || !text.trim().startsWith("{")) throw new java.io.IOException("Invalid brain envelope");
-            JSONObject json = new JSONObject(text);
-            if (!json.has("ok")) throw new java.io.IOException("Missing brain result");
-            return json;
-        }
-
         @Override
         public void run() {
-            HttpURLConnection conn = null;
-            InputStream in = null;
-            boolean handledByServer = false;
             try {
-                Log.i(TAG, "Uploading " + pcmData.length + " bytes (" + (pcmData.length / 32000.0) + "s) to " + SERVER_URL);
-                URL url = new URL(SERVER_URL);
-                conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("POST");
-                conn.setDoOutput(true);
-                conn.setConnectTimeout(800);
-                conn.setReadTimeout(10000);
-                conn.setRequestProperty("Content-Type", "application/octet-stream");
-                conn.setRequestProperty("X-Sample-Rate", String.valueOf(SAMPLE_RATE));
-                conn.setRequestProperty("X-Edge-Routing", "1");
-
-                DataOutputStream out = new DataOutputStream(conn.getOutputStream());
-                out.write(pcmData);
-                out.flush();
-                out.close();
-
-                int code = conn.getResponseCode();
-                Log.i(TAG, "Upload response code: " + code);
-                if (code == 200 && service != null) {
-                    in = conn.getInputStream();
-                    ByteArrayOutputStream respBuf = new ByteArrayOutputStream();
-                    byte[] tmp = new byte[1024];
-                    int r;
-                    while ((r = in.read(tmp)) > 0) {
-                        respBuf.write(tmp, 0, r);
-                        if (respBuf.size() > 65536) throw new java.io.IOException("Brain response too large");
-                    }
-                    String respStr = respBuf.toString("UTF-8");
-                    JSONObject response = validBrainEnvelope(respStr);
-                    Log.i(TAG, "Valid brain response bytes=" + respBuf.size());
-                    if (owner.running && service.acceptsInteraction(generation)) {
-                        if (response.has("recognized_text")) {
-                            StandaloneBrain.getInstance(service).handleText(response.optString("recognized_text", ""), generation);
-                        } else {
-                            service.applyBrainResponse(respStr, generation);
-                        }
-                    }
-                    handledByServer = true;
+                if (owner.running && service != null && service.acceptsInteraction(generation)) {
+                    Log.i(TAG, "Handing " + pcmData.length + " bytes ("
+                            + (pcmData.length / 32000.0) + "s) directly to device ASR");
+                    StandaloneBrain.getInstance(service).processAudio(pcmData, generation);
                 }
-            } catch (Exception e) {
-                Log.w(TAG, "Host request unavailable: " + e.getClass().getSimpleName());
-            } finally {
-                if (in != null) {
-                    try { in.close(); } catch (Exception ignored) {}
-                }
-                if (conn != null) conn.disconnect();
-                // Includes ignored/noise responses, non-200 and timeouts.
-                PlayerService.duckVolume(false);
-            }
-
-            try {
-                if (!handledByServer && service != null && owner.running && service.acceptsInteraction(generation)) {
-                    try {
-                        StandaloneBrain.getInstance(service).processAudio(pcmData, generation);
-                    } catch (Exception ex) {
-                        Log.e(TAG, "StandaloneBrain process failed: " + ex.getClass().getSimpleName());
-                    }
-                }
+            } catch (Exception ex) {
+                Log.e(TAG, "Device ASR hand-off failed: " + ex.getClass().getSimpleName());
             } finally {
                 owner.uploadPending.set(false);
                 PlayerService.duckVolume(false);

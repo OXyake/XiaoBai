@@ -374,8 +374,14 @@ public final class RouterHarness {
     private static void testUtilities() throws Exception {
         Object router = router();
         long morning = at("2026-11-09 09:07");
+        // 2026-12-16 §七 #3 time-wake-gate: idle time asks (TV/background speech)
+        // stay silent; an open window or the KWS keyword path (CoreService stamps
+        // the window) still reports. Content assertions moved to windowed calls.
+        for (String input : new String[] {"现在几点", "几点了", "现在几点钟", "报一下时间", "现在时间", "今天几号", "今天星期几"}) {
+            kind(route(router, input, false, false, morning, 50), "ignore");
+        }
         for (String input : new String[] {"现在几点", "几点了", "现在几点钟", "报一下时间", "现在时间"}) {
-            Object decision = route(router, input, false, false, morning, 50);
+            Object decision = route(router, input, true, false, morning, 50);
             kind(decision, "time");
             check(string(decision, "text").contains("9点7分"), "time uses supplied epoch");
             check(string(decision, "localFile").isEmpty(), "dynamic local TTS, no hourly prompt");
@@ -384,10 +390,10 @@ public final class RouterHarness {
         Object afternoon = route(router, "现在几点", true, false, at("2026-11-09 15:00"), 50);
         kind(afternoon, "time");
         check(string(afternoon, "text").contains("15点整"), "24-hour hour/minute calculation");
-        Object date = route(router, "今天几号", false, false, morning, 50);
+        Object date = route(router, "今天几号", true, false, morning, 50);
         kind(date, "time");
         check(string(date, "text").contains("2026年11月9日"), "supplied date not host date");
-        Object weekday = route(router, "今天星期几", false, false, morning, 50);
+        Object weekday = route(router, "今天星期几", true, false, morning, 50);
         kind(weekday, "time");
         check(string(weekday, "text").contains("星期一"), "weekday calculation");
         for (String input : new String[] {"还有多少电", "电量", "电量多少", "需要充电吗"}) {

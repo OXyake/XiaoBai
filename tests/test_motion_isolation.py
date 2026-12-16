@@ -7,13 +7,10 @@ network, robot installation, physical playback or motor command is used.
 import os
 from pathlib import Path
 import subprocess
-from unittest.mock import patch
 import tempfile
 import unittest
 
 from test_player_lifecycle import STUBS as LIFECYCLE_STUBS
-from test_brain_regressions import BrainFixture
-import brain
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRATCH = Path(os.environ.get('TMPDIR', '/root/.hermes/cache/scratch'))
@@ -106,93 +103,6 @@ class PlayerMotionIsolation(unittest.TestCase):
                        'com.gowild.action.set_mark', 'unknown.future.motor.action'):
             with self.subTest(action=action):
                 self.run_case('generic-emission', action)
-
-
-class HostMotionIsolation(BrainFixture):
-    def test_touch_wake_watchdog_expires_without_head_motion(self):
-        from types import SimpleNamespace
-        from unittest.mock import Mock, call
-
-        # Execute the real HTTP handler in memory: no socket or live service.
-        handler = brain.Handler.__new__(brain.Handler)
-        handler.path = '/api/touch_wake'
-        handler.server = SimpleNamespace(brain=self.b)
-        handler.authorized = Mock(return_value=True)
-        handler.send_json = Mock()
-        with patch('brain.time.time', return_value=100.0):
-            brain.Handler.do_POST(handler)
-        self.assertTrue(self.b.is_awake)
-        self.assertEqual(120.0, self.b.wake_expire_time)
-        handler.authorized.assert_called_once_with(robot=True)
-        handler.send_json.assert_called_once_with(200, {'ok': True, 'state': 'awake'})
-
-        class WatchdogEnded(Exception):
-            pass
-
-        ticks = []
-
-        def bounded_sleep(seconds):
-            ticks.append(seconds)
-            if len(ticks) > 2:
-                raise WatchdogEnded()
-
-        with patch('brain.time.time', return_value=121.0), \
-                patch('brain.time.sleep', side_effect=bounded_sleep):
-            with self.assertRaises(WatchdogEnded):
-                brain.Brain._sleep_watchdog(self.b)
-        self.assertEqual([1, 1, 1], ticks)
-        self.assertFalse(self.b.is_awake)
-        self.assertEqual(0, self.b.wake_expire_time)
-        self.assertEqual([call(102)], self.b.send_face.call_args_list)
-        self.b.turn_head.assert_not_called()
-        self.b.adb.devices.assert_not_called()
-        self.b.adb.shell.assert_not_called()
-        self.b.play_url.assert_not_called()
-
-    def test_explicit_voice_requests_refuse_without_success_audio_or_provider(self):
-        for text in ('向左看', '左转', '看看左边', '向右看', '右转', '看看右边',
-                     '回正', '向前看', '看着我', '回中', '转头'):
-            with self.subTest(text=text):
-                result = self.b.process_voice('公子小哥，' + text)
-                self.assertTrue(result.get('ok'), result)
-                self.assertTrue(result.get('motion_blocked'), result)
-                self.assertIn('头部运动暂时关闭', result.get('reply', ''))
-                self.assertEqual('tts://' + result['reply'], result.get('audio'))
-                self.assertNotIn('turn', result)
-                self.assertNotIn('action', result)
-        self.b.synthesize.assert_not_called()
-        self.b.chat.assert_not_called()
-        self.b.play_url.assert_not_called()
-        self.b.adb.devices.assert_not_called()
-        self.b.adb.shell.assert_not_called()
-
-    def test_voice_response_never_exports_raw_turn_fields(self):
-        for text in ('公子小哥', '你好', '你真聪明', '你是谁', '讲个笑话', '能做什么',
-                     '去睡觉吧', '向左看', '向右看', '回正'):
-            with self.subTest(text=text):
-                result = self.b.process_voice(text, force_session=True)
-                self.assertTrue(result.get('ok'), result)
-                self.assertNotIn('turn', result, 'no motion command may reach an older installed client')
-        self.b.adb.devices.assert_not_called()
-        self.b.adb.shell.assert_not_called()
-
-    def test_control_turn_aliases_are_rejected_before_device_discovery(self):
-        for action in ('turn_left', 'turn_right', 'turn_center', 'turn_stop',
-                       'turn_random', 'turn_future'):
-            with self.subTest(action=action):
-                with self.assertRaisesRegex(RuntimeError, '头部运动暂时关闭'):
-                    brain.Brain.control(self.b, action)
-        self.b.adb.devices.assert_not_called()
-        self.b.adb.shell.assert_not_called()
-        self.b.turn_head.assert_not_called()
-
-    def test_turn_head_is_blocked_before_device_discovery(self):
-        for angle in (0, 90, 270, -1, 60, 300, 'invalid'):
-            with self.subTest(angle=angle):
-                with self.assertRaisesRegex(RuntimeError, '头部运动暂时关闭'):
-                    brain.Brain.turn_head(self.b, angle)
-        self.b.adb.devices.assert_not_called()
-        self.b.adb.shell.assert_not_called()
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.xiaobai.core" android:versionCode="123" android:versionName="1.33-pausesleep">
+    package="com.xiaobai.core" android:versionCode="126" android:versionName="1.36-utilitygate">
     <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
     <uses-permission android:name="com.xiaobai.permission.LOCAL_MODULE" />
     <uses-permission android:name="com.xiaobai.permission.SHOW_PANEL" />

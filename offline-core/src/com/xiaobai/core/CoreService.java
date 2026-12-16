@@ -102,6 +102,8 @@ public final class CoreService extends Service implements CoreController.Weather
     private volatile long lastActivityAt;
     /** Panel blanked; the wake word (or a panel/text command) is the way back. */
     private volatile boolean asleep;
+    /** When enterSleep() set asleep, for the wake-up duration in POWER_WAKE. */
+    private volatile long sleepStartedAt;
     /** Set on sleep, cleared only once the sleeping face actually reached the panel. */
     private volatile boolean sleepFacePending;
     /** Battery reminder policy: speak only under 20%, at most once every 4 hours. */
@@ -1648,10 +1650,18 @@ public final class CoreService extends Service implements CoreController.Weather
     /** Blank the panel after a silent spell; the wake word keeps running. */
     private void enterSleep() {
         if (asleep || destroyed) return;
+        long now = SystemClock.elapsedRealtime();
+        long idle = now - lastActivityAt;
+        long limit = idleSleepMs();
         asleep = true;
-        Log.i(TAG, "POWER_SLEEP idle_ms=" + (SystemClock.elapsedRealtime() - lastActivityAt));
+        sleepStartedAt = now;
+        Log.i(TAG, "POWER_SLEEP idle_ms=" + idle + " limit=" + limit
+                + " media=" + state.media() + " paused=" + state.paused()
+                + " out=" + state.hasOutput() + " console=" + (consoleOwner != null));
         // An idle cloud socket keeps the radio and a worker alive all night.
+        boolean closing = streamOpen;
         dropStream();
+        Log.i(TAG, "POWER_SLEEP stream_closed=" + (closing ? 1 : 0));
         // A console left open keeps the panel lit at full brightness, so close it first and
         // let the sleeping face land once its onPause has cleared consoleOwner.
         sleepFacePending = true;
@@ -1669,7 +1679,14 @@ public final class CoreService extends Service implements CoreController.Weather
     /** Face 130 is the sleeping face; the hardware module blanks the backlight for it. */
     private void sendSleepFace() {
         if (!asleep || !sleepFacePending || consoleOwner != null) return;
-        if (sendScene(state.generation(), 130, "hold")) sleepFacePending = false;
+        boolean sent = sendScene(state.generation(), 130, "hold");
+        if (sent) {
+            sleepFacePending = false;
+            long slept = sleepStartedAt == 0L ? -1L : SystemClock.elapsedRealtime() - sleepStartedAt;
+            Log.i(TAG, "POWER_SLEEP face=130 sent=1 sleep_ms=" + slept);
+        } else {
+            Log.i(TAG, "POWER_SLEEP face=130 sent=0 retry_pending=" + sleepFacePending);
+        }
     }
     /** Any real interaction calls this; cheap when already awake. */
     private void wakeFromSleep(final String why) {
@@ -1678,10 +1695,13 @@ public final class CoreService extends Service implements CoreController.Weather
             main.post(new Runnable() { @Override public void run() { wakeFromSleep(why); } });
             return;
         }
+        long slept = sleepStartedAt == 0L ? -1L : SystemClock.elapsedRealtime() - sleepStartedAt;
         asleep = false;
+        sleepStartedAt = 0L;
         lastActivityAt = SystemClock.elapsedRealtime();
-        Log.i(TAG, "POWER_WAKE reason=" + why);
-        sendScene(state.generation(), 102, "hold");
+        Log.i(TAG, "POWER_WAKE reason=" + why + " asleep_ms=" + slept);
+        boolean sent = sendScene(state.generation(), 102, "hold");
+        Log.i(TAG, "POWER_WAKE scene=102 sent=" + sent);
     }
     private boolean sendScene(long token, int face, String motionCue) {
         clearAttention();
@@ -2139,7 +2159,14 @@ public final class CoreService extends Service implements CoreController.Weather
         if (k.contains("停止")) { main.post(new MediaKeyTask(this, LocalProtocol.STOP, "好，停止播放。")); return; }
         // "几点" as a keyword skips ASR entirely: wake -> local time answer in ~0.7 s
         // instead of 3 s cloud recognition (measured 12-11: cloud_ms=3245 on a 3.3 s clip).
-        if (k.contains("几点")) { main.post(new Runnable() { public void run() { text("几点"); } }); return; }
+        // 2026-12-16 §七 #3: TIME no longer passes the idle utility gate, so the keyword
+        // path must stamp the wake window itself — like wakeFromKeyword, but without
+        // the cue/face: the answer is the acknowledgement.
+        if (k.contains("几点")) {
+            wakeAt = SystemClock.elapsedRealtime();
+            state.acceptWake(wakeAt);
+            main.post(new Runnable() { public void run() { text("几点"); } }); return;
+        }
         main.post(new WakeTask(this));
     }
     private static final class MediaKeyTask implements Runnable {

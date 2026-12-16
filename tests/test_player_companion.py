@@ -21,8 +21,11 @@ STUBS['android/content/Context.java'] = STUBS['android/content/Context.java'].re
     'public static final java.util.List<Intent> broadcasts=new java.util.ArrayList<Intent>();'
     'public void sendBroadcast(Intent i){android.os.Looper.check();broadcasts.add(i);}')
 STUBS['android/content/Context.java'] = STUBS['android/content/Context.java'].replace(
-    'public void startActivity(Intent i){android.os.Looper.check();}',
-    'public static Intent latestActivity;public void startActivity(Intent i){android.os.Looper.check();latestActivity=i;}')
+    'public static Intent startedService;public static int startedActivities;',
+    'public static Intent startedService;public static Intent latestActivity;public static int startedActivities;')
+STUBS['android/content/Context.java'] = STUBS['android/content/Context.java'].replace(
+    'public void startActivity(Intent i){android.os.Looper.check();startedActivities++;}',
+    'public void startActivity(Intent i){android.os.Looper.check();latestActivity=i;startedActivities++;}')
 STUBS['CompanionHarness.java'] = r'''import com.xiaobai.player.*;
 import android.os.Looper;import android.media.*;import android.content.*;
 import java.lang.reflect.*;import java.text.*;import java.util.*;
@@ -76,8 +79,10 @@ public class CompanionHarness {
    if(field("completionFace").getInt(service)!=135)throw new AssertionError("real music title must select HEARTBEAT");
    if(Context.latestActivity.getIntExtra("emotion",0)!=135)throw new AssertionError("new title must update visible mood too");
   }else if("hourly-soft".equals(mode)){
+   int before=AudioManager.volume;
    Looper.runSync(()->service.playUrl("file:///data/local/tmp/prompts/hourly_15.mp3","北京时间15点整"));Thread.sleep(60);
-   if(MediaPlayer.gain>0.4f)throw new AssertionError("unsolicited hourly audio needs soft per-player gain without rewriting user volume");
+   if(MediaPlayer.gain<0.999f||MediaPlayer.gain>1.001f)throw new AssertionError("hourly prompt plays at unity per-player gain; loudness is normalised in the file");
+   if(AudioManager.volume!=before)throw new AssertionError("hourly prompt must not rewrite the user's global volume");
   }else if("face-whitelist".equals(mode)){
    Context.broadcasts.clear();long g=PlayerService.interactionGeneration();
    for(int f:new int[]{103,107,109,110,100000})Looper.runSync(()->service.emitForGeneration(new Intent("com.gowild.action.face_gif").putExtra("status",f),g));

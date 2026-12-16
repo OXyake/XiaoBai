@@ -5,7 +5,10 @@
 #   com.xiaobai.{player,hardware,voice,weather,input,bilimusic}
 #   busybox httpd on 8080 (panel) and 127.0.0.1:8766 (mixer bridge)
 # Deliberately never does: serial/motor writes, face_gif/turn broadcasts, adbd,
-# pm enable/disable, tinymix changes, reboots, or starting the CoreActivity UI.
+# tinymix changes, reboots, or starting the CoreActivity UI.
+# One deliberate exception (loop-20261216 §七 #4 headpress-revive): the
+# voiceserver RSS tripwire below may `pm disable com.gowild.voiceserver.man`
+# when it leaks past VS_RSS_LIMIT_KB — the head press dies, the box survives.
 # Usage: watchdog.sh loop      (daemon; single-instance via run.lock)
 #        watchdog.sh check    (one pass, prints status lines, exits)
 #        watchdog.sh pause    (touch PAUSE: stop restarts until removed)
@@ -29,6 +32,10 @@ AUDIO_COOLDOWN=${XB_AUDIO_COOLDOWN:-180}
 # Core crash-loop breaker: N starts inside WINDOW seconds trips a BACKOFF.
 CORE_STORM_WINDOW=${XB_CORE_STORM_WINDOW:-600}
 CORE_STORM_MAX=${XB_CORE_STORM_MAX:-3}
+# voiceserver RSS tripwire (§七 #4): 256MB default. Samples go to a bounded
+# rolling log (24h at 20s poll) so the trend survives the observation window.
+VS_RSS_LIMIT_KB=${XB_VS_RSS_LIMIT_KB:-262144}
+VS_RSS_LOG="$WB/voiceserver-rss.log"
 
 MODULES='com.xiaobai.player/.LocalAudioService
 com.xiaobai.hardware/.LocalHardwareService
@@ -258,6 +265,30 @@ core_attempts() { # prune and count starts inside CORE_STORM_WINDOW
     echo "$can"
 }
 
+check_voiceserver() { # §七 #4: RSS tripwire for the re-enabled vendor event source
+    vsp=$("$BB" pidof com.gowild.voiceserver.man 2>/dev/null | "$BB" awk '{print $1}')
+    if [ -z "$vsp" ]; then
+        echo "voiceserver: not running"
+        return
+    fi
+    rss=$("$BB" awk '/^VmRSS/{print $2}' "$PROC/$vsp/status" 2>/dev/null)
+    case "$rss" in ''|*[!0-9]*) rss=0 ;; esac
+    stamp=$("$SYS/date" '+%Y-%m-%dT%H:%M:%S%z' 2>/dev/null)
+    case "$stamp" in ''|*[!0-9T:+-]*) stamp=unknown ;; esac
+    "$BB" printf '%s pid=%s rss_kb=%s\n' "$stamp" "$vsp" "$rss" >>"$VS_RSS_LOG" 2>/dev/null
+    "$BB" tail -n 4320 "$VS_RSS_LOG" >"$VS_RSS_LOG.tmp" 2>/dev/null && "$BB" mv "$VS_RSS_LOG.tmp" "$VS_RSS_LOG" 2>/dev/null
+    echo "voiceserver: pid=$vsp rss_kb=$rss"
+    if [ "$rss" -gt "$VS_RSS_LIMIT_KB" ]; then
+        if [ "$paused" = 0 ]; then
+            "$SYS/pm" disable com.gowild.voiceserver.man >/dev/null 2>&1
+            log "voiceserver RSS ${rss}kB > ${VS_RSS_LIMIT_KB}kB: pm disable issued (leak guard, §七 #4)"
+            echo "voiceserver: RSS TRIPWIRE — pm disable issued"
+        else
+            echo "voiceserver: RSS TRIPWIRE skipped(paused)"
+        fi
+    fi
+}
+
 check() {
     now=$("$SYS/date" +%s 2>/dev/null); case "$now" in ''|*[!0-9]*) now=0 ;; esac
     paused=0
@@ -298,6 +329,9 @@ check() {
             echo "audio: on cooldown"
         fi
     fi
+
+    # --- voiceserver RSS tripwire (§七 #4 headpress-revive) ---
+    check_voiceserver
 
     # --- face surface: the legacy gowild.gif app must not stay on top ---
     # musicshow returns by launching com.gowild.gif/.GifActivity (status 102),

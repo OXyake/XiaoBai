@@ -60,8 +60,8 @@ public class SharedPreferences {
  public void sendStatus(int c,android.os.Bundle b){if(statusThrow)throw new IllegalStateException("status-fault");}
  public void finish(int c,android.os.Bundle b){resultCode=c;result=b;finishes++;}
 }''',
-'android/media/AudioFormat.java': 'package android.media; public class AudioFormat {public static final int CHANNEL_IN_MONO=1,ENCODING_PCM_16BIT=2;}',
-'android/media/MediaRecorder.java': 'package android.media; public class MediaRecorder {public static class AudioSource {public static final int MIC=1;}}',
+'android/media/AudioFormat.java': 'package android.media; public class AudioFormat {public static final int CHANNEL_IN_MONO=1,CHANNEL_IN_STEREO=16,ENCODING_PCM_16BIT=2;}',
+'android/media/MediaRecorder.java': 'package android.media; public class MediaRecorder {public static class AudioSource {public static final int MIC=1,VOICE_COMMUNICATION=7;}}',
 'android/media/AudioRecord.java': '''package android.media;
 import java.util.concurrent.*;import java.util.concurrent.atomic.*;
 public class AudioRecord {

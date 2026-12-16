@@ -17,7 +17,7 @@ STUBS.pop('HardwareSceneHarness.java')
 assert 'public void onCreate()' in STUBS['android/app/Service.java']
 STUBS['com/xiaobai/hardware/SerialMotor.java'] = '''package com.xiaobai.hardware;
 public class SerialMotor {public static final int LEVEL_LEFT=2,LEVEL_RIGHT=1;public static int calls;
-public boolean center(){calls++;return true;}public void sweep(){calls++;}public boolean look(int n){calls++;return true;}public void cancel(){}public void close(){}public void beginExclusive(){}public boolean endExclusive(){return true;}public void inhibit(){}public boolean inhibited(){return false;} }'''
+public boolean center(){calls++;return true;}public void sweep(){calls++;}public boolean look(int n){calls++;return true;}public void cancel(){}public void close(){}public void beginExclusive(){}public boolean endExclusive(){return true;}public void inhibit(){}public boolean inhibited(){return false;}public void park(){} }'''
 STUBS['android/view/View.java'] = STUBS['android/view/View.java'].replace('frames.add(r);return true;', 'if(n!=50)throw new AssertionError("20fps only");frames.add(r);return true;')
 
 HARNESS = r'''package com.xiaobai.hardware;

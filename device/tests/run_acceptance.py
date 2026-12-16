@@ -17,7 +17,9 @@ def main():
         for name in ('龟兔赛跑','三只小猪','小红帽','小马过河','乌鸦喝水'):
             cases.append({'name':name,'args':{'command':'公子小哥讲'+name,'expect':name,'expect2':'独立模块播放本地音乐／故事','wait_ms':'4500'},'assertions':2})
     if args.group=='utilities':
-        for name,command,expect in [('time','现在几点','本地时间'),('battery','还有多少电','电量'),('greeting','公子小哥你好','独立模块播放本地回复'),('identity','公子小哥你是谁','独立模块播放本地回复'),('joke','公子小哥讲个笑话','独立模块播放本地回复'),('sleep','公子小哥晚安','独立模块播放本地回复')]:
+        # 2026-12-16 §七 #3: bare "现在几点" no longer passes the idle utility gate
+        # (text() injection opens no wake window) — address the robot, as a user would.
+        for name,command,expect in [('time','公子小哥，现在几点','本地时间'),('battery','还有多少电','电量'),('greeting','公子小哥你好','独立模块播放本地回复'),('identity','公子小哥你是谁','独立模块播放本地回复'),('joke','公子小哥讲个笑话','独立模块播放本地回复'),('sleep','公子小哥晚安','独立模块播放本地回复')]:
             cases.append({'name':name,'args':{'command':command,'expect':expect,'expect2':'独立模块播放本地回复','wait_ms':'9000'},'assertions':2})
     if args.group=='weather':
         for name,command in [('tomorrow','上海明天天气'),('day-after','上海后天天气'),('three','上海未来三天天气'),('seven','上海未来七天天气'),('week','上海未来一周天气'),('beijing','北京明天天气')]:

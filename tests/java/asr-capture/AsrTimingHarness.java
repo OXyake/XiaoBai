@@ -16,7 +16,7 @@ public final class AsrTimingHarness {
     }
     static void submit(short[] pcm, long epoch, long at) throws Exception {
         try { CoreService.class.getMethod("segment", short[].class, long.class, long.class).invoke(s, pcm, epoch, at); }
-        catch (NoSuchMethodException e) { s.segment(pcm); }
+        catch (NoSuchMethodException e) { AsrCaptureHarness.seg(pcm); }
     }
     static void late() throws Exception {
         final CountDownLatch held = new CountDownLatch(1), release = new CountDownLatch(1);
@@ -52,7 +52,7 @@ public final class AsrTimingHarness {
         s.text("公子小哥上海明天天气"); Handler.advance(251);
         long token = CoreLifecycleHarness.state.generation();
         check(CoreLifecycleHarness.controller.waitingForWeather(token), "weather waits before first speech");
-        NativeAsr.Call a = AsrCaptureHarness.start(); short[] b = AsrCaptureHarness.pcm(22); s.segment(b);
+        NativeAsr.Call a = AsrCaptureHarness.start(); short[] b = AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
         CoreLifecycleHarness.controller.weatherResult(token, "上海明天晴。", 104);
         check(AsrCaptureHarness.zero(b), "first weather speech immediately wipes waiting PCM");
         check(!AsrCaptureHarness.zero(a.samples), "native owns active PCM until return");
@@ -60,7 +60,7 @@ public final class AsrTimingHarness {
         check(NativeAsr.calls.get() == 1, "weather speech blocks prior pending decode");
     }
     static void expiry() throws Exception {
-        NativeAsr.Call a = AsrCaptureHarness.start(); short[] b = AsrCaptureHarness.pcm(22); s.segment(b);
+        NativeAsr.Call a = AsrCaptureHarness.start(); short[] b = AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
         Handler.advance(11999); check(!AsrCaptureHarness.zero(b), "pending retained before 12s limit");
         Handler.advance(1);
         check(AsrCaptureHarness.zero(b) && AsrCaptureHarness.get("pendingDecode") == null, "waiting PCM expires while native remains blocked");
@@ -68,7 +68,7 @@ public final class AsrTimingHarness {
         Handler.advance(8000); AsrCaptureHarness.finish(a, "公子小哥音量大一点"); AsrCaptureHarness.volume(0, 0);
     }
     static void fairness() throws Exception {
-        NativeAsr.Call a = AsrCaptureHarness.start(); s.segment(AsrCaptureHarness.pcm(22));
+        NativeAsr.Call a = AsrCaptureHarness.start(); AsrCaptureHarness.seg(AsrCaptureHarness.pcm(22));
         AsrCaptureHarness.finish(a, "公子小哥音量大一点"); AsrCaptureHarness.volume(1, 1);
         check(NativeAsr.calls.get() == 1, "revision-changing valid result invalidates older pending input");
     }
@@ -99,19 +99,19 @@ public final class AsrTimingHarness {
         if(mode.equals("worker-age")) {
             CountDownLatch held=new CountDownLatch(1), release=new CountDownLatch(1);
             AsrCaptureHarness.worker.execute(() -> {held.countDown();try{release.await();}catch(InterruptedException e){}});
-            check(held.await(2,TimeUnit.SECONDS), "worker parked"); short[] a=AsrCaptureHarness.pcm(11); s.segment(a);
+            check(held.await(2,TimeUnit.SECONDS), "worker parked"); short[] a=AsrCaptureHarness.pcm(11); AsrCaptureHarness.seg(a);
             Handler.advance(12000); release.countDown();
             NativeAsr.Call expired=NativeAsr.entered.poll(100,TimeUnit.MILLISECONDS); if(expired!=null) expired.finish(null);
             AsrCaptureHarness.workerIdle(); Handler.drain();
             check(NativeAsr.calls.get()==0 && AsrCaptureHarness.zero(a) && !AsrCaptureHarness.busy(), "worker rechecks full queue age");
         } else if(mode.equals("handoff-age")) {
             NativeAsr.Call a=AsrCaptureHarness.start(); a.finish(null); AsrCaptureHarness.workerIdle();
-            short[] b=AsrCaptureHarness.pcm(22); s.segment(b);
+            short[] b=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
             SystemClock.time+=12000; Handler.drain(); AsrCaptureHarness.workerIdle(); Handler.drain();
             check(NativeAsr.calls.get()==1 && AsrCaptureHarness.zero(b), "handoff rejects expired PCM even ahead of expiry callback");
         } else if(mode.equals("pending-replacement-age")) {
-            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); s.segment(b);
-            Handler.advance(11000); short[] c=AsrCaptureHarness.pcm(33); s.segment(c);
+            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
+            Handler.advance(11000); short[] c=AsrCaptureHarness.pcm(33); AsrCaptureHarness.seg(c);
             Handler.advance(1000); check(AsrCaptureHarness.zero(b) && !AsrCaptureHarness.zero(c), "old timer leaves replacement intact");
             Handler.advance(11000); check(AsrCaptureHarness.zero(c), "replacement has its own finite deadline");
             AsrCaptureHarness.finish(a,null);
@@ -129,19 +129,24 @@ public final class AsrTimingHarness {
     static void progress(String mode) throws Exception {
         if(mode.equals("continuous-results")) {
             for(int i=0;i<12;i++) {
-                NativeAsr.Call a=AsrCaptureHarness.start(); s.segment(AsrCaptureHarness.pcm(22));
-                AsrCaptureHarness.finish(a,"公子小哥音量大一点"); AsrCaptureHarness.volume(i+1,1);
+                NativeAsr.Call a=AsrCaptureHarness.start(); AsrCaptureHarness.seg(AsrCaptureHarness.pcm(22));
+                AsrCaptureHarness.finish(a,"公子小哥音量大一点");
+                if(i<5) AsrCaptureHarness.volume(i+1,1);
+                else {
+                    AsrCaptureHarness.volume(5,0);
+                    check(((Integer)AsrCaptureHarness.get("volumeEstimate"))==15,"volume clamps at 15 without extra hardware request");
+                }
             }
             check(NativeAsr.calls.get()==12,"continuous pending never starves completed valid commands");
         } else if(mode.equals("ignored-result-handoff")) {
-            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); s.segment(b);
+            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
             AsrCaptureHarness.finish(a,"无意义背景词"); NativeAsr.Call next=AsrCaptureHarness.entered();
-            check(next.samples==b,"ignored nonempty result still hands off waiting speech"); AsrCaptureHarness.finish(next,"公子小哥音量小一点");
+            check(java.util.Arrays.equals(next.samples,b),"ignored nonempty result still hands off waiting speech"); AsrCaptureHarness.finish(next,"公子小哥音量小一点");
             AsrCaptureHarness.volume(1,-1);
         } else {
             java.io.File f=new java.io.File(s.getFilesDir(),"content/prompts/zaine.mp3"); f.getParentFile().mkdirs();
             java.nio.file.Files.write(f.toPath(),new byte[]{1,2});
-            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); s.segment(b);
+            NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
             long rev=CoreLifecycleHarness.controller.revision();
             AsrCaptureHarness.finish(a,mode.equals("stop-fairness")?"公子小哥停止":"公子小哥");
             check(CoreLifecycleHarness.controller.revision()>rev && AsrCaptureHarness.zero(b),"stop/wake routed before unrecognized pending noise");
@@ -177,11 +182,12 @@ public final class AsrTimingHarness {
         LocalRouter router=(LocalRouter)AsrCaptureHarness.get("router"); router.setWeatherModuleEnabled(true);
         s.text("公子小哥上海明天天气"); Handler.advance(251);
         long token=CoreLifecycleHarness.state.generation(), old=epoch();
-        NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); s.segment(b);
+        NativeAsr.Call a=AsrCaptureHarness.start(); short[] b=AsrCaptureHarness.pcm(22); AsrCaptureHarness.seg(b);
         CoreLifecycleHarness.controller.weatherResult(token,"上海明天晴。",104);
         CoreLifecycleHarness.event(token,LocalProtocol.STARTED); CoreLifecycleHarness.event(token,LocalProtocol.COMPLETED); Handler.advance(251);
         AsrCaptureHarness.finish(a,"公子小哥音量大一点"); AsrCaptureHarness.volume(0,0);
         check(AsrCaptureHarness.zero(b) && epoch()!=old,"speech epoch survives cooldown after output completion");
+        Handler.advance(650); // step past the 900 ms self-audio tail before the next spoken command
         NativeAsr.Call next=AsrCaptureHarness.start(); AsrCaptureHarness.finish(next,"公子小哥音量小一点"); AsrCaptureHarness.volume(1,-1);
     }
     static void lockOrder() throws Exception {

@@ -11,6 +11,8 @@
 - `/data` ext4，总容量约 `1009.29 MiB`，盘点时空闲 `722.64 MiB`；`/system` ext4 当前为只读。[2][3][4]
 - `/mnt/sdcard` 为 vfat，总容量约 `4.156 GiB`、空闲约 `4.054 GiB`，挂载 `noexec`。路径名称不证明它是可拆卸 SD 卡；应用写权限、开机挂载时机与稳定性尚未验收。[3][4]
 
+**当前状态（2026-12-16）**：上述 `EarManager → 8765` 主机语音链路已从 `player/src` 源码移除（`EarManager` 直接交给本体 ASR，`TouchReceiver` 不再调用 `/api/touch_wake`，`PlayerService` 不再识别主机 `/media/` URL）。当前装机 `com.xiaobai.player` 为 `6.21-alivekey` 模块化播放器（仅 `LocalAudioService`），本身不含 `EarManager`/`StandaloneBrain`/`voice_in`；语音统一走本体 `com.xiaobai.core` 链路。同日已停用并删除主机端 `brain.py`、`services/llm_proxy.py`、旧 `start.sh/start.bat`、旧网页静态资源及对应 systemd 单元；设备 `com.xiaobai.core` 的 `voice-config.json` 为 `mode=direct`，直连智谱，不依赖主机 `8765`/`8790`。以下为 2026-11-09 历史盘点。
+
 ## 本体与电脑的当前链路
 
 ```text

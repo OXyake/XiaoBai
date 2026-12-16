@@ -279,7 +279,7 @@ public final class LocalQaHarness {
         int keywordCount = 0;
         try (DataInputStream input = new DataInputStream(new FileInputStream(fixture))) {
             int count = input.readInt();
-            check(count == 345, "real catalog entries");
+            check(count == 342, "real catalog entries");
             entries = new LocalQa.Entry[count];
             for (int i = 0; i < count; i++) {
                 String question = readString(input);
@@ -296,7 +296,7 @@ public final class LocalQaHarness {
         }
         check(keywordCount == 761, "all real aliases collected");
         LocalQa qa = index(entries);
-        check(qa.size() == 345 && qa.keyCount() == 761 && qa.totalChars() == 25153, "real catalog complete");
+        check(qa.size() == 342 && qa.keyCount() == 761 && qa.totalChars() == 25006, "real catalog complete");
         int canonicalHits = 0;
         int aliasHits = 0;
         for (LocalQa.Entry e : entries) {
@@ -312,7 +312,7 @@ public final class LocalQaHarness {
                 aliasHits++;
             }
         }
-        check(canonicalHits == 345 && aliasHits == 761, "verified complete traversal");
+        check(canonicalHits == 342 && aliasHits == 761, "verified complete traversal");
         System.out.println("catalog entries=" + qa.size() + " keys=" + qa.keyCount()
                 + " canonical_hits=" + canonicalHits + " alias_hits=" + aliasHits + " total_chars=" + qa.totalChars());
     }

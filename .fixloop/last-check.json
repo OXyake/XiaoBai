@@ -1,5 +1,5 @@
 {
- "baseline_red_total": 135,
+ "baseline_red_total": 133,
  "detail": {
   "offline-core_tests": {
    "dir": "offline-core/tests",
@@ -27,6 +27,7 @@
     "offline-core_tests::test_mic_frame_stats",
     "offline-core_tests::test_navi_music",
     "offline-core_tests::test_navi_restore_dispatch",
+    "offline-core_tests::test_noise_floor",
     "offline-core_tests::test_p1_business_closeout",
     "offline-core_tests::test_packaging",
     "offline-core_tests::test_pcm_vad_wav",
@@ -46,10 +47,10 @@
     "offline-core_tests::test_weather_integration",
     "offline-core_tests::test_weather_spoken_expansion"
    ],
-   "ran": 395,
+   "ran": 397,
    "rc": 1,
-   "seconds": 186.8,
-   "summary": "FAILED (failures=6, skipped=4)"
+   "seconds": 189.4,
+   "summary": "FAILED (failures=5, skipped=4)"
   },
   "tests": {
    "dir": "tests",
@@ -58,7 +59,6 @@
     "tests::test_asr_capture",
     "tests::test_asr_timing",
     "tests::test_audio_profile",
-    "tests::test_brain_regressions",
     "tests::test_capture_regression",
     "tests::test_companion_boundaries",
     "tests::test_companion_priority",
@@ -69,8 +69,6 @@
     "tests::test_device_acceptance_production",
     "tests::test_device_boot",
     "tests::test_ear_boundaries",
-    "tests::test_edge_handoff",
-    "tests::test_edge_http",
     "tests::test_edge_upload",
     "tests::test_emotion_policy",
     "tests::test_emotion_routing",
@@ -78,6 +76,7 @@
     "tests::test_factory_mood_icon",
     "tests::test_g16_console_navigation",
     "tests::test_g16_local_settings",
+    "tests::test_host_voice_removed",
     "tests::test_hourly_disabled",
     "tests::test_manual_head_boundary",
     "tests::test_mixer_client",
@@ -97,20 +96,19 @@
     "tests::test_touch_regressions",
     "tests::test_verified_tls",
     "tests::test_voice_attention",
+    "tests::test_voice_attention_capture_compat",
     "tests::test_voice_attention_hardware",
     "tests::test_voice_attention_home",
-    "tests::test_volume_gain",
-    "tests::test_weather_regressions",
-    "tests::unittest"
+    "tests::test_volume_gain"
    ],
-   "ran": 407,
-   "rc": 1,
-   "seconds": 286.1,
-   "summary": "FAILED (failures=42, errors=11)"
+   "ran": 517,
+   "rc": 0,
+   "seconds": 274.5,
+   "summary": "OK"
   }
  },
  "problems": [],
- "red_total": 56,
+ "red_total": 5,
  "src_drift": [],
- "when": "2026-12-03T10:05:20"
+ "when": "2026-12-16T11:43:55"
 }
